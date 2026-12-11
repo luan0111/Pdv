@@ -108,11 +108,54 @@ body.modal-open{overflow:hidden}
 .saved-customer-box{margin:10px 0 14px;padding:11px 12px;border:1px solid #d9e7d1;border-radius:12px;background:#f3f7ef;font-size:13px;line-height:1.45}
 .saved-customer-box p{margin:0 0 8px;color:#39483a}
 .saved-customer-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saved-select-field{margin:0 0 8px}.saved-select-field select{width:100%}
 .saved-customer-use{border:0;border-radius:9px;background:var(--green);color:#fff;font-weight:800;padding:10px 13px;min-height:42px;cursor:pointer}
 .saved-customer-clear{border:1px solid #d6d0c2;border-radius:9px;background:#fffaf0;color:#5e5a50;padding:9px 11px;min-height:42px;cursor:pointer}
 .saved-customer-status{margin:8px 0 0!important;color:#276b38!important;font-size:12px}
 .saved-customer-status:empty{display:none}
 @media(max-width:430px){.saved-customer-actions{align-items:stretch;flex-direction:column}.saved-customer-actions button{width:100%}}
+/* Registros de clientes: lista compacta */
+.sp-clients-box[hidden],#spFormView[hidden],#spListControls[hidden],#spFormActions[hidden],.sp-clients-box .saved-select-field[hidden]{display:none!important}
+.sp-clients-title{margin:0 0 8px!important;display:flex;flex-direction:column;gap:2px}
+.sp-clients-title span{font-size:12px;color:#5e665c}
+.sp-client-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px;max-height:280px;overflow-y:auto}
+.sp-client-row{display:flex;align-items:center;gap:6px;border:1px solid #d9e7d1;border-radius:11px;background:#fff;padding:3px 4px 3px 3px}
+.sp-client-row.is-selected{border-color:var(--green);background:#eaf5e6;box-shadow:0 0 0 1px var(--green) inset}
+.sp-client-pick{flex:1;min-width:0;display:flex;align-items:center;gap:9px;border:0;background:transparent;text-align:left;padding:6px 8px;min-height:44px;cursor:pointer;font:inherit;color:inherit}
+.sp-client-dot{width:18px;height:18px;border-radius:50%;border:2px solid #b9c8b3;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;background:#fff}
+.sp-client-row.is-selected .sp-client-dot{background:var(--green);border-color:var(--green)}
+.sp-client-text{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.sp-client-name{font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-client-phone{font-size:12px;color:#5e665c}
+.sp-client-btn{flex-shrink:0;border:1px solid #d6d0c2;border-radius:9px;background:#fffaf0;color:#5e5a50;padding:6px 9px;min-height:38px;font-weight:700;font-size:12.5px;cursor:pointer}
+.sp-client-btn.danger{color:#9b2c20;border-color:#efc9c4;background:#fff6f5}
+#spFormActions{margin-top:2px}
+@media(max-width:380px){.sp-client-btn{padding:6px 7px;font-size:12px}}
+/* Apelidos e edição de registros/endereços */
+.sp-label-chip{margin:0 0 8px;font-size:14px;font-weight:900;color:#0d6932;line-height:1.35}
+.sp-label-chip[hidden]{display:none}
+.sp-quick-labels{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.sp-quick-labels button{border:1px solid #d9e7d1;border-radius:999px;background:#f3f7ef;color:#2f4a36;font-size:12.5px;font-weight:700;padding:6px 10px;cursor:pointer}
+.sp-edit-modal .field{margin-bottom:12px}
+.sp-edit-modal .field label{display:block;margin-bottom:6px;color:#475249;font-size:12.5px;font-weight:800}
+.sp-edit-modal .field input{width:100%;border:1px solid #d6d0c2;border-radius:12px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+.sp-edit-modal .field input:focus{outline:2px solid #16834255;border-color:var(--green)}
+.sp-edit-modal .sp-edit-sub{margin:4px 0 8px;font-size:13px;font-weight:900;color:#39483a}
+.sp-edit-addr-list{display:grid;gap:8px}
+.sp-edit-addr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #d9e7d1;border-radius:12px;background:#f3f7ef}
+.sp-edit-addr-text{min-width:0;font-size:13px;line-height:1.4;color:#39483a;overflow-wrap:anywhere}
+.sp-edit-addr-text strong{display:block;color:#0d6932;font-size:14px}
+.sp-edit-addr-row button{flex-shrink:0;border:1px solid #d6d0c2;border-radius:9px;background:#fffaf0;color:#5e5a50;padding:8px 11px;min-height:38px;font-weight:700;cursor:pointer}
+.sp-edit-error{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#fdecea;color:#9b2c20;font-size:13px;font-weight:700}
+.sp-edit-error[hidden]{display:none}
+/* Endereços: cartão compacto, lista e formulário progressivos */
+#spAddrForm[hidden],#spAddrCardView[hidden],#spAddrListView[hidden],#spAddrFormActions[hidden],#savedAddressBox[hidden]{display:none!important}
+#spAddrFormActions{margin:4px 0 10px}
+.sp-addr-card{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 11px;border:1px solid var(--green);border-radius:12px;background:#eaf5e6}
+.sp-addr-pin{flex:0 0 auto;font-size:20px;line-height:1}
+.sp-addr-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.3;overflow-wrap:anywhere}
+.sp-addr-info strong{color:#0d6932;font-size:14px}.sp-addr-info small{color:#5e665c;font-size:12px}.sp-addr-info em{font-style:normal;color:#9b2c20;font-size:12px;font-weight:700}
+.sp-addr-list-text .sp-client-name{white-space:normal;overflow:visible;overflow-wrap:anywhere}
 
 /* Navegação fixa para facilitar a locomoção pelo cardápio */
 .bottom-nav{position:fixed;z-index:999;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e3e7df;box-shadow:0 -5px 20px #172b1814;backdrop-filter:blur(12px)}
@@ -2816,6 +2859,184 @@ body .builder-flavor-description{display:block;overflow:visible;-webkit-line-cla
 .pending-whatsapp-confirm{border:0;background:#168342;color:#fff}
 .pending-whatsapp-return{border:1px solid #deded4;background:#fff;color:#4f584d}
 @media(max-width:560px){.pending-whatsapp-card{padding:16px}.p2-cart-group{padding:10px}}
+
+/* Artes promocionais quadradas: mostrar a peça inteira sem cortar texto ou produtos. */
+.promotions-section .promo-card-body>.promo-card-photo.has-promo-art{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:1 / 1!important;
+  align-self:start!important;
+}
+.promotions-section .promo-card-photo.has-promo-art img{
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.promotions-section .promo-card-photo.has-promo-art .promo-photo-title{display:none!important}
+
+
+/* Refinamento visual exclusivo dos cards de bebidas do construtor. */
+body .builder-drinks-list{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:15px;
+}
+body .builder-drink-card{
+  display:flex;
+  min-width:0;
+  min-height:100%;
+  flex-direction:column;
+  padding:11px;
+  overflow:hidden;
+  border:1px solid #e5e8df;
+  border-radius:18px;
+  background:linear-gradient(180deg,#fff 0%,#fdfdf9 100%);
+  box-shadow:0 3px 12px rgba(37,45,35,.055);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+body .builder-drink-card:hover{
+  transform:translateY(-2px);
+  border-color:#cbdcc9;
+  box-shadow:0 9px 20px rgba(37,72,43,.10);
+}
+body .builder-drink-card .product-row{
+  display:flex;
+  width:100%;
+  min-width:0;
+  min-height:100%;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+}
+body .builder-drink-card .produto-foto{
+  display:grid;
+  width:100%;
+  height:auto;
+  min-width:0;
+  min-height:112px;
+  flex:0 0 auto;
+  aspect-ratio:1.35 / 1;
+  place-items:center;
+  align-self:stretch;
+  margin:0;
+  overflow:hidden;
+  border:1px solid #edf0e8;
+  border-radius:14px;
+  background:radial-gradient(circle at 50% 38%,#fff 0%,#f3f6ee 76%);
+}
+body .builder-drink-card .produto-foto img{
+  display:block;
+  width:100%;
+  height:100%;
+  padding:8px;
+  object-fit:contain;
+  object-position:center;
+}
+body .builder-drink-card .product-info{
+  display:flex;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:stretch;
+  gap:3px;
+}
+body .builder-drink-card .product-info .prod-top{
+  display:flex;
+  width:100%;
+  min-width:0;
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  align-items:center;
+  gap:6px;
+  text-align:left;
+}
+body .builder-drink-card .product-info .prod-top h3{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  color:#29392e;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.3;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+body .builder-drink-card .product-info .new{
+  display:inline-flex;
+  width:max-content;
+  max-width:100%;
+  padding:4px 7px;
+  border:1px solid #d8ead8;
+  border-radius:999px;
+  background:#eef7ec;
+  color:#286341;
+  font-size:9px;
+  letter-spacing:.35px;
+}
+body .builder-drink-card .product-info .price{
+  margin:3px 0 10px;
+  color:#176b3a;
+  font-size:20px;
+  font-weight:900;
+  line-height:1.15;
+  text-align:left;
+  white-space:nowrap;
+}
+body .builder-drink-card .product-info .add{
+  display:block;
+  width:100%;
+  min-height:43px;
+  margin-top:auto;
+  padding:10px 9px;
+  border:1px solid #176b3a;
+  border-radius:12px;
+  background:linear-gradient(180deg,#20874a 0%,#176b3a 100%);
+  color:#fff;
+  font-size:13px;
+  font-weight:850;
+  box-shadow:0 3px 8px rgba(23,107,58,.14);
+  transition:filter .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+body .builder-drink-card .product-info .add:hover{
+  filter:brightness(.96);
+  box-shadow:0 5px 11px rgba(23,107,58,.2);
+}
+body .builder-drink-card .product-info .add:active{transform:scale(.985)}
+body .builder-drink-card.no-photo{padding:14px}
+body .builder-drink-card.no-photo .product-row{justify-content:center}
+body .builder-drink-card.no-photo .product-info .price{margin:5px 0 12px}
+@media(max-width:980px){
+  body .builder-drinks-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+}
+@media(max-width:640px){
+  body .builder-drinks-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  body .builder-drink-card{padding:9px;border-radius:16px}
+  body .builder-drink-card .product-row{gap:8px}
+  body .builder-drink-card .produto-foto{min-height:96px;border-radius:12px}
+  body .builder-drink-card .produto-foto img{padding:6px}
+  body .builder-drink-card .product-info .prod-top h3{font-size:13px}
+  body .builder-drink-card .product-info .price{font-size:18px;margin:3px 0 8px}
+  body .builder-drink-card .product-info .add{min-height:41px;padding:9px 7px;font-size:12px}
+}
+@media(max-width:350px){
+  body .builder-drinks-list{grid-template-columns:minmax(0,1fr)}
+  body .builder-drink-card .produto-foto{min-height:120px}
+}
+@media(hover:none){body .builder-drink-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){body .builder-drink-card,body .builder-drink-card .product-info .add{transition:none}}
+
 </style></head><body data-page="menu" data-presentation-view="landing">
 <section id="presentationPage" class="presentation-page" aria-label="Apresentação da Paulistano Pizzaria">
   <div class="presentation-shell">
@@ -2970,10 +3191,10 @@ body .builder-flavor-description{display:block;overflow:visible;-webkit-line-cla
  <div class="checkout-wizard-progress-track" role="progressbar" aria-label="Progresso das etapas" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><span id="checkoutStepProgress"></span></div>
 </div>
 <div hidden aria-hidden="true"><select id="orderTiming"><option value="immediate">Pedido imediato (fila atual)</option><option value="scheduled">Agendar pedido</option></select><div id="orderScheduleFields" class="order-schedule-fields hidden"><input type="date" id="scheduledDate"><input type="time" id="scheduledTime" min="18:00" max="23:30" step="900"></div><p id="orderTimingStatus"></p></div>
-<div class="checkout-group" data-checkout-step="1"><div class="checkout-group-heading"><span class="checkout-step-number">1</span><div><h4>Seus dados</h4><p>Informe como podemos identificar e contatar você.</p></div></div><div class="field"><label for="customer">Seu nome *</label><input id="customer" placeholder="Como podemos te chamar?" autocomplete="name"></div><div class="field"><label for="customerPhone">Telefone para contato (opcional)</label><input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="Ex.: (84) 99999-9999"></div><div id="savedCustomerBox" class="saved-customer-box" hidden><p><strong>Já pediu antes?</strong> Preencha seus dados automaticamente. Eles ficam salvos somente neste navegador e dispositivo.</p><div class="saved-customer-actions"><button type="button" id="useSavedCustomer" class="saved-customer-use">Usar meus dados salvos</button><button type="button" id="clearSavedCustomer" class="saved-customer-clear">Limpar meus dados salvos</button></div><p id="savedCustomerStatus" class="saved-customer-status" role="status" aria-live="polite"></p></div></div><div class="checkout-group" data-checkout-step="2"><div class="checkout-group-heading"><span class="checkout-step-number">2</span><div><h4>Entrega ou retirada</h4><p>Escolha como deseja receber e informe o endereço, quando necessário.</p></div></div><div class="field checkout-delivery-field"><label id="deliveryChoiceLabel">Como quer receber? *</label><select id="delivery" class="checkout-delivery-native" aria-hidden="true" tabindex="-1"><option value="Entrega">Entrega</option><option value="Retirada no balcão">Retirada no balcão</option></select><div class="checkout-delivery-options" role="group" aria-labelledby="deliveryChoiceLabel"><button type="button" class="checkout-delivery-button is-selected" data-delivery-option="Entrega" aria-pressed="true"><span class="checkout-delivery-icon" aria-hidden="true">🛵</span><span>Entrega</span></button><button type="button" class="checkout-delivery-button" data-delivery-option="Retirada no balcão" aria-pressed="false"><span class="checkout-delivery-icon" aria-hidden="true">🏪</span><span>Retirada</span></button></div><section id="pickupAddressInfo" class="pickup-address-info" hidden role="region" aria-label="Endereço para retirada do pedido">
+<div class="checkout-group" data-checkout-step="1"><div class="checkout-group-heading"><span class="checkout-step-number">1</span><div><h4>Seus dados</h4><p>Informe como podemos identificar e contatar você.</p></div></div><div id="savedCustomerBox" class="saved-customer-box sp-clients-box" hidden><div id="spListControls"><p class="sp-clients-title"><strong>Registros de clientes</strong><span>Toque em um cliente para usar. Os dados ficam somente neste navegador.</span></p><ul id="spClientList" class="sp-client-list"></ul><div class="saved-customer-actions"><button type="button" id="spAddProfile" class="saved-customer-use">+ Adicionar outro registro</button><button type="button" id="clearSavedCustomer" class="saved-customer-clear">Limpar todos</button></div></div><div class="field saved-select-field" hidden><select id="savedProfileSelect" aria-hidden="true" tabindex="-1"></select></div><p id="savedCustomerStatus" class="saved-customer-status" role="status" aria-live="polite"></p></div><div id="spFormView"><div class="field"><label for="customer">Seu nome *</label><input id="customer" placeholder="Como podemos te chamar?" autocomplete="name"></div><div class="field"><label for="customerPhone">Telefone para contato com DDD *</label><input id="customerPhone" type="tel" required inputmode="tel" autocomplete="tel" maxlength="24" placeholder="Ex.: (84) 99999-9999"></div><div id="spFormActions" class="saved-customer-actions" hidden><button type="button" id="spFormSave" class="saved-customer-use">Salvar registro</button><button type="button" id="spFormBack" class="saved-customer-clear">← Voltar à lista</button></div><p id="spFormError" class="sp-edit-error" role="alert" hidden></p></div></div><div class="checkout-group" data-checkout-step="2"><div class="checkout-group-heading"><span class="checkout-step-number">2</span><div><h4>Entrega ou retirada</h4><p>Escolha como deseja receber e informe o endereço, quando necessário.</p></div></div><div class="field checkout-delivery-field"><label id="deliveryChoiceLabel">Como quer receber? *</label><select id="delivery" class="checkout-delivery-native" aria-hidden="true" tabindex="-1"><option value="Entrega">Entrega</option><option value="Retirada no balcão">Retirada no balcão</option></select><div class="checkout-delivery-options" role="group" aria-labelledby="deliveryChoiceLabel"><button type="button" class="checkout-delivery-button is-selected" data-delivery-option="Entrega" aria-pressed="true"><span class="checkout-delivery-icon" aria-hidden="true">🛵</span><span>Entrega</span></button><button type="button" class="checkout-delivery-button" data-delivery-option="Retirada no balcão" aria-pressed="false"><span class="checkout-delivery-icon" aria-hidden="true">🏪</span><span>Retirada</span></button></div><section id="pickupAddressInfo" class="pickup-address-info" hidden role="region" aria-label="Endereço para retirada do pedido">
 <div class="pickup-address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
 <div class="pickup-address-content"><div class="pickup-address-eyebrow">RETIRADA NO BALCÃO</div><strong class="pickup-address-title">Retire seu pedido aqui</strong><p class="pickup-address-street">Rua São Francisco, 680</p><p class="pickup-address-city">Golandim · São Gonçalo do Amarante/RN</p><a class="pickup-address-map-link" href="https://maps.app.goo.gl/frhB7bonqd8AtRt67" target="_blank" rel="noopener noreferrer">Ver rota no Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a></div>
-</section></div><div id="addressFields"><div class="field"><label for="address">Rua e número *</label><input id="address" placeholder="Ex.: Rua das Flores, 123" autocomplete="street-address"></div><div class="two"><div class="field"><label for="districtPickerTrigger">Bairro *</label><button type="button" id="districtPickerTrigger" class="district-picker-trigger" aria-haspopup="dialog" aria-controls="districtPickerModal"><span class="district-picker-value" id="districtPickerValue">Selecionar bairro</span><span class="district-picker-chevron" aria-hidden="true">⌄</span></button><input type="hidden" id="district"></div><div class="field"><label for="reference">Referência</label><input id="reference" placeholder="Perto de..."></div></div><div class="notice">A taxa dos bairros cadastrados é calculada automaticamente. Bairros informados manualmente terão a taxa confirmada pela pizzaria no WhatsApp.</div></div></div><div class="checkout-group" data-checkout-step="3"><div class="checkout-group-heading"><span class="checkout-step-number">3</span><div><h4>Pagamento</h4><p>Selecione a forma de pagamento e informe o troco, se precisar.</p></div></div><div class="field"><label for="payment">Forma de pagamento *</label><select id="payment"><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div><div id="changeField" class="field hidden"><label for="change">Precisa de troco para quanto?</label><input id="change" placeholder="Ex.: R$ 50,00" inputmode="decimal" aria-describedby="changeValidationMessage"><p id="changeValidationMessage" class="change-validation-message hidden" role="alert" aria-live="polite"></p></div></div><div class="checkout-group" data-checkout-step="4"><div class="checkout-group-heading"><span class="checkout-step-number">4</span><div><h4>Observações</h4><p>Algum detalhe importante para preparar ou entregar?</p></div></div><div class="field"><label for="notes">Observações do pedido</label><textarea id="notes" placeholder="Ex.: tirar cebola, tocar a campainha..."></textarea></div></div><div class="checkout-wizard-controls" aria-label="Navegação da finalização">
+</section></div><div id="addressFields"><div id="savedAddressBox" class="saved-customer-box" hidden><div class="field saved-select-field" hidden><select id="savedAddressSelect" aria-hidden="true" tabindex="-1"></select></div><div id="spAddrListView"><p class="sp-clients-title"><strong>Endereços salvos</strong><span>Toque em um endereço para usar. Os dados ficam somente neste navegador.</span></p><ul id="spAddrList" class="sp-client-list"></ul><div class="saved-customer-actions"><button type="button" id="spAddrListAdd" class="saved-customer-use">+ Adicionar outro endereço</button></div></div></div><div id="spAddrForm"><div class="field"><label for="addressLabel">Apelido do endereço (opcional)</label><input id="addressLabel" maxlength="30" autocomplete="off" placeholder="Ex.: 🏠 Casa, 💼 Trabalho"><div class="sp-quick-labels" data-sp-quick-for="addressLabel" aria-label="Sugestões de apelido"><button type="button" data-sp-label="🏠 Casa">🏠 Casa</button><button type="button" data-sp-label="💼 Trabalho">💼 Trabalho</button><button type="button" data-sp-label="❤️ Casa da mãe">❤️ Casa da mãe</button><button type="button" data-sp-label="🏢 Empresa">🏢 Empresa</button></div></div><div class="field"><label for="address">Rua e número *</label><input id="address" placeholder="Ex.: Rua das Flores, 123" autocomplete="street-address"></div><div class="two"><div class="field"><label for="districtPickerTrigger">Bairro *</label><button type="button" id="districtPickerTrigger" class="district-picker-trigger" aria-haspopup="dialog" aria-controls="districtPickerModal"><span class="district-picker-value" id="districtPickerValue">Selecionar bairro</span><span class="district-picker-chevron" aria-hidden="true">⌄</span></button><input type="hidden" id="district"></div><div class="field"><label for="reference">Referência</label><input id="reference" placeholder="Perto de..."></div></div><div class="notice">A taxa dos bairros cadastrados é calculada automaticamente. Bairros informados manualmente terão a taxa confirmada pela pizzaria no WhatsApp.</div><div id="spAddrFormActions" class="saved-customer-actions" hidden><button type="button" id="spAddrFormSave" class="saved-customer-use">Salvar endereço</button><button type="button" id="spAddrFormBack" class="saved-customer-clear">← Voltar aos endereços salvos</button></div><p id="spAddrError" class="sp-edit-error" role="alert" hidden></p></div></div></div><div class="checkout-group" data-checkout-step="3"><div class="checkout-group-heading"><span class="checkout-step-number">3</span><div><h4>Pagamento</h4><p>Selecione a forma de pagamento e informe o troco, se precisar.</p></div></div><div class="field"><label for="payment">Forma de pagamento *</label><select id="payment"><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div><div id="changeField" class="field hidden"><label for="change">Precisa de troco para quanto?</label><input id="change" placeholder="Ex.: R$ 50,00" inputmode="decimal" aria-describedby="changeValidationMessage"><p id="changeValidationMessage" class="change-validation-message hidden" role="alert" aria-live="polite"></p></div></div><div class="checkout-group" data-checkout-step="4"><div class="checkout-group-heading"><span class="checkout-step-number">4</span><div><h4>Observações</h4><p>Algum detalhe importante para preparar ou entregar?</p></div></div><div class="field"><label for="notes">Observações do pedido</label><textarea id="notes" placeholder="Ex.: tirar cebola, tocar a campainha..."></textarea></div></div><div class="checkout-wizard-controls" aria-label="Navegação da finalização">
  <button type="button" id="checkoutBack" class="checkout-wizard-back" hidden>← Voltar</button>
  <button type="button" id="checkoutNext" class="checkout-wizard-next">Avançar <span aria-hidden="true">→</span></button>
 </div>
@@ -3019,6 +3240,7 @@ body .builder-flavor-description{display:block;overflow:visible;-webkit-line-cla
  </section>
 </div>
 <div id="districtPickerModal" class="district-picker-backdrop hidden" role="presentation" aria-hidden="true"><section class="district-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="districtPickerTitle"><div class="district-sheet-handle" aria-hidden="true"></div><div class="district-sheet-header"><h2 id="districtPickerTitle">Selecionar bairro</h2><button type="button" class="district-sheet-close" id="districtPickerClose" aria-label="Fechar">✕</button></div><button type="button" id="districtManualToggle" class="district-manual-toggle" aria-expanded="false" aria-controls="districtManualArea">Meu bairro não aparece</button><div id="districtManualArea" class="district-manual-area" hidden><label for="districtManualInput">Informe o nome do bairro</label><input id="districtManualInput" type="text" placeholder="Digite seu bairro" autocomplete="address-level3"><button type="button" id="districtManualConfirm" class="district-manual-confirm">Concluir</button></div><div class="district-search-wrap"><input id="districtSearch" class="district-search-input" type="search" placeholder="Pesquisar bairro cadastrado..." autocomplete="off" aria-label="Pesquisar bairro"></div><div id="districtOptions" class="district-list" role="listbox" aria-label="Bairros disponíveis"></div></section></div>
+<div id="spEditModal" class="modal-backdrop hidden" role="presentation" aria-hidden="true"><section class="promo-modal sp-edit-modal" role="dialog" aria-modal="true" aria-labelledby="spEditTitle"><div class="promo-modal-head"><h2 id="spEditTitle">Editar registro</h2><button class="modal-close" type="button" id="spEditClose" aria-label="Fechar">✕</button></div><div id="spEditBody"></div><p id="spEditError" class="sp-edit-error" role="alert" hidden></p><div class="promo-modal-actions"><button class="modal-cancel" type="button" id="spEditCancel">Cancelar</button><button class="modal-confirm" type="button" id="spEditSave">Salvar</button></div></section></div>
 <div id="pixPaymentModal" class="modal-backdrop hidden" role="presentation" aria-hidden="true">
  <section class="promo-modal pix-payment-modal" role="dialog" aria-modal="true" aria-labelledby="pixPaymentTitle">
   <div class="promo-modal-head"><h2 id="pixPaymentTitle">💠 Pagamento via Pix</h2><button type="button" class="modal-close" id="pixModalClose" aria-label="Fechar">✕</button></div>
@@ -3057,7 +3279,7 @@ const DEV_STATE = {
  cartTestActive:false, cartSnapshot:null, whatsappPreview:null
 };
 
-let DATA = {"estabelecimento":{"nome":"Paulistano Pizzaria","slogan":"Faça seu pedido de forma rápida e fácil.","whatsapp":"5584988486763","instagram":"@paulistanopizzaria_","moeda":"BRL","observacoes":["Preços sujeitos a alteração.","Promoções diferentes podem ser combinadas, respeitando os requisitos e limites de cada oferta.","Consulte disponibilidade."],"enderecoMaps":"https://maps.app.goo.gl/frhB7bonqd8AtRt67"},"cardapio":{"pizzas":{"tradicionais":[{"mais_pedido":3,"sabor":"Frango c/ requeijão Tirolez","precos":{"P_broto":33.0,"M":41.0,"G":49.0},"descricao":"Frango desfiado e requeijão Tirolez","ingredientes":["Muçarela","Frango desfiado","Requeijão Tirolez","Orégano"]},{"sabor":"Frango c/ cheddar","precos":{"P_broto":33.0,"M":41.0,"G":49.0},"descricao":"Frango desfiado e cheddar","ingredientes":["Muçarela","Frango desfiado","Cheddar","Orégano"]},{"sabor":"Francheddar","precos":{"P_broto":34.0,"M":43.0,"G":51.0},"ingredientes":["Frango desfiado","Milho","Cheddar","Orégano"]},{"sabor":"Frango c/ bacon","precos":{"P_broto":35.0,"M":44.0,"G":52.0},"descricao":"Frango desfiado e bacon","ingredientes":["Frango desfiado","Bacon em cubos","Muçarela","Orégano"]},{"sabor":"Frango c/ muçarela","precos":{"P_broto":30.0,"M":38.0,"G":46.0},"descricao":"Frango desfiado e muçarela"},{"sabor":"Frango c/ ervilha","precos":{"P_broto":30.0,"M":38.0,"G":46.0},"novo":true,"descricao":"Frango desfiado e ervilha"},{"sabor":"Frango c/ milho","precos":{"P_broto":30.0,"M":38.0,"G":46.0},"descricao":"Frango desfiado e milho","ingredientes":["Frango desfiado","Milho verde","Muçarela","Orégano"]},{"mais_pedido":2,"sabor":"Calabresa","precos":{"P_broto":28.0,"M":35.0,"G":43.0},"ingredientes":["Muçarela","Calabresa fatiada","Cebola","Orégano"]},{"sabor":"Calabresa c/ requeijão","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"descricao":"Calabresa e requeijão","ingredientes":["Calabresa fatiada","Cebola","Requeijão Tirolez","Orégano"]},{"sabor":"Portuguesa","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"ingredientes":["Presunto","Ovos cozido","Cebola","Muçarela","Orégano"]},{"sabor":"Mista","precos":{"P_broto":30.0,"M":37.0,"G":45.0},"ingredientes":["Presunto","Rodelas de tomate fresco","Muçarela","Orégano"]},{"mais_pedido":1,"sabor":"Muçarela","precos":{"P_broto":28.0,"M":35.0,"G":43.0},"ingredientes":["Muçarela","Rodelas de tomate fresco","Orégano"]},{"sabor":"Marguerita","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"ingredientes":["Muçarela","Rodelas de tomate fresco","Manjericão","Parmesão","Orégano"]},{"sabor":"Dois queijos","precos":{"P_broto":30.0,"M":37.0,"G":45.0},"ingredientes":["Requeijão Tirolez","Muçarela","Orégano"]},{"sabor":"Três queijos","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"ingredientes":["Requeijão Tirolez","Muçarela","Parmesão","Orégano"]}],"doces":[{"sabor":"Chocolate ao leite","precos":{"P_broto":25.0,"M":41.0,"G":49.0},"novo":true},{"sabor":"Brigadeiro","precos":{"P_broto":28.0,"M":43.0,"G":51.0},"ingredientes":["Chocolate ao leite","Granulado de chocolate"]},{"sabor":"Chocolate c/ M&M","precos":{"P_broto":30.0,"M":43.0,"G":51.0},"descricao":"Chocolate e confeitos M&M","ingredientes":["Chocolate ao leite","M&M"]},{"sabor":"Chocolate c/ morango","precos":{"P_broto":37.0,"M":47.0,"G":55.0},"descricao":"Chocolate e morango","ingredientes":["Chocolate ao leite","Morango"]},{"sabor":"Chocolate c/ banana","precos":{"P_broto":32.0,"M":42.0,"G":50.0},"descricao":"Chocolate e banana"},{"sabor":"Prestígio","precos":{"P_broto":32.0,"M":42.0,"G":50.0},"descricao":"Chocolate e coco"},{"sabor":"Afrodisíaca de amendoim","precos":{"P_broto":34.0,"M":44.0,"G":52.0}},{"sabor":"Nutella","precos":{"P_broto":40.0,"M":53.0,"G":61.0},"ingredientes":["Creme de avelã (Nutella)"]},{"sabor":"Nutella c/ morango","precos":{"P_broto":47.0,"M":60.0,"G":68.0},"descricao":"Nutella e morango","ingredientes":["Creme de avelã (Nutella)","Morango"]},{"sabor":"Banana nevada","precos":{"P_broto":35.0,"M":50.0,"G":58.0},"ingredientes":["Banana","Chocolate branco gratinado"]},{"sabor":"Romeu e Julieta","precos":{"P_broto":33.0,"M":47.0,"G":55.0},"descricao":"Goiabada e queijo","ingredientes":["Muçarela","Goiabada"]},{"sabor":"Ouro branco","precos":{"P_broto":37.0,"M":53.0,"G":61.0},"ingredientes":["Chocolate branco","Chocolate preto","Bombons Ouro Branco"]},{"sabor":"Oreo","precos":{"P_broto":36.0,"M":52.0,"G":60.0},"novo":true}],"especiais":[{"sabor":"Carne de sol","precos":{"P_broto":37.0,"M":45.0,"G":53.0},"ingredientes":["Carne de sol desfiada","Muçarela","Cebola","Orégano"]},{"sabor":"Nordestina","precos":{"P_broto":40.0,"M":50.0,"G":58.0},"ingredientes":["Muçarela","Carne de sol desfiada","Queijo coalho em cubos","Cebola","Orégano"]},{"sabor":"Carne especial","precos":{"P_broto":43.0,"M":55.0,"G":63.0},"ingredientes":["Carne de sol desfiada","Cebola","Cream cheese","Muçarela","Orégano"]},{"sabor":"Lombo aos 3 queijos","precos":{"P_broto":38.0,"M":49.0,"G":57.0},"ingredientes":["Lombinho canadense","Requeijão Tirolez","Cheddar","Muçarela","Orégano"]},{"sabor":"Do mestre","precos":{"P_broto":41.0,"M":53.0,"G":61.0},"ingredientes":["Lombinho canadense","Bacon","Requeijão Tirolez","Muçarela","Parmesão","Orégano"]},{"sabor":"Bacon","precos":{"P_broto":38.0,"M":48.0,"G":56.0},"ingredientes":["Bacon em cubos","Cebola","Muçarela","Orégano"]},{"sabor":"Bacon c/ cheddar","precos":{"P_broto":41.0,"M":52.0,"G":60.0},"descricao":"Bacon e cheddar","ingredientes":["Muçarela","Bacon em cubos","Cebola","Queijo cheddar","Orégano"]},{"sabor":"Brócolis c/ muçarela","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"descricao":"Brócolis e muçarela","ingredientes":["Brócolis","Bacon em cubos","Muçarela","Orégano"]},{"sabor":"Fit pizza","precos":{"P_broto":37.0,"M":45.0,"G":53.0},"ingredientes":["Brócolis","Palmito","Cream cheese","Orégano"]},{"sabor":"Palmito","precos":{"P_broto":37.0,"M":47.0,"G":55.0},"ingredientes":["Palmito","Bacon em cubos","Muçarela","Orégano"]},{"sabor":"Apreciata","precos":{"P_broto":35.0,"M":43.0,"G":51.0},"novo":true},{"sabor":"Portuguesa especial","precos":{"P_broto":39.0,"M":49.0,"G":57.0},"ingredientes":["Presunto","Ovos cozido","Palmito","Ervilha","Cebola","Muçarela","Orégano"]},{"sabor":"Paulistana","precos":{"P_broto":39.0,"M":50.0,"G":58.0},"ingredientes":["Calabresa","Palmito","Bacon","Cebola","Requeijão Tirolez","Orégano"]},{"sabor":"Mafiosa","precos":{"P_broto":37.0,"M":47.0,"G":55.0},"ingredientes":["Calabresa","Cebola","Bacon","Requeijão Tirolez","Parmesão","Orégano"]},{"sabor":"Baiana especial","precos":{"P_broto":35.0,"M":45.0,"G":53.0},"ingredientes":["Calabresa moída","Ervilha","Ovos","Tomate","Cebola","Muçarela","Orégano"]},{"sabor":"Doritos premium","precos":{"P_broto":44.0,"M":54.0,"G":62.0},"ingredientes":["Frango desfiado","Muçarela","Cheddar","Nacho de queijo Doritos","Orégano"]},{"sabor":"Caipira","precos":{"P_broto":40.0,"M":50.0,"G":58.0},"ingredientes":["Frango desfiado","Bacon em cubos","Milho verde","Requeijão Tirolez","Orégano"]},{"sabor":"Frango c/ cream cheese","precos":{"P_broto":40.0,"M":50.0,"G":58.0},"novo":true,"descricao":"Frango desfiado e cream cheese"},{"sabor":"Camarão","precos":{"P_broto":40.0,"M":50.0,"G":58.0},"ingredientes":["Muçarela","Camarão","Cebola","Orégano"]},{"sabor":"Camarão especial","precos":{"P_broto":45.0,"M":55.0,"G":63.0},"ingredientes":["Camarão","Cream cheese","Muçarela","Orégano"]},{"sabor":"Atum","precos":{"P_broto":36.0,"M":44.0,"G":52.0},"ingredientes":["Muçarela","Atum fresco","Cebola","Orégano"]},{"sabor":"Austrália","precos":{"P_broto":39.0,"M":47.0,"G":55.0},"ingredientes":["Atum fresco","Palmito","Ervilha","Cebola","Muçarela","Orégano"]},{"sabor":"Quatro queijos","precos":{"P_broto":37.0,"M":47.0,"G":55.0},"ingredientes":["Requeijão Tirolez","Muçarela","Provolone","Parmesão","Orégano"]}],"observacao_tamanhos":{"P_broto":"Pizza broto/individual","M":"Pizza média","G":"Pizza grande"}},"bordas_recheadas":[{"sabor":"Requeijão Tirolez","preco":12.0},{"sabor":"Cheddar","preco":12.0},{"sabor":"Goiabada","preco":10.0},{"sabor":"Chocolate","preco":12.0},{"sabor":"Requeijão Tirolês","preco":20.0,"premium":true},{"sabor":"Chocolate ao leite","preco":20.0,"premium":true},{"sabor":"Cream cheese","preco":16.0,"premium":true}],"bebidas":[{"nome":"Coca-Cola 1 L","preco":9.0},{"nome":"Coca-Cola 2 L","preco":16.0},{"nome":"Coca-Cola Zero 1 L","preco":10.0,"novo":true},{"nome":"Guaraná Antarctica 1 L","preco":7.0},{"nome":"Pepsi 1 L","preco":7.0}],"informacoes":{"preco_inicial_pizza_broto":25.0,"texto_preco_inicial":"A partir de R$ 25,00 — tem broto individual.","tamanhos":{"P_broto":"P (broto) / individual","M":"Média","G":"Grande"},"chamadas_do_cardapio":["Faça seu pedido!","Atendimento pelo WhatsApp!","Confira nossos produtos!","Qualidade para você!","Produtos selecionados!","Aproveite nossas opções!"]}},"promocoes":[{"nome":"Pizza grande por R$ 29,99","preco_promocional":29.99,"preco_original_anunciado":43.0,"tipo":"pizza_grande_meio_a_meio","sabores":["Muçarela","Calabresa"],"descricao":"Pizza grande com meia muçarela e meia calabresa.","restricoes":["Apenas balcão e retirada."],"contato_whatsapp":"5584988486763","instagram":"@paulistanopizzaria_","texto_original":"Pizza grande — meia mussarela e meia calabresa.","modo_atendimento":"Apenas balcão e retirada."},{"nome":"2 pizzas grandes por R$ 78,90","preco_promocional":78.9,"preco_original_anunciado":96.0,"quantidade_pizzas":2,"tamanho":"G","sabores_permitidos":["Muçarela","Calabresa","Mista","Frango com milho","Portuguesa","Marguerita"],"regra_sabores":"1 sabor por pizza","desconto_anunciado_maximo_percentual":18,"restricoes":["Não inclui pizza média de chocolate."],"texto_original":"Promoção de 2 pizzas grandes; 1 sabor por pizza."},{"nome":"Sábado de promoção: compre 2 pizzas grandes especiais e ganhe 1 pizza média de chocolate","quantidade_pizzas_pagas":2,"tamanho_pizzas_pagas":"G","categoria_pizzas_pagas":"especiais","brinde":{"quantidade":1,"produto":"Pizza de chocolate","tamanho":"M"},"preco_promocional":null,"restricoes":["Limitada a 1 pizza média doce por cliente ou endereço."],"texto_original":"Compre duas pizzas grandes especiais e leve uma pizza média de chocolate."}],"notas_de_transcricao":["Os preços foram conferidos visualmente nas imagens fornecidas; confirmar com a pizzaria antes de atualizar preços de venda.","O cardápio apresenta 15 sabores tradicionais, 13 doces e 23 especiais, totalizando 51 sabores de pizza listados.","Os selos NOVO! foram preservados nos itens em que aparecem na imagem: Frango c/ ervilha, Chocolate ao leite, Oreo, Apreciata, Frango c/ cream cheese e Coca-Cola Zero 1 L.","O texto da marca do requeijão foi normalizado como Tirolez; na arte, o nome aparece em letras maiúsculas sem acento.","Os nomes dos sabores foram mantidos conforme aparecem na arte, inclusive nomes comerciais como Francheddar e Apreciata.","A promoção da pizza grande por R$ 29,99 mostra preço anterior de R$ 43,00 e é restrita a balcão/retirada.","A promoção de 2 pizzas grandes por R$ 78,90 mostra preço anterior de R$ 96,00 e anuncia desconto de até 18%.","A promoção de sábado não mostra preço; anuncia 2 pizzas grandes especiais e 1 pizza média de chocolate como brinde."]}
+let DATA = {"estabelecimento":{"nome":"Paulistano Pizzaria","slogan":"Faça seu pedido de forma rápida e fácil.","whatsapp":"5584988486763","instagram":"@paulistanopizzaria_","moeda":"BRL","observacoes":["Preços sujeitos a alteração.","Promoções diferentes podem ser combinadas, respeitando os requisitos e limites de cada oferta.","Consulte disponibilidade."],"enderecoMaps":"https://maps.app.goo.gl/frhB7bonqd8AtRt67"},"cardapio":{"pizzas":{"tradicionais":[{"mais_pedido":3,"sabor":"Frango c/ requeijão Tirolez","precos":{"P_broto":33.0,"M":41.0,"G":49.0},"descricao":"Frango desfiado e requeijão Tirolez","ingredientes":["Muçarela","Frango desfiado","Requeijão Tirolez","Orégano"]},{"sabor":"Frango c/ cheddar","precos":{"P_broto":33.0,"M":41.0,"G":49.0},"descricao":"Frango desfiado e cheddar","ingredientes":["Muçarela","Frango desfiado","Cheddar","Orégano"]},{"sabor":"Francheddar","precos":{"P_broto":34.0,"M":43.0,"G":51.0},"ingredientes":["Frango desfiado","Milho","Cheddar","Orégano"]},{"sabor":"Frango c/ bacon","precos":{"P_broto":35.0,"M":44.0,"G":52.0},"descricao":"Frango desfiado e bacon","ingredientes":["Frango desfiado","Bacon em cubos","Muçarela","Orégano"]},{"sabor":"Frango c/ muçarela","precos":{"P_broto":30.0,"M":38.0,"G":46.0},"descricao":"Frango desfiado e muçarela"},{"sabor":"Frango c/ ervilha","precos":{"P_broto":30.0,"M":38.0,"G":46.0},"novo":true,"descricao":"Frango desfiado e ervilha","ingredientes":["Frango desfiado","Muçarela","Ervilha"]},{"sabor":"Frango c/ milho","precos":{"P_broto":30.0,"M":38.0,"G":46.0},"descricao":"Frango desfiado e milho","ingredientes":["Frango desfiado","Milho verde","Muçarela","Orégano"]},{"mais_pedido":2,"sabor":"Calabresa","precos":{"P_broto":28.0,"M":35.0,"G":43.0},"ingredientes":["Muçarela","Calabresa fatiada","Cebola","Orégano"]},{"sabor":"Calabresa c/ requeijão","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"descricao":"Calabresa e requeijão","ingredientes":["Calabresa fatiada","Cebola","Requeijão Tirolez","Orégano"]},{"sabor":"Portuguesa","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"ingredientes":["Presunto","Ovos cozido","Cebola","Muçarela","Orégano"]},{"sabor":"Mista","precos":{"P_broto":30.0,"M":37.0,"G":45.0},"ingredientes":["Presunto","Rodelas de tomate fresco","Muçarela","Orégano"]},{"mais_pedido":1,"sabor":"Muçarela","precos":{"P_broto":28.0,"M":35.0,"G":43.0},"ingredientes":["Muçarela","Rodelas de tomate fresco","Orégano"]},{"sabor":"Marguerita","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"ingredientes":["Muçarela","Rodelas de tomate fresco","Manjericão","Parmesão","Orégano"]},{"sabor":"Dois queijos","precos":{"P_broto":30.0,"M":37.0,"G":45.0},"ingredientes":["Requeijão Tirolez","Muçarela","Orégano"]},{"sabor":"Três queijos","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"ingredientes":["Requeijão Tirolez","Muçarela","Parmesão","Orégano"]}],"doces":[{"mais_pedido":4,"sabor":"Chocolate ao leite","precos":{"P_broto":25.0,"M":41.0,"G":49.0}},{"sabor":"Brigadeiro","precos":{"P_broto":28.0,"M":43.0,"G":51.0},"ingredientes":["Chocolate ao leite","Granulado de chocolate"]},{"sabor":"Chocolate c/ M&M","precos":{"P_broto":30.0,"M":43.0,"G":51.0},"descricao":"Chocolate e confeitos M&M","ingredientes":["Chocolate ao leite","M&M"]},{"sabor":"Chocolate c/ morango","precos":{"P_broto":37.0,"M":47.0,"G":55.0},"descricao":"Chocolate e morango","ingredientes":["Chocolate ao leite","Morango"]},{"sabor":"Chocolate c/ banana","precos":{"P_broto":32.0,"M":42.0,"G":50.0},"descricao":"Chocolate e banana"},{"sabor":"Prestígio","precos":{"P_broto":32.0,"M":42.0,"G":50.0},"descricao":"Chocolate e coco"},{"sabor":"Afrodisíaca de amendoim","precos":{"P_broto":34.0,"M":44.0,"G":52.0}},{"sabor":"Nutella","precos":{"P_broto":40.0,"M":53.0,"G":61.0},"ingredientes":["Creme de avelã (Nutella)"]},{"sabor":"Nutella c/ morango","precos":{"P_broto":47.0,"M":60.0,"G":68.0},"descricao":"Nutella e morango","ingredientes":["Creme de avelã (Nutella)","Morango"]},{"sabor":"Banana nevada","precos":{"P_broto":35.0,"M":50.0,"G":58.0},"ingredientes":["Banana","Chocolate branco gratinado"]},{"sabor":"Romeu e Julieta","precos":{"P_broto":33.0,"M":47.0,"G":55.0},"descricao":"Goiabada e queijo","ingredientes":["Muçarela","Goiabada"]},{"sabor":"Ouro branco","precos":{"P_broto":37.0,"M":53.0,"G":61.0},"ingredientes":["Chocolate branco","Chocolate preto","Bombons Ouro Branco"]},{"sabor":"Oreo","precos":{"P_broto":36.0,"M":52.0,"G":60.0},"novo":true,"ingredientes":["Chocolate branco","Oreo"]}],"especiais":[{"mais_pedido":4,"sabor":"Carne de sol","precos":{"P_broto":37.0,"M":45.0,"G":53.0},"ingredientes":["Carne de sol desfiada","Muçarela","Cebola","Orégano"]},{"mais_pedido":5,"sabor":"Nordestina","precos":{"P_broto":40.0,"M":50.0,"G":58.0},"ingredientes":["Muçarela","Carne de sol desfiada","Queijo coalho em cubos","Cebola","Orégano"]},{"sabor":"Carne especial","precos":{"P_broto":43.0,"M":55.0,"G":63.0},"ingredientes":["Carne de sol desfiada","Cebola","Cream cheese","Muçarela","Orégano"]},{"sabor":"Lombo aos 3 queijos","precos":{"P_broto":38.0,"M":49.0,"G":57.0},"ingredientes":["Lombinho canadense","Requeijão Tirolez","Cheddar","Muçarela","Orégano"]},{"sabor":"Do mestre","precos":{"P_broto":41.0,"M":53.0,"G":61.0},"ingredientes":["Lombinho canadense","Bacon","Requeijão Tirolez","Muçarela","Parmesão","Orégano"]},{"sabor":"Bacon","precos":{"P_broto":38.0,"M":48.0,"G":56.0},"ingredientes":["Bacon em cubos","Cebola","Muçarela","Orégano"]},{"sabor":"Bacon c/ cheddar","precos":{"P_broto":41.0,"M":52.0,"G":60.0},"descricao":"Bacon e cheddar","ingredientes":["Muçarela","Bacon em cubos","Cebola","Queijo cheddar","Orégano"]},{"sabor":"Brócolis c/ muçarela","precos":{"P_broto":32.0,"M":40.0,"G":48.0},"descricao":"Brócolis e muçarela","ingredientes":["Brócolis","Bacon em cubos","Muçarela","Orégano"]},{"sabor":"Fit pizza","precos":{"P_broto":37.0,"M":45.0,"G":53.0},"ingredientes":["Brócolis","Palmito","Cream cheese","Orégano"]},{"sabor":"Palmito","precos":{"P_broto":37.0,"M":47.0,"G":55.0},"ingredientes":["Palmito","Bacon em cubos","Muçarela","Orégano"]},{"sabor":"Apreciata","precos":{"P_broto":35.0,"M":43.0,"G":51.0},"novo":true,"ingredientes":["Frango desfiado","Brócolis","Palmito","Muçarela"]},{"sabor":"Portuguesa especial","precos":{"P_broto":39.0,"M":49.0,"G":57.0},"ingredientes":["Presunto","Ovos cozido","Palmito","Ervilha","Cebola","Muçarela","Orégano"]},{"sabor":"Paulistana","precos":{"P_broto":39.0,"M":50.0,"G":58.0},"ingredientes":["Calabresa","Palmito","Bacon","Cebola","Requeijão Tirolez","Orégano"]},{"sabor":"Mafiosa","precos":{"P_broto":37.0,"M":47.0,"G":55.0},"ingredientes":["Calabresa","Cebola","Bacon","Requeijão Tirolez","Parmesão","Orégano"]},{"sabor":"Baiana especial","precos":{"P_broto":35.0,"M":45.0,"G":53.0},"ingredientes":["Calabresa moída","Ervilha","Ovos","Tomate","Cebola","Muçarela","Orégano"]},{"sabor":"Doritos premium","precos":{"P_broto":44.0,"M":54.0,"G":62.0},"ingredientes":["Frango desfiado","Muçarela","Cheddar","Nacho de queijo Doritos","Orégano"]},{"sabor":"Caipira","precos":{"P_broto":40.0,"M":50.0,"G":58.0},"ingredientes":["Frango desfiado","Bacon em cubos","Milho verde","Requeijão Tirolez","Orégano"]},{"sabor":"Frango c/ cream cheese","precos":{"P_broto":40.0,"M":50.0,"G":58.0},"novo":true,"descricao":"Frango desfiado e cream cheese","ingredientes":["Muçarela","Frango desfiado","Cream cheese"]},{"mais_pedido":6,"sabor":"Camarão","precos":{"P_broto":40.0,"M":50.0,"G":58.0},"ingredientes":["Muçarela","Camarão","Cebola","Orégano"]},{"sabor":"Camarão especial","precos":{"P_broto":45.0,"M":55.0,"G":63.0},"ingredientes":["Camarão","Cream cheese","Muçarela","Orégano"]},{"sabor":"Atum","precos":{"P_broto":36.0,"M":44.0,"G":52.0},"ingredientes":["Muçarela","Atum fresco","Cebola","Orégano"]},{"sabor":"Austrália","precos":{"P_broto":39.0,"M":47.0,"G":55.0},"ingredientes":["Atum fresco","Palmito","Ervilha","Cebola","Muçarela","Orégano"]},{"sabor":"Quatro queijos","precos":{"P_broto":37.0,"M":47.0,"G":55.0},"ingredientes":["Requeijão Tirolez","Muçarela","Provolone","Parmesão","Orégano"]}],"observacao_tamanhos":{"P_broto":"Pizza broto/individual","M":"Pizza média","G":"Pizza grande"}},"bordas_recheadas":[{"sabor":"Requeijão Tirolez","preco":12.0},{"sabor":"Cheddar","preco":12.0},{"sabor":"Goiabada","preco":10.0},{"sabor":"Chocolate","preco":12.0},{"sabor":"Requeijão Tirolês","preco":20.0,"premium":true},{"sabor":"Chocolate ao leite","preco":20.0,"premium":true},{"sabor":"Cream cheese","preco":16.0,"premium":true}],"bebidas":[{"nome":"Coca-Cola 1 L","preco":9.0},{"nome":"Coca-Cola 2 L","preco":16.0},{"nome":"Coca-Cola Zero 1 L","preco":10.0,"novo":true},{"nome":"Guaraná Antarctica 1 L","preco":7.0},{"nome":"Pepsi 1 L","preco":7.0}],"informacoes":{"preco_inicial_pizza_broto":25.0,"texto_preco_inicial":"A partir de R$ 25,00 — tem broto individual.","tamanhos":{"P_broto":"P (broto) / individual","M":"Média","G":"Grande"},"chamadas_do_cardapio":["Faça seu pedido!","Atendimento pelo WhatsApp!","Confira nossos produtos!","Qualidade para você!","Produtos selecionados!","Aproveite nossas opções!"]}},"promocoes":[{"nome":"Pizza grande por R$ 29,99","preco_promocional":29.99,"preco_original_anunciado":43.0,"tipo":"pizza_grande_meio_a_meio","sabores":["Muçarela","Calabresa"],"descricao":"Pizza grande com meia muçarela e meia calabresa.","restricoes":["Apenas balcão e retirada."],"contato_whatsapp":"5584988486763","instagram":"@paulistanopizzaria_","texto_original":"Pizza grande — meia mussarela e meia calabresa.","modo_atendimento":"Apenas balcão e retirada."},{"nome":"2 pizzas grandes por R$ 78,90","preco_promocional":78.9,"preco_original_anunciado":96.0,"quantidade_pizzas":2,"tamanho":"G","sabores_permitidos":["Muçarela","Calabresa","Mista","Frango com milho","Portuguesa","Marguerita"],"regra_sabores":"1 sabor por pizza","desconto_anunciado_maximo_percentual":18,"restricoes":["Não inclui pizza média de chocolate."],"texto_original":"Promoção de 2 pizzas grandes; 1 sabor por pizza."},{"nome":"Sábado de promoção: compre 2 pizzas grandes especiais e ganhe 1 pizza média de chocolate","quantidade_pizzas_pagas":2,"tamanho_pizzas_pagas":"G","categoria_pizzas_pagas":"especiais","brinde":{"quantidade":1,"produto":"Pizza de chocolate","tamanho":"M"},"preco_promocional":null,"restricoes":["Limitada a 1 pizza média doce por cliente ou endereço."],"texto_original":"Compre duas pizzas grandes especiais e leve uma pizza média de chocolate."}],"notas_de_transcricao":["Os preços foram conferidos visualmente nas imagens fornecidas; confirmar com a pizzaria antes de atualizar preços de venda.","O cardápio apresenta 15 sabores tradicionais, 13 doces e 23 especiais, totalizando 51 sabores de pizza listados.","Os selos NOVO! foram preservados nos demais itens em que aparecem na imagem: Frango c/ ervilha, Oreo, Apreciata, Frango c/ cream cheese e Coca-Cola Zero 1 L. O emblema NOVO! foi removido de Chocolate ao leite conforme solicitação.","O texto da marca do requeijão foi normalizado como Tirolez; na arte, o nome aparece em letras maiúsculas sem acento.","Os nomes dos sabores foram mantidos conforme aparecem na arte, inclusive nomes comerciais como Francheddar e Apreciata.","A promoção da pizza grande por R$ 29,99 mostra preço anterior de R$ 43,00 e é restrita a balcão/retirada.","A promoção de 2 pizzas grandes por R$ 78,90 mostra preço anterior de R$ 96,00 e anuncia desconto de até 18%.","A promoção de sábado não mostra preço; anuncia 2 pizzas grandes especiais e 1 pizza média de chocolate como brinde."]}
 
 
 // CONFIGURAÇÃO PIX DA PIZZARIA — dados confirmados da conta recebedora.
@@ -3408,8 +3630,53 @@ const SAVED_CUSTOMER_KEY='pdv_cliente_dados_v1';
 const SAVED_DISTRICT_KEY='pdv_bairro_entrega_v1';
 // RASCUNHO DO CARRINHO — armazenamento somente neste navegador/dispositivo.
 const CART_DRAFT_STORAGE_KEY='pdv_carrinho_em_andamento_v1';
-const CART_DRAFT_VERSION=1;
+const CART_DRAFT_VERSION=2;
 const CART_DRAFT_EXPIRY_MS=12*60*60*1000;
+// ID permanente do pedido: separado da numeração operacional (marcador N° (id)).
+const PDV_ORDER_ID_STORAGE_KEY='paulistano_pedido_id_atual_v1';
+const PDV_ORDER_ID_PATTERN=/^PP-\d{8}-\d{6}-\d{3}-[a-f0-9]{32}$/i;
+let currentPdvOrderIdMemory=null;
+function isValidPdvOrderId(value){return typeof value==='string'&&PDV_ORDER_ID_PATTERN.test(value);}
+function generatePdvOrderId(createdAt=new Date()){
+ const date=createdAt instanceof Date&&Number.isFinite(createdAt.getTime())?createdAt:new Date();
+ const pad=(value,size=2)=>String(value).padStart(size,'0');
+ const datePart=`${date.getFullYear()}${pad(date.getMonth()+1)}${pad(date.getDate())}`;
+ const timePart=`${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+ const millisPart=pad(date.getMilliseconds(),3);
+ const cryptoApi=window.crypto;
+ let randomPart='';
+ if(cryptoApi&&typeof cryptoApi.randomUUID==='function'){
+  randomPart=cryptoApi.randomUUID().replace(/-/g,'').toLowerCase();
+ }else if(cryptoApi&&typeof cryptoApi.getRandomValues==='function'){
+  const bytes=new Uint8Array(16);
+  cryptoApi.getRandomValues(bytes);
+  bytes[6]=(bytes[6]&0x0f)|0x40;
+  bytes[8]=(bytes[8]&0x3f)|0x80;
+  randomPart=Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
+ }else{
+  throw new Error('Este navegador não disponibiliza a API Crypto necessária para gerar um identificador seguro.');
+ }
+ return `PP-${datePart}-${timePart}-${millisPart}-${randomPart}`;
+}
+function readCurrentPdvOrderId(){
+ if(isValidPdvOrderId(currentPdvOrderIdMemory))return currentPdvOrderIdMemory;
+ try{
+  const stored=window.localStorage.getItem(PDV_ORDER_ID_STORAGE_KEY);
+  if(isValidPdvOrderId(stored)){currentPdvOrderIdMemory=stored;return stored;}
+ }catch(error){}
+ return null;
+}
+function saveCurrentPdvOrderId(orderId){
+ if(!isValidPdvOrderId(orderId))return false;
+ currentPdvOrderIdMemory=orderId;
+ try{window.localStorage.setItem(PDV_ORDER_ID_STORAGE_KEY,orderId);return true;}
+ catch(error){return false;}
+}
+function clearCurrentPdvOrderId(){
+ currentPdvOrderIdMemory=null;
+ try{window.localStorage.removeItem(PDV_ORDER_ID_STORAGE_KEY);return true;}
+ catch(error){return false;}
+}
 let cartDraftStorageAvailable=true;
 let cartDraftRecoveryPending=false;
 let pendingCartDraft=null;
@@ -3453,16 +3720,123 @@ function getCartDraftDecisionState(){
   sundayGiftDecision:['accepted','declined',null].includes(sundayGiftDecision)?sundayGiftDecision:null
  };
 }
+// O rascunho inclui todos os campos editáveis do checkout, não apenas os campos
+// conhecidos hoje. Isso permite acrescentar novos campos sem esquecer o salvamento.
+let cartDraftRestoring=false;
+let cartDraftSaveTimer=null;
+function getCheckoutWizardStepForDraft(){
+ const label=document.getElementById('checkoutStepCount')?.textContent||'';
+ const match=label.match(/Etapa\s+(\d+)\s+de\s+4/i);
+ const step=match?Number(match[1]):1;
+ return Number.isInteger(step)&&step>=1&&step<=4?step:1;
+}
+function captureCartDraftFormState(){
+ const root=document.querySelector('.cart');
+ const fields={};
+ if(!root)return fields;
+ root.querySelectorAll('input[id],select[id],textarea[id]').forEach(element=>{
+  if(!element.id)return;
+  if(element instanceof HTMLInputElement&&['button','submit','reset','file','image'].includes(element.type))return;
+  const state={value:String(element.value??'')};
+  if(element.type==='checkbox'||element.type==='radio')state.checked=!!element.checked;
+  fields[element.id]=state;
+ });
+ return fields;
+}
+function restoreCartDraftFormState(savedState,issues=[]){
+ const root=document.querySelector('.cart');
+ if(!root||!savedState||typeof savedState!=='object'||Array.isArray(savedState))return issues;
+ const restoredElements=[];
+ cartDraftRestoring=true;
+ try{
+  Object.entries(savedState).forEach(([id,rawState])=>{
+   const element=document.getElementById(id);
+   if(!element||!root.contains(element))return;
+   if(!(element instanceof HTMLInputElement||element instanceof HTMLSelectElement||element instanceof HTMLTextAreaElement))return;
+   const state=rawState&&typeof rawState==='object'&&!Array.isArray(rawState)?rawState:{value:rawState};
+   const value=String(state.value??'');
+   if(element instanceof HTMLSelectElement&&value&&!Array.from(element.options).some(option=>option.value===value)){
+    issues.push(`O campo ${id} não pôde ser restaurado porque a opção salva não existe mais.`);
+    return;
+   }
+   if(element.type==='checkbox'||element.type==='radio')element.checked=state.checked===true;
+   else element.value=value;
+   restoredElements.push(element);
+  });
+  // Dispare os eventos existentes para atualizar seletores e validações visuais.
+  // O bloqueio evita que a restauração gere salvamentos intermediários.
+  restoredElements.forEach(element=>{
+   element.dispatchEvent(new Event('input',{bubbles:true}));
+   element.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+ }finally{
+  cartDraftRestoring=false;
+ }
+ syncDeliverySelectionUI(document.getElementById('delivery')?.value);
+ if(typeof updateDistrictTrigger==='function')updateDistrictTrigger();
+ const payment=document.getElementById('payment');
+ const changeField=document.getElementById('changeField');
+ if(changeField)changeField.classList.toggle('hidden',payment?.value!=='Dinheiro');
+ if(typeof updateCashChangeValidation==='function')updateCashChangeValidation();
+ return issues;
+}
+function scheduleCartDraftSave(){
+ if(cartDraftRestoring||!cartDraftInitializationDone||cartDraftRecoveryPending||!cart.length)return;
+ if(cartDraftSaveTimer)window.clearTimeout(cartDraftSaveTimer);
+ cartDraftSaveTimer=window.setTimeout(()=>{
+  cartDraftSaveTimer=null;
+  persistCartDraft();
+ },180);
+}
+function flushScheduledCartDraftSave(){
+ if(!cartDraftSaveTimer)return;
+ window.clearTimeout(cartDraftSaveTimer);
+ cartDraftSaveTimer=null;
+ persistCartDraft();
+}
+function bindCartDraftAutosave(){
+ const root=document.querySelector('.cart');
+ if(!root||root.dataset.cartDraftAutosaveBound==='true')return;
+ root.dataset.cartDraftAutosaveBound='true';
+ const handleFormChange=event=>{
+  const element=event.target;
+  if(cartDraftRestoring||!element||!element.matches||!element.matches('input,select,textarea'))return;
+  // Observações por produto só passam a integrar o pedido quando o cliente toca em Salvar.
+  if(element.hasAttribute('data-item-observation'))return;
+  scheduleCartDraftSave();
+ };
+ root.addEventListener('input',handleFormChange);
+ root.addEventListener('change',handleFormChange);
+ window.addEventListener('pagehide',flushScheduledCartDraftSave);
+ window.addEventListener('beforeunload',flushScheduledCartDraftSave);
+}
+function migrateCartDraftSnapshot(snapshot){
+ if(!snapshot||typeof snapshot!=='object'||Array.isArray(snapshot))return null;
+ if(snapshot.version===1){
+  const hadFormState=!!(snapshot.formState&&typeof snapshot.formState==='object'&&!Array.isArray(snapshot.formState));
+  const legacyStep=Number(snapshot.checkoutStep);
+  return {...snapshot,version:CART_DRAFT_VERSION,formState:hadFormState?snapshot.formState:{},checkoutStep:Number.isInteger(legacyStep)&&legacyStep>=1&&legacyStep<=4?legacyStep:1,legacyFormStateMissing:!hadFormState};
+ }
+ if(snapshot.version===CART_DRAFT_VERSION){
+  if(!snapshot.formState||typeof snapshot.formState!=='object'||Array.isArray(snapshot.formState))snapshot.formState={};
+  if(!Number.isInteger(Number(snapshot.checkoutStep))||Number(snapshot.checkoutStep)<1||Number(snapshot.checkoutStep)>4)snapshot.checkoutStep=1;
+  return snapshot;
+ }
+ return snapshot;
+}
 function persistCartDraft(){
+ if(cartDraftRestoring)return false;
+ if(cartDraftSaveTimer){window.clearTimeout(cartDraftSaveTimer);cartDraftSaveTimer=null;}
  if(DEV_MODE&&DEV_STATE.cartTestActive)return false;
  if(!cartDraftInitializationDone||cartDraftRecoveryPending)return false;
- if(!cartDraftStorageAvailable)return false;
  if(!Array.isArray(cart)||!cart.length){
   const removed=removeStoredCartDraft();
+  if(!readPendingWhatsAppOrder())clearCurrentPdvOrderId();
   if(removed&&cartDraftStatusMessage.startsWith('Pedido salvo automaticamente'))setCartDraftStatus('');
   updateCartDraftRecoveryUI();
   return removed;
  }
+ if(!cartDraftStorageAvailable)return false;
  try{
   const now=new Date().toISOString();
   let createdAt=now;
@@ -3472,7 +3846,7 @@ function persistCartDraft(){
   }catch(error){}
   const deliveryMode=document.getElementById('delivery')?.value==='Retirada no balcão'?'Retirada no balcão':'Entrega';
   const schedule=typeof window.getScheduleStateForDraft==='function'?window.getScheduleStateForDraft():null;
-  const snapshot={version:CART_DRAFT_VERSION,createdAt,updatedAt:now,deliveryMode,items:cart,decisions:getCartDraftDecisionState(),schedule};
+  const snapshot={version:CART_DRAFT_VERSION,createdAt,updatedAt:now,deliveryMode,orderId:readCurrentPdvOrderId()||null,items:cart,decisions:getCartDraftDecisionState(),schedule,formState:captureCartDraftFormState(),checkoutStep:getCheckoutWizardStepForDraft()};
   window.localStorage.setItem(CART_DRAFT_STORAGE_KEY,JSON.stringify(snapshot));
   cartDraftStorageAvailable=true;
   if(!cartDraftStatusMessage||cartDraftStatusMessage.startsWith('Pedido salvo automaticamente'))setCartDraftStatus('Pedido salvo automaticamente neste navegador.');
@@ -3495,20 +3869,35 @@ function initializeCartDraftRecovery(){
   setCartDraftStatus('O armazenamento local está indisponível neste navegador. Você pode continuar, mas o pedido não poderá ser recuperado após fechar a página.');
   updateCartDraftRecoveryUI();return;
  }
- if(!raw){updateCartDraftRecoveryUI();return;}
+ if(!raw){
+  const pendingOrder=readPendingWhatsAppOrder();
+  if(pendingOrder&&isValidPdvOrderId(pendingOrder.orderId))saveCurrentPdvOrderId(pendingOrder.orderId);
+  else clearCurrentPdvOrderId();
+  updateCartDraftRecoveryUI();return;
+ }
  let snapshot;
- try{snapshot=JSON.parse(raw);}
+ try{snapshot=JSON.parse(raw);snapshot=migrateCartDraftSnapshot(snapshot);}
  catch(error){
-  removeStoredCartDraft();setCartDraftStatus('O pedido salvo estava corrompido e foi descartado por segurança.');updateCartDraftRecoveryUI();return;
+  removeStoredCartDraft();
+  if(!readPendingWhatsAppOrder())clearCurrentPdvOrderId();
+  setCartDraftStatus('O pedido salvo estava corrompido e foi descartado por segurança.');updateCartDraftRecoveryUI();return;
  }
  if(!snapshot||typeof snapshot!=='object'||snapshot.version!==CART_DRAFT_VERSION||!Array.isArray(snapshot.items)||!snapshot.items.length||snapshot.items.length>100||typeof snapshot.updatedAt!=='string'){
-  removeStoredCartDraft();setCartDraftStatus('Um pedido salvo estava inválido ou era de uma versão incompatível e foi descartado por segurança.');updateCartDraftRecoveryUI();return;
+  removeStoredCartDraft();
+  if(!readPendingWhatsAppOrder())clearCurrentPdvOrderId();
+  setCartDraftStatus('Um pedido salvo estava inválido ou era de uma versão incompatível e foi descartado por segurança.');updateCartDraftRecoveryUI();return;
  }
  const updatedAt=Date.parse(snapshot.updatedAt);
  const age=Date.now()-updatedAt;
  if(!Number.isFinite(updatedAt)||age<0||age>CART_DRAFT_EXPIRY_MS){
-  removeStoredCartDraft();setCartDraftStatus(age>CART_DRAFT_EXPIRY_MS?'O pedido salvo expirou após 12 horas e foi descartado.':'A data do pedido salvo é inválida. O rascunho foi descartado por segurança.');updateCartDraftRecoveryUI();return;
+  removeStoredCartDraft();
+  if(!readPendingWhatsAppOrder())clearCurrentPdvOrderId();
+  setCartDraftStatus(age>CART_DRAFT_EXPIRY_MS?'O pedido salvo expirou após 12 horas e foi descartado.':'A data do pedido salvo é inválida. O rascunho foi descartado por segurança.');updateCartDraftRecoveryUI();return;
  }
+ const pendingOrder=readPendingWhatsAppOrder();
+ const recoveredOrderId=isValidPdvOrderId(snapshot.orderId)?snapshot.orderId:(pendingOrder&&isValidPdvOrderId(pendingOrder.orderId)?pendingOrder.orderId:readCurrentPdvOrderId());
+ if(recoveredOrderId){snapshot.orderId=recoveredOrderId;saveCurrentPdvOrderId(recoveredOrderId);}
+ else if(snapshot.orderId!==undefined)delete snapshot.orderId;
  pendingCartDraft=snapshot;cartDraftRecoveryPending=true;cartDraftStorageAvailable=true;
  cartDraftStatusMessage='';updateCartDraftRecoveryUI();
 }
@@ -3696,8 +4085,16 @@ function recoverCartDraft(){
  const previousCart=cart;
  cart=result.items;
  const savedDeliveryFallback=snapshot.deliveryMode==='Retirada no balcão'?'Retirada no balcão':'Entrega';
- const scheduleRestore=typeof window.restoreScheduleFromDraft==='function'?window.restoreScheduleFromDraft(snapshot.schedule,savedDeliveryFallback):{valid:true,confirmed:false,delivery:savedDeliveryFallback,issue:''};
+ restoreCartDraftFormState(snapshot.formState,result.issues);
+ let scheduleRestore;
+ cartDraftRestoring=true;
+ try{
+  scheduleRestore=typeof window.restoreScheduleFromDraft==='function'?window.restoreScheduleFromDraft(snapshot.schedule,savedDeliveryFallback):{valid:true,confirmed:false,delivery:savedDeliveryFallback,issue:''};
+ }finally{
+  cartDraftRestoring=false;
+ }
  if(scheduleRestore&&scheduleRestore.issue)result.issues.push(scheduleRestore.issue);
+ if(snapshot.legacyFormStateMissing)result.issues.push('Este pedido foi salvo por uma versão anterior que não armazenava todos os campos da finalização. Os produtos e demais dados disponíveis foram preservados, mas os campos que não existiam no salvamento antigo precisam ser conferidos.');
  if(!validateCartPromotionCompatibility(false)){
   cart=previousCart;
   const recoveryError=document.getElementById('cartDraftRecoveryError');
@@ -3717,9 +4114,7 @@ function recoverCartDraft(){
  const delivery=document.getElementById('delivery');if(delivery)delivery.value=deliveryMode;
  if(cart.some(item=>item&&item.promotionCode==='P1')&&delivery)delivery.value='Retirada no balcão';
  syncDeliverySelectionUI(delivery?.value);
- const payment=document.getElementById('payment');if(payment)payment.value='';
- const change=document.getElementById('change');if(change)change.value='';
- const changeField=document.getElementById('changeField');if(changeField)changeField.classList.add('hidden');
+ // Preserve pagamento e troco restaurados. Somente o estado transitório do Pix é descartado.
  closePixPaymentModal();pixModalPayload='';pixModalAmount=0;
  // Reavalie benefícios no dia atual, sem reutilizar qualquer estado de pagamento anterior.
  saturdayPromoSnapshot.eligibleCount=isSaturdayPromoDay()?countSaturdaySpecialLargePizzas():0;
@@ -3736,12 +4131,15 @@ function recoverCartDraft(){
  setCartDraftStatus(result.issues.length?'Pedido recuperado com ajustes: '+result.issues.join(' '):'Pedido recuperado. Confira os produtos, valores, entrega e forma de pagamento antes de continuar.');
  renderCart();
  switchNavigationPage('cart');
+ if(typeof showCheckoutWizardStep==='function')showCheckoutWizardStep(snapshot.checkoutStep||1,false);
+ persistCartDraft();
 }
 function discardCartDraft(){
  if(!cartDraftRecoveryPending&&!pendingCartDraft)return;
  if(!window.confirm('Deseja descartar o pedido anterior salvo neste navegador?'))return;
  const removed=removeStoredCartDraft();
  pendingCartDraft=null;cartDraftRecoveryPending=false;
+ if(!readPendingWhatsAppOrder())clearCurrentPdvOrderId();
  const recoverButton=document.getElementById('recoverCartDraft');if(recoverButton)recoverButton.disabled=false;
  setCartDraftStatus(removed?'Pedido anterior descartado.':'Não foi possível apagar o pedido salvo neste navegador.');
  updateCartDraftRecoveryUI();
@@ -3757,6 +4155,7 @@ function startNewOrderExplicitly(){
 }
 function bindCartDraftRecovery(){
  if(cartDraftRecoveryBound)return;cartDraftRecoveryBound=true;
+ bindCartDraftAutosave();
  document.getElementById('recoverCartDraft')?.addEventListener('click',recoverCartDraft);
  document.getElementById('discardCartDraft')?.addEventListener('click',discardCartDraft);
  document.getElementById('startNewOrder')?.addEventListener('click',startNewOrderExplicitly);
@@ -3796,6 +4195,7 @@ function updateRepeatLastOrderUI(){
 function repeatLastOrder(){
  const last=readLastOrder();
  if(!last||cart.length||cartDraftRecoveryPending)return;
+ clearCurrentPdvOrderId();
  let result;
  try{result=restoreSavedCartItems(last.items);}
  catch(error){setCartDraftStatus('Não foi possível repetir o último pedido: '+(error?.message||'itens indisponíveis.'));return;}
@@ -3822,7 +4222,41 @@ function repeatLastOrder(){
 const PENDING_WHATSAPP_ORDER_KEY='pdv_envio_whatsapp_pendente_v1';
 let pendingWhatsAppOrderMemory=null;
 function readPendingWhatsAppOrder(){
- try{const raw=window.localStorage.getItem(PENDING_WHATSAPP_ORDER_KEY);if(raw){const value=JSON.parse(raw);if(value&&value.version===1&&Array.isArray(value.items)&&value.items.length)return value;}}catch(error){}
+ try{
+  const raw=window.localStorage.getItem(PENDING_WHATSAPP_ORDER_KEY);
+  if(raw){
+   const value=JSON.parse(raw);
+   if(value&&value.version===1&&Array.isArray(value.items)&&value.items.length){
+    // Pedidos pendentes antigos podem completar seus campos usando o rascunho
+    // correspondente, salvo pela versão anterior do mesmo navegador.
+    let draft=null;
+    try{const draftRaw=window.localStorage.getItem(CART_DRAFT_STORAGE_KEY);draft=draftRaw?JSON.parse(draftRaw):null;}catch(error){}
+    if(!value.formState&&draft&&draft.formState)value.formState=draft.formState;
+    if(!value.decisions&&draft&&draft.decisions)value.decisions=draft.decisions;
+    if(!value.schedule&&draft&&draft.schedule)value.schedule=draft.schedule;
+    if(!value.orderId&&draft&&draft.orderId)value.orderId=draft.orderId;
+    // Na versão antiga, o registro pendente só guardava os produtos. Como os dados
+    // do cliente eram salvos imediatamente antes de abrir o WhatsApp, recupere-os
+    // desse cadastro quando não houver um estado completo no rascunho correspondente.
+    if(!value.formState||!Object.keys(value.formState).length){
+     const savedCustomer=typeof getSavedCustomer==='function'?getSavedCustomer():null;
+     if(savedCustomer){
+      value.formState={
+       customer:{value:savedCustomer.customer},customerPhone:{value:savedCustomer.phone||''},
+       delivery:{value:savedCustomer.delivery},address:{value:savedCustomer.address||''},
+       district:{value:savedCustomer.district||''},reference:{value:savedCustomer.reference||''}
+      };
+      value.legacyFormStateMissing=true;
+     }
+    }
+    if(!value.createdAt)value.createdAt=draft?.createdAt||new Date().toISOString();
+    if(!value.updatedAt)value.updatedAt=value.createdAt;
+    if(isValidPdvOrderId(value.orderId))saveCurrentPdvOrderId(value.orderId);
+    return value;
+   }
+  }
+ }catch(error){}
+ if(pendingWhatsAppOrderMemory&&isValidPdvOrderId(pendingWhatsAppOrderMemory.orderId))saveCurrentPdvOrderId(pendingWhatsAppOrderMemory.orderId);
  return pendingWhatsAppOrderMemory;
 }
 function savePendingWhatsAppOrder(snapshot){
@@ -3857,18 +4291,45 @@ function confirmPendingWhatsAppOrder(){
  const pending=readPendingWhatsAppOrder();if(!pending||pending.confirmed)return;
  const button=document.getElementById('pendingWhatsAppConfirm');if(button)button.disabled=true;
  if(!saveLastOrder(pending.items,pending.deliveryMode)){if(button)button.disabled=false;alert('Não foi possível salvar a cópia do último pedido neste navegador. Seu carrinho foi mantido.');return;}
- clearPendingWhatsAppOrder();
- cart=[];removeStoredCartDraft();pendingCartDraft=null;cartDraftRecoveryPending=false;
+ // O último pedido já está salvo. Só conclua e recarregue se os três estados
+ // temporários puderem ser removidos, evitando recuperar um pedido já concluído.
+ const draftCleared=removeStoredCartDraft();
+ const orderIdCleared=clearCurrentPdvOrderId();
+ const pendingCleared=clearPendingWhatsAppOrder();
+ if(!draftCleared||!orderIdCleared||!pendingCleared){
+  if(button)button.disabled=false;
+  alert('O último pedido foi salvo, mas não foi possível limpar todos os dados temporários. O pedido foi preservado nesta tela; tente confirmar novamente.');
+  return;
+ }
+ cart=[];pendingCartDraft=null;cartDraftRecoveryPending=false;pendingWhatsAppOrderMemory=null;
  hidePendingWhatsAppModal();
- setCartDraftStatus('Pedido concluído por sua confirmação. O último pedido está disponível para repetição.');
- renderCart();updateCartDraftRecoveryUI();switchNavigationPage('cart');
+ window.location.reload();
 }
 function returnToCartFromPendingWhatsApp(){
- if(!readPendingWhatsAppOrder())return;
- clearPendingWhatsAppOrder();hidePendingWhatsAppModal();lastOrderOpenTimestamp=0;
- setCartDraftStatus('Você voltou ao carrinho. Os produtos e dados do pedido foram mantidos para edição ou novo envio.');
- if(typeof switchNavigationPage==='function')switchNavigationPage('cart');
- renderCart();
+ const pending=readPendingWhatsAppOrder();if(!pending)return;
+ if(isValidPdvOrderId(pending.orderId))saveCurrentPdvOrderId(pending.orderId);
+ const fallbackDraft=pendingCartDraft;
+ const snapshot={
+  version:CART_DRAFT_VERSION,
+  createdAt:pending.createdAt||fallbackDraft?.createdAt||new Date().toISOString(),
+  updatedAt:pending.updatedAt||fallbackDraft?.updatedAt||new Date().toISOString(),
+  orderId:pending.orderId||fallbackDraft?.orderId||null,
+  deliveryMode:pending.deliveryMode||fallbackDraft?.deliveryMode||'Entrega',
+  items:pending.items,
+  decisions:pending.decisions||fallbackDraft?.decisions||{},
+  schedule:pending.schedule||fallbackDraft?.schedule||null,
+  formState:pending.formState||fallbackDraft?.formState||{},
+  checkoutStep:pending.checkoutStep||fallbackDraft?.checkoutStep||1,
+  legacyFormStateMissing:pending.legacyFormStateMissing===true||fallbackDraft?.legacyFormStateMissing===true
+ };
+ if(!clearPendingWhatsAppOrder()){
+  alert('Não foi possível encerrar o estado pendente neste navegador. Seus dados continuam preservados; tente novamente.');
+  return;
+ }
+ pendingCartDraft=snapshot;cartDraftRecoveryPending=true;
+ hidePendingWhatsAppModal();lastOrderOpenTimestamp=0;
+ recoverCartDraft();
+ if(!cartDraftRecoveryPending)setCartDraftStatus('Você voltou ao carrinho. Os produtos e todos os dados do pedido foram restaurados para edição ou novo envio.');
 }
 function initializePendingWhatsAppOrderUI(){
  if(readPendingWhatsAppOrder())showPendingWhatsAppModal();
@@ -3899,25 +4360,200 @@ function restoreSavedDistrict(){
  if(field&&district){field.value=district;persistSavedDistrict(district);}
  updateDistrictTrigger();
 }
-function getSavedCustomer(){
+const SAVED_PROFILES_KEY='pdv_clientes_v2';
+const spAddrUI={mode:'',profileId:'',draft:null,prevId:''};
+function spNorm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('pt-BR').replace(/\s+/g,' ');}
+function spId(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function spCleanLabel(v){return Array.from(String(v||'').replace(/\s+/g,' ').trim()).slice(0,30).join('');}
+// Texto de um endereço salvo: com apelido ele vem à frente; sem apelido, o texto continua exatamente como antes.
+function spAddrText(a){return (a.label?a.label+' — ':'')+a.address+(a.district?' — '+a.district:'');}
+function spCleanAddress(a){
+ if(!a||typeof a!=='object')return null;
+ const address=typeof a.address==='string'?a.address.trim():'';
+ if(!address)return null;
+ return {id:typeof a.id==='string'&&a.id?a.id:spId(),label:spCleanLabel(a.label),address,district:typeof a.district==='string'?a.district.trim():'',reference:typeof a.reference==='string'?a.reference.trim():'',lastUsedAt:typeof a.lastUsedAt==='string'?a.lastUsedAt:''};
+}
+function spCleanProfile(p){
+ if(!p||typeof p!=='object'||typeof p.name!=='string'||p.name.trim().length<2)return null;
+ const addresses=(Array.isArray(p.addresses)?p.addresses:[]).map(spCleanAddress).filter(Boolean);
+ return {id:typeof p.id==='string'&&p.id?p.id:spId(),name:p.name.trim(),phone:typeof p.phone==='string'?p.phone.trim().slice(0,24):'',addresses,lastUsedAt:typeof p.lastUsedAt==='string'?p.lastUsedAt:''};
+}
+// Lê os registros (v2). Se ainda não existir, migra o cadastro único antigo (v1) uma única vez.
+function readSavedProfiles(){
  try{
-  const raw=window.localStorage.getItem(SAVED_CUSTOMER_KEY);
-  if(!raw)return null;
-  const data=JSON.parse(raw);
-  if(!data||typeof data!=='object'||typeof data.customer!=='string'||data.customer.trim().length<2)return null;
-  const delivery=data.delivery==='Retirada no balcão'?'Retirada no balcão':data.delivery==='Entrega'?'Entrega':'';
-  if(!delivery)return null;
-  const address=typeof data.address==='string'?data.address.trim():'';
-  const district=typeof data.district==='string'?data.district.trim():'';
-  if(delivery==='Entrega'&&(!address||!district))return null;
-  return {customer:data.customer.trim(),phone:typeof data.phone==='string'?data.phone.trim().slice(0,24):'',delivery,address,district,reference:typeof data.reference==='string'?data.reference.trim():''};
- }catch(error){return null;}
+  const raw=window.localStorage.getItem(SAVED_PROFILES_KEY);
+  if(raw){
+   const data=JSON.parse(raw);
+   const profiles=(Array.isArray(data&&data.profiles)?data.profiles:[]).map(spCleanProfile).filter(Boolean);
+   return {profiles,activeId:typeof data.activeId==='string'?data.activeId:''};
+  }
+  const legacyRaw=window.localStorage.getItem(SAVED_CUSTOMER_KEY);
+  const old=legacyRaw?JSON.parse(legacyRaw):null;
+  if(old&&typeof old.customer==='string'&&old.customer.trim().length>=2){
+   const now=new Date().toISOString();
+   const addresses=[];
+   if(typeof old.address==='string'&&old.address.trim())addresses.push({id:spId(),address:old.address.trim(),district:String(old.district||'').trim(),reference:String(old.reference||'').trim(),lastUsedAt:now});
+   const profile={id:spId(),name:old.customer.trim(),phone:String(old.phone||'').trim().slice(0,24),addresses,lastUsedAt:now};
+   const state={profiles:[profile],activeId:profile.id};
+   writeSavedProfiles(state);
+   return state;
+  }
+ }catch(error){}
+ return {profiles:[],activeId:''};
+}
+function writeSavedProfiles(state){
+ try{window.localStorage.setItem(SAVED_PROFILES_KEY,JSON.stringify({version:2,activeId:state.activeId||'',profiles:state.profiles}));return true;}
+ catch(error){return false;}
+}
+function spLastAddress(profile){
+ if(!profile||!profile.addresses.length)return null;
+ return profile.addresses.slice().sort((x,y)=>String(y.lastUsedAt).localeCompare(String(x.lastUsedAt)))[0];
+}
+// Compatibilidade: devolve o registro ativo no formato antigo (usado na recuperação de pedidos pendentes).
+function getSavedCustomer(){
+ const st=readSavedProfiles();
+ const profile=st.profiles.find(p=>p.id===st.activeId)||st.profiles.slice().sort((x,y)=>String(y.lastUsedAt).localeCompare(String(x.lastUsedAt)))[0];
+ if(!profile)return null;
+ const addr=spLastAddress(profile);
+ return {customer:profile.name,phone:profile.phone,delivery:addr?'Entrega':'Retirada no balcão',address:addr?addr.address:'',district:addr?addr.district:'',reference:addr?addr.reference:''};
 }
 function setSavedCustomerStatus(message){const el=document.getElementById('savedCustomerStatus');if(el)el.textContent=message||'';}
-function refreshSavedCustomerUI(){
- const box=document.getElementById('savedCustomerBox');if(!box)return;
- const saved=getSavedCustomer();box.hidden=!saved;
- if(!saved)setSavedCustomerStatus('');
+function spSetField(id,value){const el=document.getElementById(id);if(el)el.value=value||'';}
+function spFillAddress(addr){
+ spSetField('addressLabel',addr?addr.label:'');
+ spSetField('address',addr?addr.address:'');
+ spSetField('district',addr?addr.district:'');
+ spSetField('reference',addr?addr.reference:'');
+ if(addr&&addr.district)persistSavedDistrict(addr.district);
+ updateDistrictTrigger();renderCart();
+}
+function renderSavedAddressSelect(profile,selectedId){
+ const sel=document.getElementById('savedAddressSelect');
+ if(!sel)return;
+ if(!profile||!profile.addresses.length){sel.innerHTML='';spAddrRender(profile,'');return;}
+ sel.innerHTML=profile.addresses.map(a=>`<option value="${esc(a.id)}">${esc(spAddrText(a))}</option>`).join('')+'<option value="__new__">➕ Novo endereço</option>';
+ sel.value=selectedId||'__new__';
+ spUpdateAddressControls(profile);
+ spAddrRender(profile,sel.value);
+}
+// Endereços salvos: lista sempre visível, no mesmo padrão dos registros de clientes; formulário apenas ao adicionar.
+function spAddrById(id){return document.getElementById(id);}
+function spAddrError(msg){const el=spAddrById('spAddrError');if(!el)return;el.textContent=msg||'';el.hidden=!msg;}
+function spAddrCurrentProfile(){const p=spAddrById('savedProfileSelect');return p?readSavedProfiles().profiles.find(x=>x.id===p.value)||null:null;}
+function spAddrRender(profile,selId){
+ const box=spAddrById('savedAddressBox'),form=spAddrById('spAddrForm');if(!box||!form)return;
+ const u=spAddrUI,has=!!(profile&&profile.addresses.length),pid=profile?profile.id:'';
+ if(u.profileId!==pid){u.profileId=pid;u.mode=has?'list':'form';u.draft=null;u.prevId='';}
+ const cur=has?profile.addresses.find(a=>a.id===selId):null;
+ if(!has)u.mode='form';
+ else if(u.mode==='form'&&cur)u.mode='list';
+ else if(u.mode!=='form')u.mode='list';
+ box.hidden=!(has&&u.mode==='list');
+ form.hidden=u.mode!=='form';
+ spAddrById('spAddrListView').hidden=!(has&&u.mode==='list');
+ spAddrById('spAddrFormActions').hidden=!(has&&u.mode==='form');
+ if(u.mode!=='form')spAddrError('');
+ if(has&&u.mode==='list'){
+  spAddrById('spAddrList').innerHTML=profile.addresses.map(a=>{
+   const on=a.id===selId;
+   const primary=a.label||a.address;
+   const details=(a.label?a.address+' · ':'')+a.district+(a.reference?' · Ref.: '+a.reference:'');
+   return `<li class="sp-client-row${on?' is-selected':''}"><button type="button" class="sp-client-pick" data-sp-addr-pick="${esc(a.id)}" aria-pressed="${on?'true':'false'}"><span class="sp-client-dot" aria-hidden="true">${on?'✓':''}</span><span class="sp-client-text sp-addr-list-text"><span class="sp-client-name">${esc(primary)}</span><span class="sp-client-phone">${esc(details)}</span></span></button><button type="button" class="sp-client-btn" data-sp-addr-edit="${esc(a.id)}" aria-label="Editar endereço">✏️ Editar</button><button type="button" class="sp-client-btn danger" data-sp-addr-del="${esc(a.id)}" aria-label="Excluir endereço">Excluir</button></li>`;
+  }).join('');
+ }
+}
+function spAddrPick(id){
+ const profile=spAddrCurrentProfile(),a=profile&&profile.addresses.find(x=>x.id===id);if(!a)return;
+ spAddrUI.mode='list';spFillAddress(a);renderSavedAddressSelect(profile,a.id);setSavedCustomerStatus('Endereço selecionado.');
+}
+function spAddrStartAdd(){
+ const profile=spAddrCurrentProfile(),asel=spAddrById('savedAddressSelect');if(!profile||!asel)return;
+ const u=spAddrUI;
+ u.prevId=profile.addresses.some(a=>a.id===asel.value)?asel.value:u.prevId;
+ spFillAddress(u.draft||null);u.mode='form';spAddrError('');
+ renderSavedAddressSelect(profile,'__new__');
+ const f=spAddrById('address');if(f)f.focus({preventScroll:true});
+}
+function spAddrBack(){
+ const profile=spAddrCurrentProfile();if(!profile)return;
+ const u=spAddrUI;
+ const d={label:spVal('addressLabel'),address:spVal('address'),district:spVal('district'),reference:spVal('reference')};
+ u.draft=(d.label||d.address||d.district||d.reference)?d:null;
+ const prev=profile.addresses.find(a=>a.id===u.prevId)||null;
+ spFillAddress(prev);u.mode='list';spAddrError('');
+ renderSavedAddressSelect(profile,prev?prev.id:'__new__');
+}
+function spAddrSaveForm(){
+ const address=spVal('address');
+ if(!address){spAddrError('Informe a rua e o número.');return;}
+ if(!spVal('district')){spAddrError('Selecione o bairro.');return;}
+ if(typeof isValidDeliveryAddress==='function'&&!isValidDeliveryAddress(address)){spAddrError('Informe o número do imóvel junto ao endereço (ou S/N, Km 12, Lote 5, Quadra 3).');return;}
+ if(spVal('customer').length<2){spAddrError('Informe o nome do cliente.');return;}
+ spAddrError('');
+ if(saveCustomerDetails())spAddrUI.draft=null;
+}
+function spAddrBind(){
+ spAddrById('savedAddressBox')?.addEventListener('click',event=>{
+  const t=event.target.closest&&event.target.closest('[data-sp-addr-pick],[data-sp-addr-edit],[data-sp-addr-del]');if(!t)return;
+  if(t.dataset.spAddrPick)spAddrPick(t.dataset.spAddrPick);
+  else if(t.dataset.spAddrEdit){const p=spAddrCurrentProfile();if(p)spEditOpen('address',p.id,t.dataset.spAddrEdit,'');}
+  else if(t.dataset.spAddrDel)deleteSavedAddress(t.dataset.spAddrDel);
+ });
+ spAddrById('spAddrListAdd')?.addEventListener('click',spAddrStartAdd);
+ spAddrById('spAddrFormSave')?.addEventListener('click',spAddrSaveForm);
+ spAddrById('spAddrFormBack')?.addEventListener('click',spAddrBack);
+}
+// Mostra o apelido em destaque e o botão de editar para o endereço selecionado.
+function spUpdateAddressControls(profile){
+ const sel=document.getElementById('savedAddressSelect'),chip=document.getElementById('savedAddressLabelChip'),edit=document.getElementById('editSavedAddress');
+ const addr=profile&&sel?profile.addresses.find(a=>a.id===sel.value):null;
+ if(chip){chip.textContent=addr&&addr.label?addr.label:'';chip.hidden=!(addr&&addr.label);}
+ if(edit)edit.hidden=!addr;
+}
+function refreshSavedCustomerUI(selectedProfileId){
+ const box=document.getElementById('savedCustomerBox'),sel=document.getElementById('savedProfileSelect');
+ if(!box||!sel)return;
+ const st=readSavedProfiles();
+ if(!st.profiles.length){spUI.adding=false;sel.innerHTML='';renderSavedAddressSelect(null);setSavedCustomerStatus('');spRenderClientList(st,'');spApplyView();return;}
+ let current=selectedProfileId!==undefined?selectedProfileId:sel.value;
+ // Depois de limpar o formulário (novo pedido), a seleção deixa de valer.
+ if(selectedProfileId===undefined){const sp=st.profiles.find(x=>x.id===current);if(sp&&spNorm(spVal('customer'))!==spNorm(sp.name))current='';}
+ if(current&&current!=='__new__'&&st.profiles.some(p=>p.id===current))spUI.adding=false;
+ sel.innerHTML='<option value="">Selecione um registro…</option>'+st.profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.addresses.length?' ('+p.addresses.length+(p.addresses.length===1?' endereço)':' endereços)'):''}</option>`).join('')+'<option value="__new__">➕ Novo registro</option>';
+ sel.value=st.profiles.some(p=>p.id===current)||current==='__new__'?current:'';
+ spRenderClientList(st,sel.value);if(!sel.value||sel.value==='__new__')renderSavedAddressSelect(null);spApplyView();
+}
+function onSavedProfileChange(){
+ const sel=document.getElementById('savedProfileSelect');if(!sel)return;
+ const st=readSavedProfiles();
+ const del=document.getElementById('deleteSavedProfile');
+ const editP=document.getElementById('editSavedProfile');if(editP)editP.hidden=!st.profiles.some(p=>p.id===sel.value);
+ if(sel.value==='__new__'){
+  // Novo registro: limpa nome, telefone e endereço para outra pessoa preencher.
+  spSetField('customer','');spSetField('customerPhone','');spFillAddress(null);
+  renderSavedAddressSelect(null);if(del)del.hidden=true;
+  setSavedCustomerStatus('Preencha os dados do novo registro. Ele será salvo ao enviar o pedido.');
+  return;
+ }
+ const profile=st.profiles.find(p=>p.id===sel.value);
+ if(!profile){renderSavedAddressSelect(null);if(del)del.hidden=true;setSavedCustomerStatus('');return;}
+ spSetField('customer',profile.name);spSetField('customerPhone',profile.phone);
+ const phoneField=document.getElementById('customerPhone');if(phoneField)phoneField.dispatchEvent(new Event('input',{bubbles:true}));
+ const addr=spLastAddress(profile);
+ spFillAddress(addr);
+ renderSavedAddressSelect(profile,addr?addr.id:'__new__');
+ if(del)del.hidden=false;
+ setSavedCustomerStatus('Dados de '+profile.name+' preenchidos! Confira e edite se necessário.');
+}
+function onSavedAddressChange(){
+ const psel=document.getElementById('savedProfileSelect'),asel=document.getElementById('savedAddressSelect');if(!psel||!asel)return;
+ const del=document.getElementById('deleteSavedAddress');if(del)del.hidden=asel.value==='__new__';
+ const profile=readSavedProfiles().profiles.find(p=>p.id===psel.value);
+ spUpdateAddressControls(profile);
+ if(asel.value==='__new__'){spFillAddress(null);setSavedCustomerStatus('Informe o novo endereço. Ele será adicionado a este registro ao enviar o pedido.');return;}
+ const addr=profile&&profile.addresses.find(a=>a.id===asel.value);
+ if(addr){spFillAddress(addr);setSavedCustomerStatus('Endereço preenchido.');}
+ spAddrRender(profile,asel.value);
 }
 function saveCustomerDetails(){
  const customer=document.getElementById('customer').value.trim();
@@ -3925,54 +4561,283 @@ function saveCustomerDetails(){
  const address=document.getElementById('address').value.trim();
  const district=document.getElementById('district').value.trim();
  const reference=document.getElementById('reference').value.trim();
+ const label=spCleanLabel(document.getElementById('addressLabel')?.value);
  const phone=(document.getElementById('customerPhone')?.value||'').trim().slice(0,24);
- // Reaproveita as validações do checkout: nunca grava um cadastro incompleto.
  if(customer.length<2||(delivery!=='Entrega'&&delivery!=='Retirada no balcão'))return false;
  if(delivery==='Entrega'&&(!address||!district))return false;
  try{
-  if(district)persistSavedDistrict(district);
-  window.localStorage.setItem(SAVED_CUSTOMER_KEY,JSON.stringify({customer,phone,delivery,address,district,reference,savedAt:new Date().toISOString()}));
-  refreshSavedCustomerUI();setSavedCustomerStatus('Dados atualizados para seu próximo pedido.');return true;
+  const st=readSavedProfiles();const now=new Date().toISOString();
+  // O registro é identificado pelo nome (sem diferenciar maiúsculas/acentos); nome novo cria um novo registro.
+  let profile=st.profiles.find(p=>spNorm(p.name)===spNorm(customer));
+  if(!profile){profile={id:spId(),name:customer,phone,addresses:[],lastUsedAt:now};st.profiles.push(profile);}
+  if(phone)profile.phone=phone;profile.lastUsedAt=now;
+  if(delivery==='Entrega'){
+   // Endereço já existente (mesma rua + bairro) é atualizado; endereço diferente é adicionado ao registro.
+   let addr=profile.addresses.find(a=>spNorm(a.address)===spNorm(address)&&spNorm(a.district)===spNorm(district));
+   if(addr){addr.reference=reference;addr.lastUsedAt=now;if(label)addr.label=label;}
+   else{addr={id:spId(),label,address,district,reference,lastUsedAt:now};profile.addresses.push(addr);}
+   persistSavedDistrict(district);
+   st.activeId=profile.id;
+   if(!writeSavedProfiles(st))throw new Error('write');
+   refreshSavedCustomerUI(profile.id);renderSavedAddressSelect(profile,addr.id);
+  }else{
+   st.activeId=profile.id;
+   if(!writeSavedProfiles(st))throw new Error('write');
+   refreshSavedCustomerUI(profile.id);renderSavedAddressSelect(profile.addresses.length?profile:null,spLastAddress(profile)?.id);
+  }
+  setSavedCustomerStatus('Dados salvos para seu próximo pedido.');return true;
  }catch(error){setSavedCustomerStatus('Não foi possível salvar neste navegador. Você pode continuar e enviar o pedido normalmente.');return false;}
 }
-function useSavedCustomerDetails(){
- const saved=getSavedCustomer();if(!saved){refreshSavedCustomerUI();setSavedCustomerStatus('Não encontramos dados salvos válidos.');return;}
- // Restaura os dados do cliente, mas mantém intacta a modalidade escolhida agora.
- // Endereço e bairro ficam preenchidos mesmo quando os campos estão ocultos na retirada,
- // para que continuem disponíveis caso o cliente volte a selecionar Entrega.
- document.getElementById('customer').value=saved.customer;
- const phoneField=document.getElementById('customerPhone');if(phoneField)phoneField.value=saved.phone||'';
- document.getElementById('address').value=saved.address;
- const rememberedDistrict=getSavedDistrict()||saved.district;
- document.getElementById('district').value=rememberedDistrict;
- if(rememberedDistrict)persistSavedDistrict(rememberedDistrict);
- document.getElementById('reference').value=saved.reference;
- // Não altere #delivery nem a visibilidade de #addressFields: ambos pertencem
- // à modalidade atualmente selecionada pelo cliente, não ao último pedido salvo.
- updateDistrictTrigger();renderCart();
- setSavedCustomerStatus('Seus dados foram preenchidos! Confira e edite se necessário.');
+function deleteSavedProfile(id){
+ const sel=document.getElementById('savedProfileSelect');if(!sel)return;
+ const targetId=typeof id==='string'&&id?id:sel.value;
+ const st=readSavedProfiles();const profile=st.profiles.find(p=>p.id===targetId);if(!profile)return;
+ if(!window.confirm('Excluir o registro de "'+profile.name+'" e todos os seus endereços? Isso não apaga os campos preenchidos agora nem o carrinho.'))return;
+ const wasSelected=sel.value===profile.id;
+ st.profiles=st.profiles.filter(p=>p.id!==profile.id);if(st.activeId===profile.id)st.activeId='';
+ writeSavedProfiles(st);
+ refreshSavedCustomerUI(wasSelected?'':sel.value);
+ if(wasSelected)renderSavedAddressSelect(null);
+ setSavedCustomerStatus('Registro excluído.');
+}
+function deleteSavedAddress(id){
+ const psel=document.getElementById('savedProfileSelect'),asel=document.getElementById('savedAddressSelect');if(!psel||!asel)return;
+ const st=readSavedProfiles();const profile=st.profiles.find(p=>p.id===psel.value);
+ const targetId=typeof id==='string'&&id?id:asel.value;
+ const addr=profile&&profile.addresses.find(a=>a.id===targetId);if(!addr)return;
+ if(!window.confirm('Remover o endereço "'+addr.address+'" deste registro?'))return;
+ const wasSelected=asel.value===addr.id;
+ profile.addresses=profile.addresses.filter(a=>a.id!==addr.id);
+ writeSavedProfiles(st);
+ const next=wasSelected?spLastAddress(profile):profile.addresses.find(a=>a.id===asel.value)||null;
+ if(wasSelected)spFillAddress(next);
+ renderSavedAddressSelect(profile.addresses.length?profile:null,next?next.id:'__new__');
+ refreshSavedCustomerUI(profile.id);setSavedCustomerStatus('Endereço removido.');
 }
 function clearSavedCustomerDetails(){
- // O bairro também é salvo em uma chave independente dos demais dados do cliente.
- if(!getSavedCustomer()&&!getSavedDistrict()){refreshSavedCustomerUI();return;}
- if(!window.confirm('Deseja apagar os dados salvos neste navegador? Isso não apagará os campos preenchidos agora nem o carrinho.'))return;
+ if(!readSavedProfiles().profiles.length&&!getSavedDistrict()){refreshSavedCustomerUI();return;}
+ if(!window.confirm('Deseja apagar TODOS os registros salvos neste navegador? Isso não apagará os campos preenchidos agora nem o carrinho.'))return;
  try{
+  window.localStorage.removeItem(SAVED_PROFILES_KEY);
   window.localStorage.removeItem(SAVED_CUSTOMER_KEY);
   window.localStorage.removeItem(SAVED_DISTRICT_KEY);
-  refreshSavedCustomerUI();setSavedCustomerStatus('');
+  refreshSavedCustomerUI('');renderSavedAddressSelect(null);setSavedCustomerStatus('');
  }
  catch(error){setSavedCustomerStatus('Não foi possível apagar os dados salvos neste navegador.');}
 }
+// ===== Edição de registros e endereços (modal) =====
+const spEdit={view:'',profileId:'',addressId:'',from:'',draft:null};
+function spEditEl(id){return document.getElementById(id);}
+function spEditShowError(msg){const el=spEditEl('spEditError');if(!el)return;el.textContent=msg||'';el.hidden=!msg;}
+function spEditCurrentProfile(){return readSavedProfiles().profiles.find(p=>p.id===spEdit.profileId)||null;}
+function spQuickLabelsHtml(){return '<div class="sp-quick-labels" data-sp-quick-for="spEdLabel"><button type="button" data-sp-label="🏠 Casa">🏠 Casa</button><button type="button" data-sp-label="💼 Trabalho">💼 Trabalho</button><button type="button" data-sp-label="❤️ Casa da mãe">❤️ Casa da mãe</button><button type="button" data-sp-label="🏢 Empresa">🏢 Empresa</button></div>';}
+function spEditRender(){
+ const profile=spEditCurrentProfile(),body=spEditEl('spEditBody'),title=spEditEl('spEditTitle');
+ if(!profile||!body){spEditClose();return;}
+ spEditShowError('');
+ if(spEdit.view==='profile'){
+  const d=spEdit.draft||{name:profile.name,phone:profile.phone};
+  title.textContent='Editar registro';
+  const rows=profile.addresses.length?profile.addresses.map(a=>`<div class="sp-edit-addr-row"><div class="sp-edit-addr-text">${a.label?'<strong>'+esc(a.label)+'</strong>':''}${esc(a.address)}${a.district?' — '+esc(a.district):''}</div><button type="button" data-sp-edit-address="${esc(a.id)}">Editar</button></div>`).join(''):'<p style="margin:0;font-size:13px;color:#6e726b">Este registro ainda não tem endereços salvos.</p>';
+  body.innerHTML=`<div class="field"><label for="spEdName">Nome do cliente *</label><input id="spEdName" maxlength="80" autocomplete="off" value="${esc(d.name)}"></div><div class="field"><label for="spEdPhone">Telefone com DDD</label><input id="spEdPhone" type="tel" inputmode="tel" maxlength="24" autocomplete="off" value="${esc(d.phone)}"></div><p class="sp-edit-sub">Endereços deste registro</p><div class="sp-edit-addr-list">${rows}</div>`;
+  spEditEl('spEdName').focus({preventScroll:true});
+ }else{
+  const a=profile.addresses.find(x=>x.id===spEdit.addressId);
+  if(!a){spEditClose();return;}
+  title.textContent='Editar endereço';
+  const dl=(DATA.bairros||[]).filter(b=>b&&b.ativo!==false).map(b=>`<option value="${esc(b.nome)}"></option>`).join('');
+  body.innerHTML=`<div class="field"><label for="spEdLabel">Apelido do endereço (opcional)</label><input id="spEdLabel" maxlength="30" autocomplete="off" placeholder="Ex.: 🏠 Casa, 💼 Trabalho" value="${esc(a.label)}">${spQuickLabelsHtml()}</div><div class="field"><label for="spEdAddress">Rua e número *</label><input id="spEdAddress" autocomplete="off" value="${esc(a.address)}"></div><div class="field"><label for="spEdDistrict">Bairro *</label><input id="spEdDistrict" list="spEdDistrictList" autocomplete="off" value="${esc(a.district)}"><datalist id="spEdDistrictList">${dl}</datalist></div><div class="field"><label for="spEdReference">Referência</label><input id="spEdReference" autocomplete="off" placeholder="Perto de..." value="${esc(a.reference)}"></div>`;
+  spEditEl('spEdLabel').focus({preventScroll:true});
+ }
+}
+function spEditOpen(view,profileId,addressId,from){
+ const modal=spEditEl('spEditModal');if(!modal)return;
+ const wasHidden=modal.classList.contains('hidden');
+ if(wasHidden)rememberModalFocus(modal);
+ spEdit.view=view;spEdit.profileId=profileId;spEdit.addressId=addressId||'';spEdit.from=from||'';
+ if(view==='profile'&&wasHidden)spEdit.draft=null;
+ modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+ spEditRender();
+}
+function spEditClose(){
+ const modal=spEditEl('spEditModal');if(!modal)return;
+ modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');
+ spEdit.view='';spEdit.draft=null;
+ syncModalBodyLock();restoreModalFocus(modal);
+}
+// Cancelar: no editor de endereço aberto a partir do registro, volta ao registro; caso contrário fecha sem salvar nada.
+function spEditCancel(){
+ if(spEdit.view==='address'&&spEdit.from==='profile'){spEditOpen('profile',spEdit.profileId);return;}
+ spEditClose();
+}
+function spEditSaveProfile(){
+ const name=String(spEditEl('spEdName').value||'').replace(/\s+/g,' ').trim();
+ const phone=String(spEditEl('spEdPhone').value||'').trim().slice(0,24);
+ if(name.length<2){spEditShowError('Informe o nome do cliente (mínimo 2 letras).');return;}
+ if(phone&&phone.replace(/\D/g,'').length<10){spEditShowError('Informe um telefone válido com DDD (10 ou 11 dígitos) ou deixe o campo vazio.');return;}
+ const st=readSavedProfiles(),profile=st.profiles.find(p=>p.id===spEdit.profileId);
+ if(!profile){spEditClose();return;}
+ if(st.profiles.some(p=>p.id!==profile.id&&spNorm(p.name)===spNorm(name))){spEditShowError('Já existe outro registro com esse nome. Escolha um nome diferente.');return;}
+ profile.name=name;profile.phone=phone;
+ if(!writeSavedProfiles(st)){spEditShowError('Não foi possível salvar neste navegador.');return;}
+ const psel=spEditEl('savedProfileSelect');
+ const isSelected=psel&&psel.value===profile.id;
+ refreshSavedCustomerUI(isSelected?profile.id:(psel?psel.value:''));
+ if(isSelected){
+  spSetField('customer',name);spSetField('customerPhone',phone);
+  const pf=spEditEl('customerPhone');if(pf)pf.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ setSavedCustomerStatus('Registro atualizado.');
+ spEditClose();
+}
+function spEditSaveAddress(){
+ const label=spCleanLabel(spEditEl('spEdLabel').value);
+ const address=String(spEditEl('spEdAddress').value||'').trim();
+ const district=String(spEditEl('spEdDistrict').value||'').trim();
+ const reference=String(spEditEl('spEdReference').value||'').trim();
+ if(!address){spEditShowError('Informe a rua e o número.');return;}
+ if(!district){spEditShowError('Informe o bairro.');return;}
+ const st=readSavedProfiles(),profile=st.profiles.find(p=>p.id===spEdit.profileId);
+ const addr=profile&&profile.addresses.find(a=>a.id===spEdit.addressId);
+ if(!addr){spEditClose();return;}
+ // O número do imóvel só é exigido quando a rua foi alterada (endereços antigos continuam editáveis, p. ex., só o apelido).
+ if(address!==addr.address&&typeof isValidDeliveryAddress==='function'&&!isValidDeliveryAddress(address)){spEditShowError('Informe o número do imóvel junto ao endereço (ou S/N, Km 12, Lote 5, Quadra 3).');return;}
+ if(profile.addresses.some(a=>a.id!==addr.id&&spNorm(a.address)===spNorm(address)&&spNorm(a.district)===spNorm(district))){spEditShowError('Este cliente já tem um endereço com essa rua e bairro.');return;}
+ addr.label=label;addr.address=address;addr.district=district;addr.reference=reference;
+ if(!writeSavedProfiles(st)){spEditShowError('Não foi possível salvar neste navegador.');return;}
+ const psel=spEditEl('savedProfileSelect'),asel=spEditEl('savedAddressSelect');
+ const profileShown=psel&&psel.value===profile.id;
+ const currentAddrId=asel?asel.value:'';
+ refreshSavedCustomerUI(profileShown?profile.id:(psel?psel.value:''));
+ if(profileShown){
+  const keep=profile.addresses.some(a=>a.id===currentAddrId)?currentAddrId:'__new__';
+  renderSavedAddressSelect(profile,keep);
+  if(keep===addr.id)spFillAddress(addr);
+ }
+ setSavedCustomerStatus('Endereço atualizado.');
+ if(spEdit.from==='profile'){
+  spEditOpen('profile',profile.id);
+ }else spEditClose();
+}
+function spEditSave(){if(spEdit.view==='profile')spEditSaveProfile();else if(spEdit.view==='address')spEditSaveAddress();}
+function spEditCaptureDraft(){const n=spEditEl('spEdName'),p=spEditEl('spEdPhone');if(n&&p)spEdit.draft={name:n.value,phone:p.value};}
+function openEditSavedProfile(){
+ const psel=spEditEl('savedProfileSelect');if(!psel||!readSavedProfiles().profiles.some(p=>p.id===psel.value))return;
+ spEditOpen('profile',psel.value);
+}
+function openEditSavedAddress(){
+ const psel=spEditEl('savedProfileSelect'),asel=spEditEl('savedAddressSelect');if(!psel||!asel)return;
+ const profile=readSavedProfiles().profiles.find(p=>p.id===psel.value);
+ if(!profile||!profile.addresses.some(a=>a.id===asel.value))return;
+ spEditOpen('address',profile.id,asel.value,'');
+}
+// Sugestões rápidas de apelido (formulário do checkout e modal de edição).
+function spBindQuickLabels(){
+ document.addEventListener('click',event=>{
+  const btn=event.target.closest&&event.target.closest('[data-sp-label]');if(!btn)return;
+  const wrap=btn.closest('[data-sp-quick-for]');const input=wrap&&document.getElementById(wrap.getAttribute('data-sp-quick-for'));
+  if(input){input.value=btn.getAttribute('data-sp-label');input.dispatchEvent(new Event('input',{bubbles:true}));}
+ });
+}
+function spBindEditModal(){
+ const modal=spEditEl('spEditModal');if(!modal)return;
+ spEditEl('spEditClose')?.addEventListener('click',spEditClose);
+ spEditEl('spEditCancel')?.addEventListener('click',spEditCancel);
+ spEditEl('spEditSave')?.addEventListener('click',spEditSave);
+ modal.addEventListener('click',event=>{
+  if(event.target===modal){spEditClose();return;}
+  const b=event.target.closest('[data-sp-edit-address]');
+  if(b){spEditCaptureDraft();spEditOpen('address',spEdit.profileId,b.getAttribute('data-sp-edit-address'),'profile');}
+ });
+ modal.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.tagName==='INPUT'){event.preventDefault();spEditSave();}});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.classList.contains('hidden'))spEditClose();});
+ spEditEl('editSavedProfile')?.addEventListener('click',openEditSavedProfile);
+ spEditEl('editSavedAddress')?.addEventListener('click',openEditSavedAddress);
+}
+// ===== Lista compacta de registros de clientes (reaproveita o armazenamento v2 e o <select> oculto como estado) =====
+const spUI={adding:false,prevId:'',baseName:'',basePhone:''};
+function spVal(id){return String(document.getElementById(id)?.value||'').trim();}
+function spShowFormError(msg){const el=document.getElementById('spFormError');if(!el)return;el.textContent=msg||'';el.hidden=!msg;}
+function spRenderClientList(st,selectedId){
+ const ul=document.getElementById('spClientList');if(!ul)return;
+ ul.innerHTML=st.profiles.map(p=>{
+  const on=p.id===selectedId;
+  return `<li class="sp-client-row${on?' is-selected':''}"><button type="button" class="sp-client-pick" data-sp-pick="${esc(p.id)}" aria-pressed="${on?'true':'false'}"><span class="sp-client-dot" aria-hidden="true">${on?'✓':''}</span><span class="sp-client-text"><span class="sp-client-name">${esc(p.name)}</span><span class="sp-client-phone">${p.phone?esc(p.phone):'Sem telefone'}</span></span></button><button type="button" class="sp-client-btn" data-sp-edit="${esc(p.id)}" aria-label="Editar ${esc(p.name)}">✏️ Editar</button><button type="button" class="sp-client-btn danger" data-sp-del="${esc(p.id)}" aria-label="Excluir ${esc(p.name)}">Excluir</button></li>`;
+ }).join('');
+}
+// Lista visível: há registros e nenhum está sendo adicionado. Caso contrário, só nome e telefone.
+function spApplyView(){
+ const box=document.getElementById('savedCustomerBox'),form=document.getElementById('spFormView');
+ if(!box||!form)return;
+ const has=readSavedProfiles().profiles.length>0;
+ const showList=has&&!spUI.adding;
+ box.hidden=!showList;form.hidden=showList;
+ const actions=document.getElementById('spFormActions');if(actions)actions.hidden=!spUI.adding;
+}
+function spListNeedsSelection(){const box=document.getElementById('savedCustomerBox');return !!box&&!box.hidden;}
+function spPickProfile(id){
+ const sel=document.getElementById('savedProfileSelect');if(!sel)return;
+ sel.value=id;onSavedProfileChange();refreshSavedCustomerUI(id);
+}
+function spStartAdd(){
+ const sel=document.getElementById('savedProfileSelect');if(!sel)return;
+ if(!sel.value&&(spVal('customer')||spVal('customerPhone'))&&!window.confirm('O nome e o telefone preenchidos agora serão substituídos pelo novo registro. Continuar?'))return;
+ spUI.prevId=sel.value&&sel.value!=='__new__'?sel.value:'';
+ sel.value='__new__';onSavedProfileChange();
+ spUI.adding=true;spUI.baseName='';spUI.basePhone='';
+ spShowFormError('');spApplyView();
+ const f=document.getElementById('customer');if(f)f.focus({preventScroll:true});
+}
+function spBackToList(){
+ const dirty=spVal('customer')!==spUI.baseName||spVal('customerPhone')!==spUI.basePhone;
+ if(dirty&&!window.confirm('Há dados não salvos neste registro. Voltar à lista e descartá-los?'))return;
+ spShowFormError('');spUI.adding=false;
+ const sel=document.getElementById('savedProfileSelect');if(!sel)return;
+ const st=readSavedProfiles();
+ if(spUI.prevId&&st.profiles.some(p=>p.id===spUI.prevId)){
+  sel.value=spUI.prevId;onSavedProfileChange();refreshSavedCustomerUI(spUI.prevId);
+ }else{
+  spSetField('customer','');spSetField('customerPhone','');
+  renderSavedAddressSelect(null);setSavedCustomerStatus('');refreshSavedCustomerUI('');
+ }
+}
+function spSaveNewProfile(){
+ const name=spVal('customer').replace(/\s+/g,' '),phone=spVal('customerPhone').slice(0,24);
+ if(name.length<2){spShowFormError('Informe o nome do cliente (mínimo 2 letras).');return;}
+ if(!ppCustomerPhone()){spShowFormError('Informe um telefone válido com DDD (10 ou 11 dígitos).');return;}
+ const st=readSavedProfiles();
+ if(st.profiles.some(p=>spNorm(p.name)===spNorm(name))){spShowFormError('Já existe um registro com esse nome. Escolha um nome diferente.');return;}
+ const profile={id:spId(),name,phone,addresses:[],lastUsedAt:new Date().toISOString()};
+ st.profiles.push(profile);st.activeId=profile.id;
+ if(!writeSavedProfiles(st)){spShowFormError('Não foi possível salvar neste navegador.');return;}
+ spShowFormError('');spUI.adding=false;
+ refreshSavedCustomerUI(profile.id);onSavedProfileChange();
+ setSavedCustomerStatus('Registro salvo.');
+}
+function spBindClientList(){
+ document.getElementById('spClientList')?.addEventListener('click',event=>{
+  const t=event.target.closest&&event.target.closest('[data-sp-pick],[data-sp-edit],[data-sp-del]');if(!t)return;
+  if(t.dataset.spPick)spPickProfile(t.dataset.spPick);
+  else if(t.dataset.spEdit)spEditOpen('profile',t.dataset.spEdit);
+  else if(t.dataset.spDel)deleteSavedProfile(t.dataset.spDel);
+ });
+ document.getElementById('spAddProfile')?.addEventListener('click',spStartAdd);
+ document.getElementById('spFormSave')?.addEventListener('click',spSaveNewProfile);
+ document.getElementById('spFormBack')?.addEventListener('click',spBackToList);
+}
 function bindSavedCustomer(){
+ spBindEditModal();spBindQuickLabels();spBindClientList();spAddrBind();
  const box=document.getElementById('savedCustomerBox');
- const use=document.getElementById('useSavedCustomer'),clear=document.getElementById('clearSavedCustomer');
- if(use)use.addEventListener('click',useSavedCustomerDetails);
- if(clear)clear.addEventListener('click',clearSavedCustomerDetails);
- try{window.localStorage.getItem(SAVED_CUSTOMER_KEY);refreshSavedCustomerUI();}
+ const psel=document.getElementById('savedProfileSelect'),asel=document.getElementById('savedAddressSelect');
+ if(psel)psel.addEventListener('change',onSavedProfileChange);
+ if(asel)asel.addEventListener('change',onSavedAddressChange);
+ document.getElementById('deleteSavedAddress')?.addEventListener('click',deleteSavedAddress);
+ document.getElementById('clearSavedCustomer')?.addEventListener('click',clearSavedCustomerDetails);
+ try{window.localStorage.getItem(SAVED_PROFILES_KEY);refreshSavedCustomerUI('');}
  catch(error){
   if(box)box.hidden=false;
-  if(use)use.hidden=true;
-  if(clear)clear.hidden=true;
+  const lc=document.getElementById('spListControls');if(lc)lc.hidden=true;
+  if(psel)psel.hidden=true;
   setSavedCustomerStatus('O armazenamento local está indisponível neste navegador. Seus dados não serão salvos, mas você pode preencher o formulário e enviar normalmente.');
  }
 }
@@ -4002,6 +4867,23 @@ function getP2GroupIdentifier(item){if(!item||String(item.promotionCode||'').toU
 function getP2GroupItems(item){const groupId=getP2GroupIdentifier(item);if(!groupId)return item?[item]:[];return cart.filter(entry=>entry&&String(entry.promotionCode||'').toUpperCase()==='P2'&&getP2GroupIdentifier(entry)===groupId);}
 function promoCode(p){if(p.tipo==='pizza_grande_meio_a_meio'||p.nome==='Pizza grande por R$ 29,99')return 'P1';if(p.nome==='2 pizzas grandes por R$ 78,90')return 'P2';if(String(p.nome||'').startsWith('Sábado de promoção'))return 'P3';return null;}
 const PROMOTION_LABELS={P1:'Pizza grande por R$ 29,99',P2:'2 pizzas grandes por R$ 78,90',P3:'Promoção de sábado',P4:'Broto Grátis',P5:'Super Sextou',P6:'Domingo Premiado'};
+// Artes próprias das promoções, hospedadas no repositório público do PDV.
+const PROMOTION_PHOTOS=Object.freeze({
+ P1:'https://raw.githubusercontent.com/luan0111/Pdv/main/file_000000001164820e8642d5f4fdca6f3e.png',
+ P2:'https://raw.githubusercontent.com/luan0111/Pdv/main/file_00000000d27c820eadf487a9d5be670b.png',
+ P3:'https://raw.githubusercontent.com/luan0111/Pdv/main/file_000000009890820ea33ec2dc74ffa134.png',
+ P4:'https://raw.githubusercontent.com/luan0111/Pdv/main/file_000000007c78820eb2dc6969818bdf9f.png',
+ P5:'https://raw.githubusercontent.com/luan0111/Pdv/main/file_0000000009fc820e81a7c528400b3db5.png',
+ P6:'https://raw.githubusercontent.com/luan0111/Pdv/main/file_00000000bf64820ea0a589be4ab36ff0.png'
+});
+const DEFAULT_PROMOTION_PHOTO='https://images.pexels.com/photos/12407828/pexels-photo-12407828.png?cs=srgb&dl=pexels-cookeat-12407828.jpg&fm=jpg';
+function renderPromotionPhoto(code,title){
+ const hasCustomArt=!!PROMOTION_PHOTOS[code];
+ const photoUrl=PROMOTION_PHOTOS[code]||DEFAULT_PROMOTION_PHOTO;
+ const safeTitle=esc(title);
+ const alt=hasCustomArt?`Arte promocional: ${safeTitle}`:'';
+ return `<div class="produto-foto promo-card-photo${hasCustomArt?' has-promo-art':''}"><img data-photo-id="promo-${code}" src="${photoUrl}" alt="${alt}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.remove('has-promo-art')"><h3 class="promo-photo-title">${safeTitle}</h3></div>`;
+}
 function getCartItemPromotionCode(item){
  if(!item)return '';
  const explicit=String(item.promotionCode||'').trim().toUpperCase();
@@ -4049,19 +4931,20 @@ function renderPromotions(now=getPdvNow()){
   const action=code==='P3'?'':`<button class="promo-cta" type="button" data-promo-code="${code}">Escolher promoção</button>`;
   const label=code==='P1'?'OFERTA ESPECIAL':code==='P3'?'PROMOÇÃO DE SÁBADO':'COMBO 2 PIZZAS';
   const priceMarkup=(code==='P1'||code==='P2')?old:`<div class="promo-price-customer">${price}</div>`;
-  return `<article class="promo-card-customer"><div class="promo-card-body"><div class="produto-foto promo-card-photo"><img data-photo-id="promo-${code}" src="https://images.pexels.com/photos/12407828/pexels-photo-12407828.png?cs=srgb&dl=pexels-cookeat-12407828.jpg&fm=jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><h3 class="promo-photo-title">${title}</h3></div><div class="promo-card-content"><div class="promo-card-label-row"><span class="promo-label-customer">${label}</span></div><p class="promo-description">${desc}</p>${priceMarkup?`<div class="promo-price-area">${priceMarkup}</div>`:''}<div class="promo-meta-customer">${meta}</div></div></div>${action?`<div class="promo-card-footer">${action}</div>`:''}</article>`;
+  const photo=renderPromotionPhoto(code,title);
+  return `<article class="promo-card-customer"><div class="promo-card-body">${photo}<div class="promo-card-content"><div class="promo-card-label-row"><span class="promo-label-customer">${label}</span></div><p class="promo-description">${desc}</p>${priceMarkup?`<div class="promo-price-area">${priceMarkup}</div>`:''}<div class="promo-meta-customer">${meta}</div></div></div>${action?`<div class="promo-card-footer">${action}</div>`:''}</article>`;
  }).join('');
  // Broto Grátis aparece exclusivamente de terça a quinta.
  if(isWeekdayGiftPromoDay(now)){
-  host.insertAdjacentHTML('beforeend', `<article class="promo-card-customer"><div class="promo-card-body"><div class="produto-foto promo-card-photo"><img data-photo-id="promo-P4" src="https://images.pexels.com/photos/12407828/pexels-photo-12407828.png?cs=srgb&dl=pexels-cookeat-12407828.jpg&fm=jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><h3 class="promo-photo-title">🍕 Broto Grátis</h3></div><div class="promo-card-content"><div class="promo-card-label-row"><span class="promo-label-customer">TERÇA A QUINTA</span></div><p class="promo-description">Compre 1 pizza grande elegível de R$ 43,00 ou mais e escolha 1 brinde grátis: broto de Chocolate ao leite ou borda de requeijão ou cheddar.</p><div class="promo-price-area"><div class="promo-price-customer">GRÁTIS</div></div><div class="promo-meta-customer">Somente terça, quarta e quinta. Não vale para a Oferta Especial de R$ 29,99. Limite de 1 brinde por cliente e endereço.</div></div></div></article>`);
+  host.insertAdjacentHTML('beforeend', `<article class="promo-card-customer"><div class="promo-card-body">${renderPromotionPhoto('P4','🍕 Broto Grátis')}<div class="promo-card-content"><div class="promo-card-label-row"><span class="promo-label-customer">TERÇA A QUINTA</span></div><p class="promo-description">Compre 1 pizza grande elegível de R$ 43,00 ou mais e escolha 1 brinde grátis: broto de Chocolate ao leite ou borda de requeijão ou cheddar.</p><div class="promo-price-area"><div class="promo-price-customer">GRÁTIS</div></div><div class="promo-meta-customer">Somente terça, quarta e quinta. Não vale para a Oferta Especial de R$ 29,99. Limite de 1 brinde por cliente e endereço.</div></div></div></article>`);
  }
  // SUPER SEXTOU aparece exclusivamente na sexta-feira.
  if(isSuperSextouPromoDay(now)){
-  host.insertAdjacentHTML('beforeend', `<article class="promo-card-customer"><div class="promo-card-body"><div class="produto-foto promo-card-photo"><img data-photo-id="promo-P5" src="https://images.pexels.com/photos/12407828/pexels-photo-12407828.png?cs=srgb&dl=pexels-cookeat-12407828.jpg&fm=jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><h3 class="promo-photo-title">SUPER SEXTOU 🍕🥤</h3></div><div class="promo-card-content"><div class="promo-card-label-row"><span class="promo-label-customer">SEXTA-FEIRA</span></div><p class="promo-description">COMPRE 1 PIZZA GRANDE DE QUALQUER SABOR E GANHE 1 REFRIGERANTE DE 1 LITRO GRÁTIS!</p><div class="promo-price-area"><div class="promo-price-customer">GRÁTIS</div></div><div class="promo-meta-customer">🥤 Pepsi ou Guaraná Antarctica. Pode ser combinada com outras ofertas, respeitando seus requisitos. Limitado a 1 refrigerante por cliente ou endereço.</div></div></div></article>`);
+  host.insertAdjacentHTML('beforeend', `<article class="promo-card-customer"><div class="promo-card-body">${renderPromotionPhoto('P5','SUPER SEXTOU 🍕🥤')}<div class="promo-card-content"><div class="promo-card-label-row"><span class="promo-label-customer">SEXTA-FEIRA</span></div><p class="promo-description">COMPRE 1 PIZZA GRANDE DE QUALQUER SABOR E GANHE 1 REFRIGERANTE DE 1 LITRO GRÁTIS!</p><div class="promo-price-area"><div class="promo-price-customer">GRÁTIS</div></div><div class="promo-meta-customer">🥤 Pepsi ou Guaraná Antarctica. Pode ser combinada com outras ofertas, respeitando seus requisitos. Limitado a 1 refrigerante por cliente ou endereço.</div></div></div></article>`);
  }
  // DOMINGO PREMIADO aparece exclusivamente aos domingos.
  if(isSundayPromoDay(now)){
-  host.insertAdjacentHTML('beforeend', `<article class="promo-card-customer"><div class="promo-card-body"><div class="produto-foto promo-card-photo"><img data-photo-id="promo-P6" src="https://images.pexels.com/photos/12407828/pexels-photo-12407828.png?cs=srgb&dl=pexels-cookeat-12407828.jpg&fm=jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><h3 class="promo-photo-title">🍕 Domingo Premiado!</h3></div><div class="promo-card-content"><div class="promo-card-label-row"><span class="promo-label-customer">DOMINGO</span></div><p class="promo-description">Na compra de uma pizza grande de sabor especial, ganhe uma Coca-Cola de 1 litro!</p><div class="promo-price-area"><div class="promo-price-customer">GRÁTIS</div></div><div class="promo-meta-customer">Válida somente aos domingos. Limite de 1 Coca-Cola de 1 litro por pedido.</div></div></div></article>`);
+  host.insertAdjacentHTML('beforeend', `<article class="promo-card-customer"><div class="promo-card-body">${renderPromotionPhoto('P6','🍕 Domingo Premiado!')}<div class="promo-card-content"><div class="promo-card-label-row"><span class="promo-label-customer">DOMINGO</span></div><p class="promo-description">Na compra de uma pizza grande de sabor especial, ganhe uma Coca-Cola de 1 litro!</p><div class="promo-price-area"><div class="promo-price-customer">GRÁTIS</div></div><div class="promo-meta-customer">Válida somente aos domingos. Limite de 1 Coca-Cola de 1 litro por pedido.</div></div></div></article>`);
  }
  // Delegação de eventos: mantém os botões das promoções funcionais mesmo se os cards forem atualizados.
  host.onclick=event=>{
@@ -6064,7 +6947,9 @@ function validateCheckoutWizardStep(step){
  const district=(document.getElementById('district')?.value||'').trim();
  const payment=(document.getElementById('payment')?.value||'').trim();
  if(step===1){
+  if(!name&&typeof spListNeedsSelection==='function'&&spListNeedsSelection()){alert('Selecione um registro da lista ou toque em “+ Adicionar outro registro”.');return false;}
   if(!name){alert('Preencha seu nome para continuar.');scrollFieldIntoViewWithoutFocus(document.getElementById('customer'));return false;}
+  if(!ppValidateCustomerPhone())return false;
   return true;
  }
  if(step===2){
@@ -6097,10 +6982,47 @@ function setupCheckoutWizard(){
  next.addEventListener('click',()=>{
   if(!validateCheckoutWizardStep(checkoutWizardCurrentStep))return;
   showCheckoutWizardStep(checkoutWizardCurrentStep+1);
+  scheduleCartDraftSave();
  });
- back.addEventListener('click',()=>showCheckoutWizardStep(checkoutWizardCurrentStep-1));
+ back.addEventListener('click',()=>{showCheckoutWizardStep(checkoutWizardCurrentStep-1);scheduleCartDraftSave();});
  showCheckoutWizardStep(1,false);
 }
+// Paulistano Manager 2.1: protocolo de pedido v1 (valores inteiros em centavos).
+function ppCustomerPhone(){
+ let n=normalizePhone(document.getElementById('customerPhone')?.value||'');
+ if((n.length===12||n.length===13)&&n.startsWith('55'))n=n.slice(2);
+ return /^[1-9][0-9]\d{8,9}$/.test(n)?n:'';
+}
+function ppValidateCustomerPhone(){
+ if(ppCustomerPhone())return true;
+ alert('Informe um telefone válido com DDD (10 ou 11 dígitos).');
+ scrollFieldIntoViewWithoutFocus(document.getElementById('customerPhone'));return false;
+}
+function ppCents(n){const v=Math.round(Number(n)*100);if(n===null||n===undefined||!Number.isSafeInteger(v)||v<0)throw Error('Valor monetário inválido no pedido.');return v;}
+function ppBuildPayload({orderId,name,delivery,address,district,reference,payment,orderTiming,scheduledDate,scheduledTime,totals,deliveryCharge,notes,orderCreatedAt}){
+ const known=delivery!=='Entrega'||deliveryCharge.mode==='known';
+ const subtotal=ppCents(totals.subtotal), desconto=ppCents(totals.savings), liquido=ppCents(totals.total);
+ const taxa=known?ppCents(delivery==='Entrega'?deliveryCharge.fee:0):null;
+ const trocoText=(document.getElementById('change')?.value||'').trim();
+ const troco=payment==='Dinheiro'&&trocoText?ppCents(parseMoneyInput(trocoText)):null;
+ const produtos=cart.map(item=>{
+  const gift=Boolean(item.isSaturdayGift||item.isWeekdayGift||item.isSuperSextouGift||item.isSundayGift);
+  const sabores=(Array.isArray(item.flavors)?item.flavors:[]).map(String).filter(Boolean);
+  const name=String(item.weekdayBorderName||item.superSextouGiftName||item.sundayGiftName||item.name||'').trim();
+  const q=Number(item.qty), unit=ppCents(item.price);
+  if(!name||!Number.isSafeInteger(q)||q<1)throw Error('Item inválido no carrinho.');
+  const extras=item.additions??item.adicionais??item.extras??item.extraItems;
+  const adicionais=Array.isArray(extras)?extras.map(x=>typeof x==='string'?x:String(x?.name||x?.nome||'')).filter(Boolean).join(', '):String(extras||'');
+  return {quantidade:q,tamanho:item.kind==='pizza'?String(item.size||'').replace('P_broto','P'):'',sabor:sabores.join(' / ')||name,nome:name,kind:String(item.kind||'outro'),sabores,borda:String(item.border||''),bordaValor:ppCents(item.borderPrice??0),unitario:unit,valor:unit*q,cortesia:gift,promocao:String(item.promotionCode||''),vinculo:String(item.weekdayEligiblePizzaKey||''),chave:String(item.key||''),adicionais,observacoes:String(item.observation??item.observacao??item.itemNotes??item.notes??'')};
+ });
+ if(subtotal-desconto!==liquido||produtos.reduce((n,p)=>n+p.valor,0)!==liquido)throw Error('Os valores do pedido não conferem. Revise o carrinho.');
+ return {v:1,id:orderId,criado:orderCreatedAt.toISOString(),cliente:name,telefone:ppCustomerPhone(),tipo:delivery==='Entrega'?'Delivery':'Retirada',endereco:delivery==='Entrega'?address:'',bairro:delivery==='Entrega'?district:'',referencia:delivery==='Entrega'?reference:'',forma:payment,pagamento:'Pendente',subtotal,desconto,taxa,total:taxa===null?null:liquido+taxa,liquido,descontoProdutos:ppCents(totals.productDiscounts),economiaCortesias:ppCents(totals.giftSavings),cortesiasSemValor:totals.unknownGiftValues,trocoPara:troco,troco:troco!==null&&taxa!==null?troco-liquido-taxa:null,agendamento:orderTiming==='scheduled'?scheduledDate+' '+scheduledTime:'',observacoes:notes,produtos};
+}
+function ppEncodePayload(data){
+ const bytes=new TextEncoder().encode(JSON.stringify(data));let binary='';for(const b of bytes)binary+=String.fromCharCode(b);
+ return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
 function validateCheckout(){
  if(!cart.length){alert('Seu carrinho está vazio. Adicione pelo menos um produto antes de enviar.');return false;}
  if(!validateCartPromotionCompatibility())return false;
@@ -6110,6 +7032,7 @@ function validateCheckout(){
  const district=document.getElementById('district').value.trim();
  const payment=document.getElementById('payment').value;
  if(!name){alert('Preencha seu nome para continuar.');scrollFieldIntoViewWithoutFocus(document.getElementById('customer'));return false;}
+ if(!ppValidateCustomerPhone())return false;
  if(delivery==='Entrega'&&(!address||!district)){alert('Para entrega, preencha a rua, o número e selecione ou informe o bairro.');scrollFieldIntoViewWithoutFocus(!address?document.getElementById('address'):document.getElementById('districtPickerTrigger'));return false;}
  if(delivery==='Entrega'&&!isValidDeliveryAddress(address)){alert('Informe o número do imóvel junto ao endereço. Se o local não tiver numeração, indique S/N, Km 12, Lote 5, Quadra 3 ou “Condomínio sem numeração convencional”, conforme o caso.');scrollFieldIntoViewWithoutFocus(document.getElementById('address'));return false;}
  if(!payment){alert('Selecione a forma de pagamento.');scrollFieldIntoViewWithoutFocus(document.getElementById('payment'));return false;}
@@ -6198,6 +7121,7 @@ function validateCashChangeBeforeContinue(){
 }
 function resetMenuAfterWhatsAppOpen(){
  // Esta função agora é usada somente após uma ação explícita de iniciar novo pedido.
+ clearCurrentPdvOrderId();
  closePixPaymentModal();pixModalPayload='';pixModalAmount=0;
  cartDraftRecoveryPending=false;pendingCartDraft=null;removeStoredCartDraft();
  cart=[];
@@ -6215,7 +7139,7 @@ function resetMenuAfterWhatsAppOpen(){
  const sundayModal=document.getElementById('sundayGiftModal');if(sundayModal){sundayModal.classList.add('hidden');sundayModal.setAttribute('aria-hidden','true');}
  const superModal=document.getElementById('superSextouGiftModal');if(superModal){superModal.classList.add('hidden');superModal.setAttribute('aria-hidden','true');}
  const search=document.getElementById('search');if(search)search.value='';
- const clearIds=['customer','customerPhone','address','reference','change','notes'];
+ const clearIds=['customer','customerPhone','addressLabel','address','reference','change','notes'];
  clearIds.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
  const deliveryEl=document.getElementById('delivery');if(deliveryEl)deliveryEl.value='Entrega';
  const paymentEl=document.getElementById('payment');if(paymentEl)paymentEl.value='';
@@ -6288,6 +7212,8 @@ function sendOrderToWhatsApp(skipPixStage=false){
  }
  revalidateSaturdayPromotion();revalidateWeekdayGiftPromotion();revalidateSuperSextouPromotion();revalidateSundayPromotion();renderCart();
  if(!validateCartPromotionCompatibility())return;
+ const phone=normalizePhone(STORE.whatsapp);
+ if(!phone){alert('O WhatsApp da loja ainda não está configurado.');return;}
  orderSubmissionInProgress=true;
  const sendButton=document.getElementById('send');if(sendButton)sendButton.disabled=true;
  try{
@@ -6310,6 +7236,17 @@ function sendOrderToWhatsApp(skipPixStage=false){
   const deliveryFee=delivery==='Entrega'&&deliveryCharge.mode==='known'?deliveryCharge.fee:0;
   const total=roundMoney(totals.total+deliveryFee);
   const orderCreatedAt=new Date();
+  let orderId=readCurrentPdvOrderId();
+  if(!orderId){
+   try{orderId=generatePdvOrderId(orderCreatedAt);}
+   catch(error){alert(error?.message||'Não foi possível gerar o identificador deste pedido.');return;}
+  }
+  if(!saveCurrentPdvOrderId(orderId)){
+   alert('Não foi possível salvar o identificador permanente deste pedido neste navegador. Por segurança, o envio foi interrompido. Verifique o armazenamento do navegador e tente novamente.');
+   return;
+  }
+  // Atualiza também o rascunho atual para recuperar o mesmo ID após uma atualização da página.
+  persistCartDraft();
   const orderDate=orderCreatedAt.toLocaleDateString('pt-BR');
   const orderTime=orderCreatedAt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   const addressParts=[address,district].map(value=>String(value||'').trim()).filter(Boolean);
@@ -6325,6 +7262,8 @@ function sendOrderToWhatsApp(skipPixStage=false){
   if(delivery==='Entrega'&&addressText)lines.push(`*${addressText}*`);
   else if(delivery!=='Entrega')lines.push('*RETIRADA*');
   if(name)lines.push(`*Cliente: ${name}*`);
+  lines.push(`Telefone: ${ppCustomerPhone()}`,`Tipo de pedido: ${delivery==='Entrega'?'Delivery':'Retirada'}`);
+  if(delivery==='Entrega')lines.push(`Bairro: ${district}`);
   if(orderTiming==='scheduled'&&scheduledDate&&scheduledTime){
    lines.push(`*Agendado: ${scheduledDate.split('-').reverse().join('/')} às ${scheduledTime}*`);
   }
@@ -6402,6 +7341,7 @@ function sendOrderToWhatsApp(skipPixStage=false){
   if(notes)lines.push('',`*Observações:* ${notes}`);
   lines.push('', '********************************************************************', '', '💰 *FINANCEIRO*');
   if(payment)lines.push(`Pagamento: ${payment}`);
+  lines.push('Situação do pagamento: Pendente',`Subtotal: ${money(totals.subtotal)}`,`Desconto: ${money(totals.savings)}`,`Taxa de entrega: ${delivery==='Entrega'&&deliveryCharge.mode!=='known'?'A confirmar':money(deliveryFee)}`);
   if(payment==='Dinheiro'){
    const changeText=(document.getElementById('change')?.value||'').trim();
    if(changeText){
@@ -6415,15 +7355,19 @@ function sendOrderToWhatsApp(skipPixStage=false){
    lines.push(`*TOTAL: ${money(total)}*`);
   }
   const msg=lines.join('\n').replace(/\n{3,}/g,'\n\n');
-  const phone=normalizePhone(STORE.whatsapp);
-  if(!phone){alert('O WhatsApp da loja ainda não está configurado.');return;}
-  const url='https://wa.me/'+(phone.startsWith('55')?phone:'55'+phone)+'?text='+encodeURIComponent(msg);
+  // O marcador é reservado ao PDV: remove eventual texto igual inserido em observações.
+  const cleanMessage=msg.replace(/\[\[\s*PP_(?:ORDER_ID|DATA_V1)\b[^\r\n]*/gi,'').trimEnd();
+  const payload=ppBuildPayload({orderId,name,delivery,address,district,reference,payment,orderTiming,scheduledDate,scheduledTime,totals,deliveryCharge,notes,orderCreatedAt});
+  const whatsappMessage=`${cleanMessage}\n\n[[PP_ORDER_ID=${orderId}]]\n[[PP_DATA_V1=${ppEncodePayload(payload)}]]`;
+  const url='https://wa.me/'+(phone.startsWith('55')?phone:'55'+phone)+'?text='+encodeURIComponent(whatsappMessage);
   if(DEV_MODE){
-   devOpenWhatsAppPreview(msg,total,totals,deliveryFee);
+   devOpenWhatsAppPreview(whatsappMessage,total,totals,deliveryFee);
    devLog('Envio interceptado: comanda exibida no painel DEV; nenhum WhatsApp foi aberto.');
    return;
   }
   saveCustomerDetails();
+  // Garante que o rascunho e o registro pendente representem exatamente o checkout enviado.
+  persistCartDraft();
   const whatsappWindow=window.open(url,'_blank');
   if(!whatsappWindow){
    alert('Não foi possível abrir o WhatsApp. Permita a abertura de janelas neste navegador e tente novamente. Seu pedido continua no carrinho.');
@@ -6431,7 +7375,8 @@ function sendOrderToWhatsApp(skipPixStage=false){
   }
   try{whatsappWindow.opener=null;}catch(error){}
   // Abrir o WhatsApp não comprova o envio. Preserve o carrinho até confirmação manual.
-  const pendingSnapshot={version:1,createdAt:new Date().toISOString(),deliveryMode:delivery==='Retirada no balcão'?'Retirada no balcão':'Entrega',items:JSON.parse(JSON.stringify(cart))};
+  const pendingCreatedAt=new Date().toISOString();
+  const pendingSnapshot={version:1,createdAt:pendingCreatedAt,updatedAt:pendingCreatedAt,orderId,deliveryMode:delivery==='Retirada no balcão'?'Retirada no balcão':'Entrega',items:JSON.parse(JSON.stringify(cart)),decisions:getCartDraftDecisionState(),schedule:typeof window.getScheduleStateForDraft==='function'?window.getScheduleStateForDraft():null,formState:captureCartDraftFormState(),checkoutStep:getCheckoutWizardStepForDraft()};
   const pendingSaved=savePendingWhatsAppOrder(pendingSnapshot);
   lastOrderOpenTimestamp=Date.now();
   skipPendingPromotionOffersForCheckout=false;
@@ -6494,7 +7439,7 @@ function devRenderPanel(){
   promos:`<div class="dev-section"><h3>Sobrescrever disponibilidade de promoções</h3><p class="dev-muted">“Padrão” usa o dia e as regras reais. “Forçar ativa” permite testar fora do dia normal. “Forçar inativa” oculta e bloqueia a promoção.</p><div class="dev-promo-list">${[['P1','Oferta Especial'],['P2','Duas pizzas grandes'],['P3','Promoção de sábado'],['P4','Broto Grátis'],['P5','Super Sextou'],['P6','Domingo Premiado']].map(([code,label])=>`<label class="dev-promo-row"><span><b>${code}</b> ${label}</span><select data-dev-promo="${code}"><option value="default" ${DEV_STATE.promoOverrides[code]==='default'?'selected':''}>Padrão</option><option value="on" ${DEV_STATE.promoOverrides[code]==='on'?'selected':''}>Forçar ativa</option><option value="off" ${DEV_STATE.promoOverrides[code]==='off'?'selected':''}>Forçar inativa</option></select></label>`).join('')}</div><div class="dev-actions"><button data-dev-action="promos-all-on">Forçar P3–P6 ativas</button><button class="secondary" data-dev-action="promos-default">Restaurar regras normais</button></div><div id="devPromoStatus" class="dev-muted"></div></div>`,
   benefits:`<div class="dev-section"><h3>Preparar testes de brindes</h3><p class="dev-muted">Cada atalho cria um carrinho de teste com produtos reais do cardápio, ajusta temporariamente o dia e libera a promoção correspondente. No carrinho, clique em “Adicionar brinde” para testar os mesmos modais e regras usados pelo cliente.</p><div class="dev-actions"><button data-dev-action="benefit-p3">P3 · Pizza média grátis</button><button class="secondary" data-dev-action="benefit-p4">P4 · Broto ou borda grátis</button><button class="secondary" data-dev-action="benefit-p5">P5 · Refrigerante grátis</button><button class="secondary" data-dev-action="benefit-p6">P6 · Coca-Cola grátis</button><button class="secondary" data-dev-action="scenario-all">Preparar vários benefícios</button></div></div><div class="dev-section"><h3>Testar estados do benefício</h3><ol style="padding-left:19px;margin:0;font-size:12px;line-height:1.6;color:#536156"><li><b>Disponível:</b> use um dos atalhos acima e observe o cartão da oferta no carrinho.</li><li><b>Aceito:</b> clique em “Adicionar brinde” e conclua a seleção no modal real.</li><li><b>Recusado/removido:</b> clique em “Remover” no cartão da oferta; o item que deu direito continua no carrinho.</li><li><b>Perda de elegibilidade:</b> depois de aceitar o brinde, remova a pizza que liberou a oferta e confira se o brinde vinculado é retirado.</li><li><b>Dois benefícios:</b> use “Preparar vários benefícios” e teste os cartões separadamente.</li></ol><p class="dev-muted">Para testar desconto, use os atalhos P1/P2 na aba Carrinho. “Limpar pedido de teste” remove somente o carrinho simulado; “Restaurar carrinho anterior” devolve o rascunho que estava aberto antes do teste.</p><div class="dev-actions"><button class="secondary" data-dev-action="promo-p1">Abrir configuração P1</button><button class="secondary" data-dev-action="promo-p2">Abrir configuração P2</button><button class="danger" data-dev-action="cart-clear">Limpar pedido de teste</button><button class="secondary" data-dev-action="cart-restore">Restaurar carrinho anterior</button></div></div>`,
   cart:`<div class="dev-section"><h3>Simulador de carrinho</h3><div class="dev-form-grid"><label>Tamanho<select id="devPizzaSize"><option value="G">Grande</option><option value="M">Média</option><option value="P_broto">Broto</option></select></label><label>Quantidade<input type="number" id="devPizzaQty" min="1" max="20" value="1"></label><label>Primeiro sabor<select id="devPizzaFlavor">${pizzaFlavorOptions}</select></label><label>Segundo sabor (opcional)<select id="devPizzaFlavor2"><option value="">Não · sabor único</option>${pizzaFlavorOptions}</select></label><label>Borda (opcional)<select id="devPizzaBorder"><option value="">Sem borda</option>${pizzaBorderOptions}</select></label><label>Bebida<select id="devDrinkProduct">${drinkOptions}</select></label></div><div class="dev-actions"><button data-dev-action="cart-add-pizza">Adicionar pizza de teste</button><button class="secondary" data-dev-action="cart-add-drink">Adicionar bebida selecionada</button></div><div class="dev-actions"><button data-dev-action="scenario-all">Pedido exemplo P3–P6</button><button class="secondary" data-dev-action="scenario-one">Pedido exemplo P4/P5</button><button class="secondary" data-dev-action="scenario-p3">Pedido exemplo P3/P6</button></div><div class="dev-actions"><button class="secondary" data-dev-action="promo-p1">Abrir configuração P1</button><button class="secondary" data-dev-action="promo-p2">Abrir configuração P2</button></div><div class="dev-actions"><button class="danger" data-dev-action="cart-clear">Limpar pedido de teste</button><button class="secondary" data-dev-action="cart-restore">Restaurar carrinho anterior</button></div><p class="dev-muted">Os itens de teste usam produtos e preços do cardápio real, recebem uma identificação de teste e não sobrescrevem o rascunho salvo do cliente.</p></div>`,
-  whatsapp:`<div class="dev-section"><h3>Simulador do WhatsApp</h3><p class="dev-muted">Com DEV_MODE ativo, o envio é interceptado antes de abrir wa.me. Pix não abre QR real; a comanda é exibida para conferência.</p><div class="dev-actions"><button data-dev-action="checkout-fill">Preencher dados de teste (retirada)</button><button class="secondary" data-dev-action="checkout-delivery">Simular entrega · Igapó</button><button data-dev-action="whatsapp-preview">Pré-visualizar comanda</button></div><div class="dev-info-grid"><div><span>Itens</span><strong>${(cart||[]).reduce((n,item)=>n+(Number(item.qty)||0),0)}</strong></div><div><span>Subtotal</span><strong>${money(cartSavingsTotals().total)}</strong></div><div><span>Brindes adicionados</span><strong>${(cart||[]).filter(item=>item&&(item.isSaturdayGift||item.isWeekdayGift||item.isSuperSextouGift||item.isSundayGift)).length}</strong></div></div><p class="dev-muted">Preencha os dados de teste e use o botão de pré-visualização. Se houver brindes pendentes, o fluxo normal de confirmação do PDV continuará funcionando.</p></div>`,
+  whatsapp:`<div class="dev-section"><h3>Simulador do WhatsApp</h3><p class="dev-muted">Teste o fluxo de checkout e gere a comanda no mesmo formato preparado para o WhatsApp. A simulação não abre o WhatsApp, não envia mensagem e não registra um pedido como enviado.</p><div class="dev-actions"><button type="button" data-dev-action="checkout-fill">Preencher dados de teste (retirada)</button><button type="button" class="secondary" data-dev-action="checkout-delivery">Simular entrega · Igapó</button></div><div class="dev-actions"><button type="button" class="dev-whatsapp-simulate" data-dev-action="whatsapp-simulate">▶ Simular envio da comanda para WhatsApp</button></div><div class="dev-info-grid"><div><span>Itens</span><strong>${(cart||[]).reduce((n,item)=>n+(Number(item.qty)||0),0)}</strong></div><div><span>Subtotal</span><strong>${money(cartSavingsTotals().total)}</strong></div><div><span>Brindes adicionados</span><strong>${(cart||[]).filter(item=>item&&(item.isSaturdayGift||item.isWeekdayGift||item.isSuperSextouGift||item.isSundayGift)).length}</strong></div></div><p class="dev-muted">O botão executa as validações e o fluxo de benefícios do checkout. Ao final, a mensagem aparece para conferência no painel de simulação; nenhum link wa.me é aberto.</p></div>`, 
   navigation:`<div class="dev-section"><h3>Navegação rápida</h3><div class="dev-actions"><button data-dev-action="nav-menu">Cardápio</button><button data-dev-action="nav-promos">Promoções</button><button data-dev-action="nav-cart">Carrinho</button><button data-dev-action="nav-checkout">Checkout</button><button data-dev-action="nav-builder">Seleção de sabores</button><button data-dev-action="nav-district">Seleção de bairro</button><button data-dev-action="nav-customer">Dados do cliente</button></div><div class="dev-info-grid"><div><span>Largura atual</span><strong>${window.innerWidth}px</strong></div><div><span>Altura atual</span><strong>${window.innerHeight}px</strong></div><div><span>Viewport</span><strong>${window.innerWidth<=600?'Mobile':'Desktop/tablet'}</strong></div></div><p class="dev-muted">Para validar breakpoints reais, redimensione a janela ou use a ferramenta de dispositivo do navegador. O painel não altera artificialmente os media queries do site.</p></div>`,
   logs:`<div class="dev-section"><h3>Registro de eventos</h3><div class="dev-actions"><button class="secondary" data-dev-action="logs-clear">Limpar registros</button></div><div id="devLogList" class="dev-log-list">${DEV_STATE.logs.length?DEV_STATE.logs.map(log=>`<div><time>${esc(log.time)}</time><span>${esc(log.message)}</span></div>`).join(''):'<p class="dev-muted">Nenhum evento registrado ainda.</p>'}</div></div>`
  };
@@ -6623,10 +7568,13 @@ function devFillTestCheckout(){
  const change=document.getElementById('change');if(change&&!change.value)change.value='';
  devLog('Dados mínimos de checkout de teste preenchidos (retirada).');devRefreshLiveInfo();
 }
-function devPreviewCurrentOrder(){
+function devSimulateWhatsAppOrder(){
+ if(!DEV_MODE){devLog('A simulação está disponível somente com o Modo DEV ativo.');return;}
+ if(!cart.length){devLog('Adicione itens ao carrinho antes de simular o envio da comanda.');return;}
+ devFillTestCheckout();
  devClosePanelForCustomerFlow();
- if(!cart.length){devLog('Adicione itens ao carrinho antes de pré-visualizar a comanda.');return;}
- devFillTestCheckout();handleSendClick();
+ devLog('Simulação do envio iniciada. O WhatsApp real permanece bloqueado.');
+ handleSendClick();
 }
 function devResetAll(){
  if(DEV_STATE.cartTestActive)devRestoreCartTest();
@@ -6647,7 +7595,7 @@ function devHandleAction(action){
  if(action==='benefit-p3'){devPrepareGiftScenario('P3');return;}if(action==='benefit-p4'){devPrepareGiftScenario('P4');return;}if(action==='benefit-p5'){devPrepareGiftScenario('P5');return;}if(action==='benefit-p6'){devPrepareGiftScenario('P6');return;}
  if(action==='cart-clear'){devClearTestCart();return;}if(action==='cart-restore'){devRestoreCartTest();devRefreshLiveInfo();return;}
  if(action==='promo-p1'||action==='promo-p2'){devNavigate('promotions');setTimeout(()=>openPromoModal(action==='promo-p1'?'P1':'P2'),250);devLog('Modal de configuração '+(action==='promo-p1'?'P1':'P2')+' aberto.');return;}
- if(action==='checkout-fill'){devFillTestCheckout();return;}if(action==='checkout-delivery'){devFillTestCheckout();devSetTestDelivery('delivery');return;}if(action==='whatsapp-preview'){devPreviewCurrentOrder();return;}
+ if(action==='checkout-fill'){devFillTestCheckout();return;}if(action==='checkout-delivery'){devFillTestCheckout();devSetTestDelivery('delivery');return;}if(action==='whatsapp-simulate'){devSimulateWhatsAppOrder();return;}
  if(action==='nav-menu'){devNavigate('menu');return;}if(action==='nav-promos'){devNavigate('promotions');return;}if(action==='nav-cart'){devNavigate('cart');return;}if(action==='nav-checkout'){devNavigate('checkout');return;}if(action==='nav-builder'){devNavigate('builder');return;}if(action==='nav-district'){devNavigate('district');return;}if(action==='nav-customer'){devNavigate('customer');return;}
  if(action==='logs-clear'){DEV_STATE.logs=[];devRefreshLogList();return;}
 }
@@ -6661,7 +7609,7 @@ function initDevTools(){
  .dev-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(100deg,#dcebdd,#f8f3e9);border-bottom:1px solid #d9dfd2}
  .dev-head strong{font-size:15px}.dev-head small{display:block;color:#68766b;font-size:11px;margin-top:2px}.dev-close{border:0;background:#fff;border-radius:9px;padding:7px 10px;font-size:18px;cursor:pointer}
  .dev-tabs{display:flex;gap:5px;padding:8px;overflow-x:auto;border-bottom:1px solid #e4e7de;background:#fff}.dev-tab{flex:0 0 auto;border:1px solid #dfe5dc;border-radius:9px;background:#f6f7f1;padding:8px 10px;font-size:11px;font-weight:700;color:#536156;cursor:pointer}.dev-tab.active{background:#234f37;color:#fff;border-color:#234f37}
- #devPanelBody{padding:13px 14px 18px;overflow:auto;min-height:160px}.dev-section{background:#fff;border:1px solid #e2e7de;border-radius:13px;padding:12px;margin-bottom:10px}.dev-section h3{font-size:14px;margin:0 0 10px;color:#294a35}.dev-section h4{font-size:12px;margin:14px 0 8px}.dev-muted{color:#718075;font-size:11px;line-height:1.45;margin:10px 0 0}.dev-kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}.dev-kpi,.dev-info-grid>div{display:flex;flex-direction:column;gap:4px;border:1px solid #edf0e9;border-radius:9px;padding:8px}.dev-kpi span,.dev-info-grid span{font-size:10px;color:#718075}.dev-kpi strong,.dev-info-grid strong{font-size:12px;color:#283d2e}.dev-good{color:#25824a!important}.dev-warn{color:#aa563e!important}.dev-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.dev-actions button{border:0;border-radius:9px;padding:9px 11px;background:#2f6945;color:white;font-size:11px;font-weight:750;cursor:pointer}.dev-actions button.secondary{background:#e8eee5;color:#355340;border:1px solid #d7e1d3}.dev-actions button.danger{background:#f8e8e4;color:#9b392b;border:1px solid #efd0c8}.dev-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.dev-section label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#566459;font-weight:700}.dev-section input,.dev-section select{width:100%;min-width:0;padding:9px;border:1px solid #d9e0d5;border-radius:8px;background:#fff;color:#263c2d;font:inherit;font-size:12px}.dev-day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dev-day-grid button{padding:8px 2px!important}.dev-promo-list{display:flex;flex-direction:column;gap:7px}.dev-promo-row{display:grid!important;grid-template-columns:1fr 145px;align-items:center;border:1px solid #edf0e9;border-radius:9px;padding:8px}.dev-promo-row b{color:#2d6945}.dev-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.dev-log-list{max-height:300px;overflow:auto;background:#18241c;color:#e5f1e7;padding:8px;border-radius:9px;font:11px/1.5 ui-monospace,monospace}.dev-log-list>div{display:grid;grid-template-columns:66px 1fr;gap:7px;padding:4px 0;border-bottom:1px solid #ffffff1c}.dev-log-list time{color:#9fc7a7}.dev-log-list span{overflow-wrap:anywhere}#devPreviewModal{display:none;position:fixed;inset:0;background:#122018a8;z-index:10050;align-items:center;justify-content:center;padding:14px}#devPreviewModal.open{display:flex}#devPreviewCard{width:min(720px,100%);max-height:90vh;overflow:auto;background:#fbf8ef;border-radius:16px;padding:16px;box-shadow:0 20px 60px #0005}#devPreviewCard h3{margin:0 0 10px;color:#244c34}#devPreviewSummary{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}#devPreviewSummary>div{background:#fff;border:1px solid #e1e8de;border-radius:8px;padding:8px;display:flex;justify-content:space-between;gap:8px;font-size:11px}#devPreviewText{width:100%;min-height:260px;resize:vertical;border:1px solid #d5ddd1;border-radius:9px;padding:10px;background:#fff;color:#22372a;font:12px/1.45 ui-monospace,monospace}#devPreviewActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#devPreviewActions button{border:0;border-radius:9px;padding:10px 13px;background:#2f6945;color:white;font-weight:700}#devPreviewActions .secondary{background:#e8eee5;color:#355340}.dev-root-note{font-size:10px;color:#68766b}
+ #devPanelBody{padding:13px 14px 18px;overflow:auto;min-height:160px}.dev-section{background:#fff;border:1px solid #e2e7de;border-radius:13px;padding:12px;margin-bottom:10px}.dev-section h3{font-size:14px;margin:0 0 10px;color:#294a35}.dev-section h4{font-size:12px;margin:14px 0 8px}.dev-muted{color:#718075;font-size:11px;line-height:1.45;margin:10px 0 0}.dev-kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}.dev-kpi,.dev-info-grid>div{display:flex;flex-direction:column;gap:4px;border:1px solid #edf0e9;border-radius:9px;padding:8px}.dev-kpi span,.dev-info-grid span{font-size:10px;color:#718075}.dev-kpi strong,.dev-info-grid strong{font-size:12px;color:#283d2e}.dev-good{color:#25824a!important}.dev-warn{color:#aa563e!important}.dev-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.dev-actions button{border:0;border-radius:9px;padding:9px 11px;background:#2f6945;color:white;font-size:11px;font-weight:750;cursor:pointer}.dev-actions button.secondary{background:#e8eee5;color:#355340;border:1px solid #d7e1d3}.dev-actions button.danger{background:#f8e8e4;color:#9b392b;border:1px solid #efd0c8}.dev-actions button.dev-whatsapp-simulate{flex:1 1 100%;min-height:44px;background:#176b3a;color:#fff;font-size:12px;font-weight:850;box-shadow:0 3px 9px #176b3a2b}.dev-actions button.dev-whatsapp-simulate:hover{background:#0d6932}.dev-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.dev-section label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#566459;font-weight:700}.dev-section input,.dev-section select{width:100%;min-width:0;padding:9px;border:1px solid #d9e0d5;border-radius:8px;background:#fff;color:#263c2d;font:inherit;font-size:12px}.dev-day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dev-day-grid button{padding:8px 2px!important}.dev-promo-list{display:flex;flex-direction:column;gap:7px}.dev-promo-row{display:grid!important;grid-template-columns:1fr 145px;align-items:center;border:1px solid #edf0e9;border-radius:9px;padding:8px}.dev-promo-row b{color:#2d6945}.dev-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.dev-log-list{max-height:300px;overflow:auto;background:#18241c;color:#e5f1e7;padding:8px;border-radius:9px;font:11px/1.5 ui-monospace,monospace}.dev-log-list>div{display:grid;grid-template-columns:66px 1fr;gap:7px;padding:4px 0;border-bottom:1px solid #ffffff1c}.dev-log-list time{color:#9fc7a7}.dev-log-list span{overflow-wrap:anywhere}#devPreviewModal{display:none;position:fixed;inset:0;background:#122018a8;z-index:10050;align-items:center;justify-content:center;padding:14px}#devPreviewModal.open{display:flex}#devPreviewCard{width:min(720px,100%);max-height:90vh;overflow:auto;background:#fbf8ef;border-radius:16px;padding:16px;box-shadow:0 20px 60px #0005}#devPreviewCard h3{margin:0 0 10px;color:#244c34}#devPreviewSummary{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}#devPreviewSummary>div{background:#fff;border:1px solid #e1e8de;border-radius:8px;padding:8px;display:flex;justify-content:space-between;gap:8px;font-size:11px}#devPreviewText{width:100%;min-height:260px;resize:vertical;border:1px solid #d5ddd1;border-radius:9px;padding:10px;background:#fff;color:#22372a;font:12px/1.45 ui-monospace,monospace}#devPreviewActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#devPreviewActions button{border:0;border-radius:9px;padding:10px 13px;background:#2f6945;color:white;font-weight:700}#devPreviewActions .secondary{background:#e8eee5;color:#355340}.dev-root-note{font-size:10px;color:#68766b}
  @media(max-width:600px){#pdvDevRoot{right:10px;bottom:108px}#pdvDevPanel{right:6px;bottom:150px;width:calc(100vw - 12px);max-height:min(76vh,660px);border-radius:15px}.dev-tabs{flex-wrap:wrap;overflow-x:visible}.dev-form-grid{grid-template-columns:1fr 1fr}.dev-promo-row{grid-template-columns:1fr 130px}.dev-actions button{flex:1 1 auto}.dev-day-grid{gap:3px}.dev-tab{padding:8px 9px}}
  `;document.head.appendChild(style);
  const root=document.createElement('div');root.id='pdvDevRoot';root.innerHTML=`<button id="pdvDevToggle" type="button" aria-expanded="false">🛠 DEV</button><section id="pdvDevPanel" aria-label="Painel do desenvolvedor"><header class="dev-head"><div><strong>🛠 Modo Desenvolvedor</strong><small>Simulações temporárias · America/Fortaleza</small></div><button type="button" class="dev-close" id="pdvDevClose" aria-label="Fechar painel">×</button></header><nav class="dev-tabs">${[['overview','Visão geral'],['clock','Data/hora'],['store','Loja'],['promos','Promoções'],['benefits','Benefícios'],['cart','Carrinho'],['whatsapp','WhatsApp'],['navigation','Navegação'],['logs','Eventos']].map(([key,label])=>devTabButton(key,label)).join('')}</nav><div id="devPanelBody"></div><footer style="padding:9px 12px;border-top:1px solid #e3e7de;background:#fff;display:flex;gap:7px;justify-content:space-between;align-items:center"><span class="dev-root-note">DEV_MODE = true · alterações não são permanentes</span><button type="button" class="dev-tab" data-dev-action="reset-all">Restaurar tudo</button></footer></section>`;

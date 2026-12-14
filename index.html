@@ -140,6 +140,7 @@ body.modal-open{overflow:hidden}
 .sp-edit-modal .field label{display:block;margin-bottom:6px;color:#475249;font-size:12.5px;font-weight:800}
 .sp-edit-modal .field input{width:100%;border:1px solid #d6d0c2;border-radius:12px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
 .sp-edit-modal .field input:focus{outline:2px solid #16834255;border-color:var(--green)}
+.sp-edit-modal .district-picker-trigger{min-height:45px;border-radius:12px;padding:12px;font:inherit;background:#fff}
 .sp-edit-modal .sp-edit-sub{margin:4px 0 8px;font-size:13px;font-weight:900;color:#39483a}
 .sp-edit-addr-list{display:grid;gap:8px}
 .sp-edit-addr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #d9e7d1;border-radius:12px;background:#f3f7ef}
@@ -2771,6 +2772,13 @@ body .saturday-promo-toast .toast-success-icon{flex:0 0 26px;width:26px;height:2
 body .builder-flavor-description{margin-top:2px;font-size:12px;line-height:1.35;color:#6a7268}
 /* Selo Mais pedido */
 body .top-pick{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--tomato);color:#fff;font-family:var(--font-body);font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:0;white-space:nowrap;vertical-align:middle}
+/* Emblemas de produtos: permitem mais de um selo por item. */
+body .flavor-badges{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 2px;vertical-align:middle}
+body .flavor-badges .top-pick{margin-left:0}
+body .best-value-badge,body .house-recommendation-badge{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:2px 8px;border-radius:999px;font-family:var(--font-body);font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:0;white-space:nowrap;vertical-align:middle}
+body .best-value-badge{background:#fff0c2;color:#79500b;border:1px solid #f0d78b}
+body .house-recommendation-badge{background:#e7f3e9;color:#17613a;border:1px solid #c9e2ce}
+body .builder-drink-card .house-recommendation-badge{margin-top:3px}
 /* Repetir último pedido */
 body .repeat-last-order{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:13px 15px;border:1px solid #cfe4c8;border-radius:var(--r-lg);background:#eef6ea;box-shadow:var(--shadow)}
 body .repeat-last-order.hidden{display:none}
@@ -3037,7 +3045,35 @@ body .builder-drink-card.no-photo .product-info .price{margin:5px 0 12px}
 @media(hover:none){body .builder-drink-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){body .builder-drink-card,body .builder-drink-card .product-info .add{transition:none}}
 
-</style></head><body data-page="menu" data-presentation-view="landing">
+</style><style id="payment-steps-css">
+/* Pagamento em uma ou mais formas — páginas dentro da etapa 3 */
+.pay-steps{display:grid;gap:10px}
+.pay-steps .hidden{display:none!important}
+.pay-pager{display:flex;flex-wrap:wrap;gap:6px}
+.pay-chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:5px 11px 5px 6px;border:1px solid #d8e2d5;border-radius:999px;background:#fff;color:#4a5a4e;font-size:12px;font-weight:800;line-height:1.2}
+.pay-chip b{display:inline-grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#e6eee3;color:#245638;font-size:11px}
+.pay-chip.is-current{border-color:#185d3b;background:#edf8ef;color:#185d3b;box-shadow:inset 0 0 0 1px #185d3b}
+.pay-chip.is-current b{background:#185d3b;color:#fff}
+.pay-card{border:1px solid #dce6d8;border-radius:14px;background:#fbfcf9;padding:13px}
+.pay-card-title{font-size:13.5px;font-weight:900;color:#2b4d36;margin:0 0 10px}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay-method{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 8px;border:1.5px solid #dfe3da;border-radius:12px;background:#fff;color:#28342c;font-size:14px;font-weight:800}
+.pay-method.is-selected{border-color:#185d3b;background:#edf8ef;color:#185d3b;box-shadow:inset 0 0 0 1px #185d3b}
+.pay-method:focus-visible,.pay-chip:focus-visible,.pay-add:focus-visible,.pay-remove:focus-visible{outline:3px solid #e0a82e;outline-offset:2px}
+.pay-extra{margin-top:12px}
+.pay-extra .field{margin-bottom:0!important}
+.pay-extra .field label span{display:block;margin-bottom:6px}
+.pay-rest{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border:1px solid #d7e6d1;border-radius:11px;background:#f3f8f0;font-size:12.5px;color:#4f5b4e}
+.pay-rest strong{font-size:20px;color:#146c37;line-height:1.2}
+.pay-rest small{font-size:11px;color:#6d746b}
+.pay-msg{margin:10px 0 0;padding:9px 11px;border:1px solid #efd3ce;border-radius:10px;background:#fff6f4;color:#98473e;font-size:12px;line-height:1.45;font-weight:700}
+.pay-add{width:100%;min-height:48px;border:1.5px dashed #9fc2a8;border-radius:12px;background:#fff;color:#185d3b;font-size:13px;font-weight:850}
+.pay-add:hover{background:#f3f8f0}
+.pay-note{margin:0;text-align:center;font-size:11.5px;color:#6d746b}
+.pay-remove{justify-self:center;border:0;background:none;color:#ad4d42;font-size:12px;font-weight:800;padding:8px 6px;text-decoration:underline}
+@media(max-width:380px){.pay-method{font-size:13px;gap:6px}}
+</style>
+</head><body data-page="menu" data-presentation-view="landing">
 <section id="presentationPage" class="presentation-page" aria-label="Apresentação da Paulistano Pizzaria">
   <div class="presentation-shell">
     <header class="presentation-profile">
@@ -3194,9 +3230,36 @@ body .builder-drink-card.no-photo .product-info .price{margin:5px 0 12px}
 <div class="checkout-group" data-checkout-step="1"><div class="checkout-group-heading"><span class="checkout-step-number">1</span><div><h4>Seus dados</h4><p>Informe como podemos identificar e contatar você.</p></div></div><div id="savedCustomerBox" class="saved-customer-box sp-clients-box" hidden><div id="spListControls"><p class="sp-clients-title"><strong>Registros de clientes</strong><span>Toque em um cliente para usar. Os dados ficam somente neste navegador.</span></p><ul id="spClientList" class="sp-client-list"></ul><div class="saved-customer-actions"><button type="button" id="spAddProfile" class="saved-customer-use">+ Adicionar outro registro</button><button type="button" id="clearSavedCustomer" class="saved-customer-clear">Limpar todos</button></div></div><div class="field saved-select-field" hidden><select id="savedProfileSelect" aria-hidden="true" tabindex="-1"></select></div><p id="savedCustomerStatus" class="saved-customer-status" role="status" aria-live="polite"></p></div><div id="spFormView"><div class="field"><label for="customer">Seu nome *</label><input id="customer" placeholder="Como podemos te chamar?" autocomplete="name"></div><div class="field"><label for="customerPhone">Telefone para contato com DDD *</label><input id="customerPhone" type="tel" required inputmode="tel" autocomplete="tel" maxlength="24" placeholder="Ex.: (84) 99999-9999"></div><div id="spFormActions" class="saved-customer-actions" hidden><button type="button" id="spFormSave" class="saved-customer-use">Salvar registro</button><button type="button" id="spFormBack" class="saved-customer-clear">← Voltar à lista</button></div><p id="spFormError" class="sp-edit-error" role="alert" hidden></p></div></div><div class="checkout-group" data-checkout-step="2"><div class="checkout-group-heading"><span class="checkout-step-number">2</span><div><h4>Entrega ou retirada</h4><p>Escolha como deseja receber e informe o endereço, quando necessário.</p></div></div><div class="field checkout-delivery-field"><label id="deliveryChoiceLabel">Como quer receber? *</label><select id="delivery" class="checkout-delivery-native" aria-hidden="true" tabindex="-1"><option value="Entrega">Entrega</option><option value="Retirada no balcão">Retirada no balcão</option></select><div class="checkout-delivery-options" role="group" aria-labelledby="deliveryChoiceLabel"><button type="button" class="checkout-delivery-button is-selected" data-delivery-option="Entrega" aria-pressed="true"><span class="checkout-delivery-icon" aria-hidden="true">🛵</span><span>Entrega</span></button><button type="button" class="checkout-delivery-button" data-delivery-option="Retirada no balcão" aria-pressed="false"><span class="checkout-delivery-icon" aria-hidden="true">🏪</span><span>Retirada</span></button></div><section id="pickupAddressInfo" class="pickup-address-info" hidden role="region" aria-label="Endereço para retirada do pedido">
 <div class="pickup-address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
 <div class="pickup-address-content"><div class="pickup-address-eyebrow">RETIRADA NO BALCÃO</div><strong class="pickup-address-title">Retire seu pedido aqui</strong><p class="pickup-address-street">Rua São Francisco, 680</p><p class="pickup-address-city">Golandim · São Gonçalo do Amarante/RN</p><a class="pickup-address-map-link" href="https://maps.app.goo.gl/frhB7bonqd8AtRt67" target="_blank" rel="noopener noreferrer">Ver rota no Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a></div>
-</section></div><div id="addressFields"><div id="savedAddressBox" class="saved-customer-box" hidden><div class="field saved-select-field" hidden><select id="savedAddressSelect" aria-hidden="true" tabindex="-1"></select></div><div id="spAddrListView"><p class="sp-clients-title"><strong>Endereços salvos</strong><span>Toque em um endereço para usar. Os dados ficam somente neste navegador.</span></p><ul id="spAddrList" class="sp-client-list"></ul><div class="saved-customer-actions"><button type="button" id="spAddrListAdd" class="saved-customer-use">+ Adicionar outro endereço</button></div></div></div><div id="spAddrForm"><div class="field"><label for="addressLabel">Apelido do endereço (opcional)</label><input id="addressLabel" maxlength="30" autocomplete="off" placeholder="Ex.: 🏠 Casa, 💼 Trabalho"><div class="sp-quick-labels" data-sp-quick-for="addressLabel" aria-label="Sugestões de apelido"><button type="button" data-sp-label="🏠 Casa">🏠 Casa</button><button type="button" data-sp-label="💼 Trabalho">💼 Trabalho</button><button type="button" data-sp-label="❤️ Casa da mãe">❤️ Casa da mãe</button><button type="button" data-sp-label="🏢 Empresa">🏢 Empresa</button></div></div><div class="field"><label for="address">Rua e número *</label><input id="address" placeholder="Ex.: Rua das Flores, 123" autocomplete="street-address"></div><div class="two"><div class="field"><label for="districtPickerTrigger">Bairro *</label><button type="button" id="districtPickerTrigger" class="district-picker-trigger" aria-haspopup="dialog" aria-controls="districtPickerModal"><span class="district-picker-value" id="districtPickerValue">Selecionar bairro</span><span class="district-picker-chevron" aria-hidden="true">⌄</span></button><input type="hidden" id="district"></div><div class="field"><label for="reference">Referência</label><input id="reference" placeholder="Perto de..."></div></div><div class="notice">A taxa dos bairros cadastrados é calculada automaticamente. Bairros informados manualmente terão a taxa confirmada pela pizzaria no WhatsApp.</div><div id="spAddrFormActions" class="saved-customer-actions" hidden><button type="button" id="spAddrFormSave" class="saved-customer-use">Salvar endereço</button><button type="button" id="spAddrFormBack" class="saved-customer-clear">← Voltar aos endereços salvos</button></div><p id="spAddrError" class="sp-edit-error" role="alert" hidden></p></div></div></div><div class="checkout-group" data-checkout-step="3"><div class="checkout-group-heading"><span class="checkout-step-number">3</span><div><h4>Pagamento</h4><p>Selecione a forma de pagamento e informe o troco, se precisar.</p></div></div><div class="field"><label for="payment">Forma de pagamento *</label><select id="payment"><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div><div id="changeField" class="field hidden"><label for="change">Precisa de troco para quanto?</label><input id="change" placeholder="Ex.: R$ 50,00" inputmode="decimal" aria-describedby="changeValidationMessage"><p id="changeValidationMessage" class="change-validation-message hidden" role="alert" aria-live="polite"></p></div></div><div class="checkout-group" data-checkout-step="4"><div class="checkout-group-heading"><span class="checkout-step-number">4</span><div><h4>Observações</h4><p>Algum detalhe importante para preparar ou entregar?</p></div></div><div class="field"><label for="notes">Observações do pedido</label><textarea id="notes" placeholder="Ex.: tirar cebola, tocar a campainha..."></textarea></div></div><div class="checkout-wizard-controls" aria-label="Navegação da finalização">
+</section></div><div id="addressFields"><div id="savedAddressBox" class="saved-customer-box" hidden><div class="field saved-select-field" hidden><select id="savedAddressSelect" aria-hidden="true" tabindex="-1"></select></div><div id="spAddrListView"><p class="sp-clients-title"><strong>Endereços salvos</strong><span>Toque em um endereço para usar. Os dados ficam somente neste navegador.</span></p><ul id="spAddrList" class="sp-client-list"></ul><div class="saved-customer-actions"><button type="button" id="spAddrListAdd" class="saved-customer-use">+ Adicionar outro endereço</button></div></div></div><div id="spAddrForm"><div class="field"><label for="addressLabel">Apelido do endereço (opcional)</label><input id="addressLabel" maxlength="30" autocomplete="off" placeholder="Ex.: 🏠 Casa, 💼 Trabalho"><div class="sp-quick-labels" data-sp-quick-for="addressLabel" aria-label="Sugestões de apelido"><button type="button" data-sp-label="🏠 Casa">🏠 Casa</button><button type="button" data-sp-label="💼 Trabalho">💼 Trabalho</button><button type="button" data-sp-label="❤️ Casa da mãe">❤️ Casa da mãe</button><button type="button" data-sp-label="🏢 Empresa">🏢 Empresa</button></div></div><div class="field"><label for="address">Rua e número *</label><input id="address" placeholder="Ex.: Rua das Flores, 123" autocomplete="street-address"></div><div class="two"><div class="field"><label for="districtPickerTrigger">Bairro *</label><button type="button" id="districtPickerTrigger" class="district-picker-trigger" aria-haspopup="dialog" aria-controls="districtPickerModal"><span class="district-picker-value" id="districtPickerValue">Selecionar bairro</span><span class="district-picker-chevron" aria-hidden="true">⌄</span></button><input type="hidden" id="district"></div><div class="field"><label for="reference">Referência</label><input id="reference" placeholder="Perto de..."></div></div><div class="notice">A taxa dos bairros cadastrados é calculada automaticamente. Bairros informados manualmente terão a taxa confirmada pela pizzaria no WhatsApp.</div><div id="spAddrFormActions" class="saved-customer-actions" hidden><button type="button" id="spAddrFormSave" class="saved-customer-use">Salvar endereço</button><button type="button" id="spAddrFormBack" class="saved-customer-clear">← Voltar aos endereços salvos</button></div><p id="spAddrError" class="sp-edit-error" role="alert" hidden></p></div></div></div><div class="checkout-group" data-checkout-step="3"><div class="checkout-group-heading"><span class="checkout-step-number">3</span><div><h4>Pagamento</h4><p>Escolha como vai pagar. Se quiser, dá para dividir em mais de uma forma.</p></div></div>
+<div id="paySteps" class="pay-steps">
+ <div id="payPager" class="pay-pager hidden" role="group" aria-label="Formas de pagamento deste pedido"></div>
+ <div class="pay-card">
+  <div id="payCardTitle" class="pay-card-title">Como você vai pagar?</div>
+  <div class="pay-methods" role="group" aria-label="Forma de pagamento">
+   <button type="button" class="pay-method" data-pay-method="Pix" aria-pressed="false"><span aria-hidden="true">💠</span>Pix</button>
+   <button type="button" class="pay-method" data-pay-method="Dinheiro" aria-pressed="false"><span aria-hidden="true">💵</span>Dinheiro</button>
+   <button type="button" class="pay-method" data-pay-method="Cartão de crédito" aria-pressed="false"><span aria-hidden="true">💳</span>Crédito</button>
+   <button type="button" class="pay-method" data-pay-method="Cartão de débito" aria-pressed="false"><span aria-hidden="true">💳</span>Débito</button>
+  </div>
+  <div id="payAmountBox" class="pay-extra hidden"><div class="field"><label><span id="payAmountLabel">Quanto vai pagar?</span><input data-pay-amount inputmode="decimal" placeholder="Ex.: R$ 40,00" autocomplete="off"></label></div></div>
+  <div id="payRestBox" class="pay-extra pay-rest hidden"><span>Esta forma paga o restante do pedido</span><strong id="payRestValue">—</strong><small id="payRestNote" class="hidden">+ taxa de entrega, a confirmar</small></div>
+  <div id="payChangeBox" class="pay-extra hidden"><div class="field"><label><span>Precisa de troco para quanto? (opcional)</span><input data-pay-change inputmode="decimal" placeholder="Ex.: R$ 50,00" autocomplete="off"></label></div></div>
+  <p id="payMsg" class="pay-msg hidden" role="alert" aria-live="polite"></p>
+ </div>
+ <button type="button" id="payAdd" class="pay-add hidden">＋ Pagar com mais de uma forma</button>
+ <p id="payTotalNote" class="pay-note hidden"></p>
+ <button type="button" id="payRemove" class="pay-remove hidden">Remover esta forma de pagamento</button>
+</div>
+<div hidden aria-hidden="true" class="hidden" id="payState">
+ <select id="payment"><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select>
+ <div id="changeField" class="field hidden"><input id="change" inputmode="decimal"><p id="changeValidationMessage" class="change-validation-message hidden"></p></div>
+ <input type="hidden" id="payCount" value="1"><input type="hidden" id="payPage" value="1">
+ <input type="hidden" id="payMethod2"><input type="hidden" id="payMethod3"><input type="hidden" id="payMethod4">
+ <input type="hidden" id="payChange2"><input type="hidden" id="payChange3"><input type="hidden" id="payChange4">
+ <input type="hidden" id="payAmount1"><input type="hidden" id="payAmount2"><input type="hidden" id="payAmount3"><input type="hidden" id="payAmount4">
+</div></div><div class="checkout-group" data-checkout-step="4"><div class="checkout-group-heading"><span class="checkout-step-number">4</span><div><h4>Observações</h4><p>Algum detalhe importante para preparar ou entregar?</p></div></div><div class="field"><label for="notes">Observações do pedido</label><textarea id="notes" placeholder="Ex.: tirar cebola, tocar a campainha..."></textarea></div></div><div class="checkout-wizard-controls" aria-label="Navegação da finalização">
  <button type="button" id="checkoutBack" class="checkout-wizard-back" hidden>← Voltar</button>
- <button type="button" id="checkoutNext" class="checkout-wizard-next">Avançar <span aria-hidden="true">→</span></button>
+ <button type="button" id="checkoutNext" class="checkout-wizard-next"><span id="checkoutNextLabel">Avançar</span> <span aria-hidden="true">→</span></button>
 </div>
 <button class="send" id="send"><span>☘</span> Enviar pedido pelo WhatsApp</button><p class="fine" id="checkoutFine" hidden>Ao tocar no botão, o WhatsApp abrirá com a mensagem do seu pedido pronta para enviar. O tempo de preparo será informado pelo atendente após a confirmação.</p></div></aside></div></main>
 <nav class="bottom-nav" aria-label="Navegação rápida">
@@ -3239,12 +3302,13 @@ body .builder-drink-card.no-photo .product-info .price{margin:5px 0 12px}
   </div>
  </section>
 </div>
-<div id="districtPickerModal" class="district-picker-backdrop hidden" role="presentation" aria-hidden="true"><section class="district-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="districtPickerTitle"><div class="district-sheet-handle" aria-hidden="true"></div><div class="district-sheet-header"><h2 id="districtPickerTitle">Selecionar bairro</h2><button type="button" class="district-sheet-close" id="districtPickerClose" aria-label="Fechar">✕</button></div><button type="button" id="districtManualToggle" class="district-manual-toggle" aria-expanded="false" aria-controls="districtManualArea">Meu bairro não aparece</button><div id="districtManualArea" class="district-manual-area" hidden><label for="districtManualInput">Informe o nome do bairro</label><input id="districtManualInput" type="text" placeholder="Digite seu bairro" autocomplete="address-level3"><button type="button" id="districtManualConfirm" class="district-manual-confirm">Concluir</button></div><div class="district-search-wrap"><input id="districtSearch" class="district-search-input" type="search" placeholder="Pesquisar bairro cadastrado..." autocomplete="off" aria-label="Pesquisar bairro"></div><div id="districtOptions" class="district-list" role="listbox" aria-label="Bairros disponíveis"></div></section></div>
 <div id="spEditModal" class="modal-backdrop hidden" role="presentation" aria-hidden="true"><section class="promo-modal sp-edit-modal" role="dialog" aria-modal="true" aria-labelledby="spEditTitle"><div class="promo-modal-head"><h2 id="spEditTitle">Editar registro</h2><button class="modal-close" type="button" id="spEditClose" aria-label="Fechar">✕</button></div><div id="spEditBody"></div><p id="spEditError" class="sp-edit-error" role="alert" hidden></p><div class="promo-modal-actions"><button class="modal-cancel" type="button" id="spEditCancel">Cancelar</button><button class="modal-confirm" type="button" id="spEditSave">Salvar</button></div></section></div>
+<div id="districtPickerModal" class="district-picker-backdrop hidden" role="presentation" aria-hidden="true"><section class="district-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="districtPickerTitle"><div class="district-sheet-handle" aria-hidden="true"></div><div class="district-sheet-header"><h2 id="districtPickerTitle">Selecionar bairro</h2><button type="button" class="district-sheet-close" id="districtPickerClose" aria-label="Fechar">✕</button></div><button type="button" id="districtManualToggle" class="district-manual-toggle" aria-expanded="false" aria-controls="districtManualArea">Meu bairro não aparece</button><div id="districtManualArea" class="district-manual-area" hidden><label for="districtManualInput">Informe o nome do bairro</label><input id="districtManualInput" type="text" placeholder="Digite seu bairro" autocomplete="address-level3"><button type="button" id="districtManualConfirm" class="district-manual-confirm">Concluir</button></div><div class="district-search-wrap"><input id="districtSearch" class="district-search-input" type="search" placeholder="Pesquisar bairro cadastrado..." autocomplete="off" aria-label="Pesquisar bairro"></div><div id="districtOptions" class="district-list" role="listbox" aria-label="Bairros disponíveis"></div></section></div>
 <div id="pixPaymentModal" class="modal-backdrop hidden" role="presentation" aria-hidden="true">
  <section class="promo-modal pix-payment-modal" role="dialog" aria-modal="true" aria-labelledby="pixPaymentTitle">
   <div class="promo-modal-head"><h2 id="pixPaymentTitle">💠 Pagamento via Pix</h2><button type="button" class="modal-close" id="pixModalClose" aria-label="Fechar">✕</button></div>
   <div class="pix-payment-value"><span>Valor total do pedido</span><strong id="pixPaymentAmount">R$ 0,00</strong></div>
+  <p id="pixSplitNote" class="pix-payment-instruction hidden"></p>
   <p class="pix-payment-instruction">Faça o Pix e envie o comprovante pelo WhatsApp para conferência. Após a confirmação do pagamento pela pizzaria, seu pedido será enviado à produção.</p>
   <div class="pix-qr-section"><div id="pixQrCode" class="pix-qr-code" aria-label="QR Code Pix"></div><p id="pixQrFallback" class="pix-qr-fallback hidden">Não foi possível carregar o gerador visual do QR Code. Use o código Pix copia e cola abaixo.</p></div>
   <div class="pix-recipient"><div><span>Nome do titular</span><strong id="pixHolderName">—</strong></div><div id="pixInstitutionRow" class="hidden"><span>Instituição</span><strong id="pixInstitutionName">—</strong></div></div>
@@ -3549,23 +3613,27 @@ function bindPixPaymentModal(){
  modal?.addEventListener('click',event=>{if(event.target===modal)closePixPaymentModal();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal&&!modal.classList.contains('hidden'))closePixPaymentModal();});
 }
-function updateDistrictTrigger(){
- const value=document.getElementById('districtPickerValue');
- const button=document.getElementById('districtPickerTrigger');
- const district=(document.getElementById('district')?.value||'').trim();
+let districtPickerTarget='checkout';
+function districtPickerField(){return document.getElementById(districtPickerTarget==='edit'?'spEdDistrict':'district');}
+function updateDistrictTrigger(target){
+ const isEdit=target==='edit';
+ const value=document.getElementById(isEdit?'spEdDistrictValue':'districtPickerValue');
+ const button=document.getElementById(isEdit?'spEdDistrictTrigger':'districtPickerTrigger');
+ const district=(document.getElementById(isEdit?'spEdDistrict':'district')?.value||'').trim();
  if(value)value.textContent=district||'Selecionar bairro';
  if(button)button.setAttribute('aria-label',district?'Bairro selecionado: '+district+'. Toque para alterar.':'Selecionar bairro');
 }
 function renderDistrictOptions(){
  const list=document.getElementById('districtOptions');if(!list)return;
  const query=normalizeDistrictName(document.getElementById('districtSearch')?.value||'');
- const current=(document.getElementById('district')?.value||'').trim();
+ const current=(districtPickerField()?.value||'').trim();
  const available=(DATA.bairros||[]).filter(item=>item&&item.ativo!==false&&normalizeDistrictName(item.nome).includes(query));
  if(!available.length){list.innerHTML='<div class="district-empty">Nenhum bairro encontrado. Use o botão ‘Meu bairro não aparece’ acima para informar seu bairro.</div>';return;}
  list.innerHTML=available.map(item=>{const selected=normalizeDistrictName(current)===normalizeDistrictName(item.nome);return `<button type="button" class="district-option${selected?' selected':''}" data-district-name="${esc(item.nome)}" role="option" aria-selected="${selected}"><span>${esc(item.nome)}</span><strong>${money(item.taxa)}</strong></button>`;}).join('');
 }
-function openDistrictPicker(){
+function openDistrictPicker(target='checkout'){
  const modal=document.getElementById('districtPickerModal');if(!modal)return;
+ districtPickerTarget=target==='edit'?'edit':'checkout';
  rememberModalFocus(modal);
  const search=document.getElementById('districtSearch');if(search)search.value='';
  const manual=document.getElementById('districtManualArea');if(manual)manual.hidden=true;
@@ -3574,8 +3642,21 @@ function openDistrictPicker(){
  renderDistrictOptions();modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
  const closeButton=document.getElementById('districtPickerClose');if(closeButton)closeButton.focus({preventScroll:true});
 }
-function closeDistrictPicker(){const modal=document.getElementById('districtPickerModal');if(!modal)return;modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');syncModalBodyLock();restoreModalFocus(modal);}
-function chooseDistrict(name){const hidden=document.getElementById('district');if(!hidden)return;hidden.value=String(name||'').trim();persistSavedDistrict(hidden.value);updateDistrictTrigger();closeDistrictPicker();renderCart();}
+function closeDistrictPicker(){
+ const modal=document.getElementById('districtPickerModal');if(!modal)return;
+ const returnToEdit=districtPickerTarget==='edit';
+ modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');
+ districtPickerTarget='checkout';
+ syncModalBodyLock();restoreModalFocus(modal);
+ if(returnToEdit)requestAnimationFrame(()=>{const trigger=document.getElementById('spEdDistrictTrigger');if(trigger&&!spEditEl('spEditModal')?.classList.contains('hidden'))trigger.focus({preventScroll:true});});
+}
+function chooseDistrict(name){
+ const isEdit=districtPickerTarget==='edit';
+ const hidden=document.getElementById(isEdit?'spEdDistrict':'district');if(!hidden)return;
+ hidden.value=String(name||'').trim();
+ if(isEdit){updateDistrictTrigger('edit');closeDistrictPicker();return;}
+ persistSavedDistrict(hidden.value);updateDistrictTrigger();closeDistrictPicker();renderCart();
+}
 function confirmManualDistrict(){const input=document.getElementById('districtManualInput');const name=String(input?.value||'').trim();if(!name){alert('Digite o nome do seu bairro.');return;}chooseDistrict(name);}
 function bindDistrictPicker(){
  const trigger=document.getElementById('districtPickerTrigger');
@@ -4208,6 +4289,7 @@ function repeatLastOrder(){
  if(cart.some(item=>item&&item.promotionCode==='P1')&&delivery)delivery.value='Retirada no balcão';
  syncDeliverySelectionUI(delivery?.value);
  const payment=document.getElementById('payment');if(payment)payment.value='';
+ if(typeof resetPaymentSteps==='function')resetPaymentSteps();
  const change=document.getElementById('change');if(change)change.value='';
  const changeField=document.getElementById('changeField');if(changeField)changeField.classList.add('hidden');
  closePixPaymentModal();pixModalPayload='';pixModalAmount=0;
@@ -4645,8 +4727,7 @@ function spEditRender(){
   const a=profile.addresses.find(x=>x.id===spEdit.addressId);
   if(!a){spEditClose();return;}
   title.textContent='Editar endereço';
-  const dl=(DATA.bairros||[]).filter(b=>b&&b.ativo!==false).map(b=>`<option value="${esc(b.nome)}"></option>`).join('');
-  body.innerHTML=`<div class="field"><label for="spEdLabel">Apelido do endereço (opcional)</label><input id="spEdLabel" maxlength="30" autocomplete="off" placeholder="Ex.: 🏠 Casa, 💼 Trabalho" value="${esc(a.label)}">${spQuickLabelsHtml()}</div><div class="field"><label for="spEdAddress">Rua e número *</label><input id="spEdAddress" autocomplete="off" value="${esc(a.address)}"></div><div class="field"><label for="spEdDistrict">Bairro *</label><input id="spEdDistrict" list="spEdDistrictList" autocomplete="off" value="${esc(a.district)}"><datalist id="spEdDistrictList">${dl}</datalist></div><div class="field"><label for="spEdReference">Referência</label><input id="spEdReference" autocomplete="off" placeholder="Perto de..." value="${esc(a.reference)}"></div>`;
+  body.innerHTML=`<div class="field"><label for="spEdLabel">Apelido do endereço (opcional)</label><input id="spEdLabel" maxlength="30" autocomplete="off" placeholder="Ex.: 🏠 Casa, 💼 Trabalho" value="${esc(a.label)}">${spQuickLabelsHtml()}</div><div class="field"><label for="spEdAddress">Rua e número *</label><input id="spEdAddress" autocomplete="off" value="${esc(a.address)}"></div><div class="field"><label for="spEdDistrictTrigger">Bairro *</label><button type="button" id="spEdDistrictTrigger" class="district-picker-trigger" aria-haspopup="dialog" aria-controls="districtPickerModal"><span class="district-picker-value" id="spEdDistrictValue">${esc(a.district||'Selecionar bairro')}</span><span class="district-picker-chevron" aria-hidden="true">⌄</span></button><input type="hidden" id="spEdDistrict" value="${esc(a.district)}"></div><div class="field"><label for="spEdReference">Referência</label><input id="spEdReference" autocomplete="off" placeholder="Perto de..." value="${esc(a.reference)}"></div>`;
   spEditEl('spEdLabel').focus({preventScroll:true});
  }
 }
@@ -4749,8 +4830,12 @@ function spBindEditModal(){
   const b=event.target.closest('[data-sp-edit-address]');
   if(b){spEditCaptureDraft();spEditOpen('address',spEdit.profileId,b.getAttribute('data-sp-edit-address'),'profile');}
  });
+ spEditEl('spEditBody')?.addEventListener('click',event=>{
+  const trigger=event.target.closest('#spEdDistrictTrigger');
+  if(trigger){event.preventDefault();openDistrictPicker('edit');}
+ });
  modal.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.tagName==='INPUT'){event.preventDefault();spEditSave();}});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.classList.contains('hidden'))spEditClose();});
+ document.addEventListener('keydown',event=>{if(event.key!=='Escape'||modal.classList.contains('hidden'))return;const districtModal=document.getElementById('districtPickerModal');if(districtModal&&!districtModal.classList.contains('hidden'))return;spEditClose();});
  spEditEl('editSavedProfile')?.addEventListener('click',openEditSavedProfile);
  spEditEl('editSavedAddress')?.addEventListener('click',openEditSavedAddress);
 }
@@ -5834,6 +5919,7 @@ function renderProducts(){
  const drinkPhoto=p=>String(p&&p.image||'').trim();
  const pizzaCard=f=>{
   const selected=builderState.selectedIds.includes(f.id);
+  const isBestValue=['calabresa','mucarela','mussarela'].includes(promoNorm(f.name));
   const ingredients=Array.isArray(f.ingredients)?f.ingredients.map(value=>String(value||'').trim()).filter(Boolean):[];
   const desc=ingredients.length?ingredients.join(', '):String(f.description||'').trim();
   const photo=pizzaPhoto(f);
@@ -5841,7 +5927,8 @@ function renderProducts(){
    <input type="checkbox" value="${esc(f.id)}" data-flavor ${selected?'checked':''} aria-label="Selecionar sabor ${esc(f.name)}">
    ${photo?`<div class="produto-foto builder-flavor-photo" aria-hidden="true"><img data-photo-id="${esc(f.id)}" src="${esc(photo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.flavor-option')?.classList.remove('has-photo');this.closest('.flavor-option')?.classList.add('no-photo');this.closest('.produto-foto')?.remove()"></div>`:''}
    <span class="flavor-info builder-flavor-info">
-    <span class="flavor-name">${esc(f.name)}${f.isNew?' <span class="new">NOVO</span>':''}${f.topPick?' <span class="top-pick">Mais pedido</span>':''}</span>
+    ${(f.topPick||isBestValue)?`<span class="flavor-badges">${f.topPick?'<span class="top-pick">Mais pedido</span>':''}${isBestValue?'<span class="best-value-badge">💰 mais barato</span>':''}</span>`:''}
+    <span class="flavor-name">${esc(f.name)}${f.isNew?' <span class="new">NOVO</span>':''}</span>
     <small class="builder-category-tag">${esc(categoryName(f.category))}</small>
     ${desc?`<span class="builder-flavor-description">${esc(desc)}</span>`:''}
     <span class="flavor-price" data-flavor-price-for="${esc(f.id)}">${flavorPriceLabel(f,builderState.size)}</span>
@@ -5857,7 +5944,7 @@ function renderProducts(){
  const panelsHtml=flavorCategories.map(([id])=>{
   const active=builderState.activeCategory===id;
   if(id==='bebidas'){
-   const cards=drinks.map(p=>{const photo=drinkPhoto(p);return `<article class="product builder-drink-card ${photo?'has-photo':'no-photo'}"><div class="product-row">${photo?`<div class="produto-foto"><img data-photo-id="${esc(p.id)}" src="${esc(photo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.builder-drink-card')?.classList.remove('has-photo');this.closest('.builder-drink-card')?.classList.add('no-photo');this.closest('.produto-foto')?.remove()"></div>`:''}<div class="product-info"><div class="prod-top"><h3>${esc(p.name)}</h3>${p.isNew?'<span class="new">NOVO</span>':''}</div><div class="price">${money(p.price)}</div><button type="button" class="add" data-add="${esc(p.id)}">＋ Adicionar</button></div></div></article>`;}).join('')||'<p class="kind">Nenhuma bebida encontrada para a busca.</p>';
+   const cards=drinks.map(p=>{const photo=drinkPhoto(p);return `<article class="product builder-drink-card ${photo?'has-photo':'no-photo'}"><div class="product-row">${photo?`<div class="produto-foto"><img data-photo-id="${esc(p.id)}" src="${esc(photo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.builder-drink-card')?.classList.remove('has-photo');this.closest('.builder-drink-card')?.classList.add('no-photo');this.closest('.produto-foto')?.remove()"></div>`:''}<div class="product-info"><div class="prod-top"><h3>${esc(p.name)}</h3>${p.isNew?'<span class="new">NOVO</span>':''}${['pepsi 1 litro','guarana antarctica 1 litro'].includes(normalizeDrinkName(p.name))?'<span class="house-recommendation-badge">⭐ Recomendação da casa</span>':''}</div><div class="price">${money(p.price)}</div><button type="button" class="add" data-add="${esc(p.id)}">＋ Adicionar</button></div></div></article>`;}).join('')||'<p class="kind">Nenhuma bebida encontrada para a busca.</p>';
    return `<section class="builder-category-panel drinks-accordion" data-builder-panel="bebidas" ${active?'':'hidden'}><div class="products builder-drinks-list">${cards}</div></section>`;
   }
   const fs=allFlavors.filter(f=>f.category===id);
@@ -6935,6 +7022,7 @@ function showCheckoutWizardStep(step,scrollToCheckout=true){
  if(next)next.hidden=checkoutWizardCurrentStep===4;
  if(send)send.hidden=checkoutWizardCurrentStep!==4;
  if(fine)fine.hidden=checkoutWizardCurrentStep!==4;
+ if(typeof renderPaymentSteps==='function')renderPaymentSteps();
  if(scrollToCheckout){
   const heading=document.querySelector('.checkout h3')||document.querySelector('.checkout');
   if(heading)requestAnimationFrame(()=>heading.scrollIntoView({behavior:'smooth',block:'start'}));
@@ -6968,9 +7056,7 @@ function validateCheckoutWizardStep(step){
   return true;
  }
  if(step===3){
-  if(!payment){alert('Selecione a forma de pagamento.');scrollFieldIntoViewWithoutFocus(document.getElementById('payment'));return false;}
-  if(payment==='Dinheiro'&&!validateCashChangeBeforeContinue())return false;
-  return true;
+  return validateAllPayments(true);
  }
  return true;
 }
@@ -6980,11 +7066,24 @@ function setupCheckoutWizard(){
  const back=document.getElementById('checkoutBack');
  if(groups.length!==4||!next||!back)return;
  next.addEventListener('click',()=>{
+  // Etapa 3 com mais de uma forma: "Avançar" passa para a próxima forma antes de ir às observações.
+  if(checkoutWizardCurrentStep===3&&payCount()>1&&payPage()<payCount()){
+   if(!payValidateCurrentPage())return;
+   payError='';paySetPage(payPage()+1);renderPaymentSteps();payScrollTop();scheduleCartDraftSave();
+   return;
+  }
   if(!validateCheckoutWizardStep(checkoutWizardCurrentStep))return;
   showCheckoutWizardStep(checkoutWizardCurrentStep+1);
   scheduleCartDraftSave();
  });
- back.addEventListener('click',()=>{showCheckoutWizardStep(checkoutWizardCurrentStep-1);scheduleCartDraftSave();});
+ back.addEventListener('click',()=>{
+  if(checkoutWizardCurrentStep===3&&payPage()>1){
+   payError='';paySetPage(payPage()-1);renderPaymentSteps();payScrollTop();scheduleCartDraftSave();
+   return;
+  }
+  if(checkoutWizardCurrentStep===4)paySetPage(payCount());
+  showCheckoutWizardStep(checkoutWizardCurrentStep-1);scheduleCartDraftSave();
+ });
  showCheckoutWizardStep(1,false);
 }
 // Paulistano Manager 2.1: protocolo de pedido v1 (valores inteiros em centavos).
@@ -7003,8 +7102,16 @@ function ppBuildPayload({orderId,name,delivery,address,district,reference,paymen
  const known=delivery!=='Entrega'||deliveryCharge.mode==='known';
  const subtotal=ppCents(totals.subtotal), desconto=ppCents(totals.savings), liquido=ppCents(totals.total);
  const taxa=known?ppCents(delivery==='Entrega'?deliveryCharge.fee:0):null;
+ const payPlanData=payResolve();const multiPay=payPlanData.count>1;
  const trocoText=(document.getElementById('change')?.value||'').trim();
- const troco=payment==='Dinheiro'&&trocoText?ppCents(parseMoneyInput(trocoText)):null;
+ const troco=!multiPay&&payment==='Dinheiro'&&trocoText?ppCents(parseMoneyInput(trocoText)):null;
+ // Só existe quando há mais de uma forma; com uma forma o payload continua idêntico ao anterior.
+ const pagamentos=multiPay?payPlanData.entries.map(x=>{
+  const received=x.method==='Dinheiro'&&x.changeText?parseMoneyInput(x.changeText):NaN;
+  const trocoPara=Number.isFinite(received)&&received>0?ppCents(received):null;
+  const valor=x.last&&!known?null:ppCents(x.amount);
+  return {forma:x.method,valor,resto:x.last,trocoPara,troco:trocoPara!==null&&valor!==null?trocoPara-valor:null};
+ }):null;
  const produtos=cart.map(item=>{
   const gift=Boolean(item.isSaturdayGift||item.isWeekdayGift||item.isSuperSextouGift||item.isSundayGift);
   const sabores=(Array.isArray(item.flavors)?item.flavors:[]).map(String).filter(Boolean);
@@ -7016,7 +7123,7 @@ function ppBuildPayload({orderId,name,delivery,address,district,reference,paymen
   return {quantidade:q,tamanho:item.kind==='pizza'?String(item.size||'').replace('P_broto','P'):'',sabor:sabores.join(' / ')||name,nome:name,kind:String(item.kind||'outro'),sabores,borda:String(item.border||''),bordaValor:ppCents(item.borderPrice??0),unitario:unit,valor:unit*q,cortesia:gift,promocao:String(item.promotionCode||''),vinculo:String(item.weekdayEligiblePizzaKey||''),chave:String(item.key||''),adicionais,observacoes:String(item.observation??item.observacao??item.itemNotes??item.notes??'')};
  });
  if(subtotal-desconto!==liquido||produtos.reduce((n,p)=>n+p.valor,0)!==liquido)throw Error('Os valores do pedido não conferem. Revise o carrinho.');
- return {v:1,id:orderId,criado:orderCreatedAt.toISOString(),cliente:name,telefone:ppCustomerPhone(),tipo:delivery==='Entrega'?'Delivery':'Retirada',endereco:delivery==='Entrega'?address:'',bairro:delivery==='Entrega'?district:'',referencia:delivery==='Entrega'?reference:'',forma:payment,pagamento:'Pendente',subtotal,desconto,taxa,total:taxa===null?null:liquido+taxa,liquido,descontoProdutos:ppCents(totals.productDiscounts),economiaCortesias:ppCents(totals.giftSavings),cortesiasSemValor:totals.unknownGiftValues,trocoPara:troco,troco:troco!==null&&taxa!==null?troco-liquido-taxa:null,agendamento:orderTiming==='scheduled'?scheduledDate+' '+scheduledTime:'',observacoes:notes,produtos};
+ return {v:1,id:orderId,criado:orderCreatedAt.toISOString(),cliente:name,telefone:ppCustomerPhone(),tipo:delivery==='Entrega'?'Delivery':'Retirada',endereco:delivery==='Entrega'?address:'',bairro:delivery==='Entrega'?district:'',referencia:delivery==='Entrega'?reference:'',forma:multiPay?payPlanData.entries.map(x=>x.method).join(' + '):payment,pagamento:'Pendente',subtotal,desconto,taxa,total:taxa===null?null:liquido+taxa,liquido,descontoProdutos:ppCents(totals.productDiscounts),economiaCortesias:ppCents(totals.giftSavings),cortesiasSemValor:totals.unknownGiftValues,trocoPara:troco,troco:troco!==null&&taxa!==null?troco-liquido-taxa:null,agendamento:orderTiming==='scheduled'?scheduledDate+' '+scheduledTime:'',observacoes:notes,produtos,...(multiPay?{pagamentos}:{})};
 }
 function ppEncodePayload(data){
  const bytes=new TextEncoder().encode(JSON.stringify(data));let binary='';for(const b of bytes)binary+=String.fromCharCode(b);
@@ -7035,7 +7142,7 @@ function validateCheckout(){
  if(!ppValidateCustomerPhone())return false;
  if(delivery==='Entrega'&&(!address||!district)){alert('Para entrega, preencha a rua, o número e selecione ou informe o bairro.');scrollFieldIntoViewWithoutFocus(!address?document.getElementById('address'):document.getElementById('districtPickerTrigger'));return false;}
  if(delivery==='Entrega'&&!isValidDeliveryAddress(address)){alert('Informe o número do imóvel junto ao endereço. Se o local não tiver numeração, indique S/N, Km 12, Lote 5, Quadra 3 ou “Condomínio sem numeração convencional”, conforme o caso.');scrollFieldIntoViewWithoutFocus(document.getElementById('address'));return false;}
- if(!payment){alert('Selecione a forma de pagamento.');scrollFieldIntoViewWithoutFocus(document.getElementById('payment'));return false;}
+ if(!validateAllPayments(true))return false;
  if(!validateOrderTiming())return false;
  if(cart.some(x=>x.promotionCode==='P1')&&delivery==='Entrega'){alert('A promoção da pizza grande por R$ 29,99 vale somente para balcão e retirada. Altere o recebimento para Retirada no balcão ou remova a promoção.');scrollFieldIntoViewWithoutFocus(document.getElementById('delivery'));return false;}
  if(payment==='Dinheiro'&&!validateCashChangeBeforeContinue())return false;
@@ -7070,54 +7177,250 @@ function parseMoneyInput(value){
  const amount=Number(normalized);
  return Number.isFinite(amount)?roundMoney(amount):NaN;
 }
-function getCashChangeValidation(){
- const payment=(document.getElementById('payment')?.value||'').trim();
- if(payment!=='Dinheiro')return {valid:true,notCash:true};
- const changeText=(document.getElementById('change')?.value||'').trim();
- if(!changeText)return {valid:true,empty:true};
- const received=parseMoneyInput(changeText);
- if(!Number.isFinite(received)||received<=0){
-  return {valid:false,reason:'invalid',message:'Informe um valor válido para o troco ou deixe o campo vazio se não precisar de troco.'};
+/* ===== Pagamento em uma ou mais formas =====
+   Estado em campos ocultos com id (o rascunho do carrinho já os salva e recupera):
+   forma 1 = #payment / #change (campos originais); formas 2-4 = payMethodN / payChangeN;
+   valores das formas que não são a última = payAmount1..3. A ÚLTIMA forma sempre paga o restante. */
+const PAY_MAX=4;
+const PAY_SHORT={'Pix':'Pix','Dinheiro':'Dinheiro','Cartão de crédito':'Crédito','Cartão de débito':'Débito'};
+let payError='';
+let payPagerSignature='';
+const payEl=id=>document.getElementById(id);
+const payMethodId=i=>i===1?'payment':'payMethod'+i;
+const payChangeId=i=>i===1?'change':'payChange'+i;
+const payAmountId=i=>'payAmount'+i;
+const payShort=m=>PAY_SHORT[m]||'esta forma';
+function paySet(id,value){const el=payEl(id);if(el)el.value=value;}
+function payGet(id){return String(payEl(id)?.value||'').trim();}
+function payCount(){const n=parseInt(payEl('payCount')?.value,10);return Number.isInteger(n)&&n>=1&&n<=PAY_MAX?n:1;}
+function payPage(){const n=parseInt(payEl('payPage')?.value,10);return Math.min(payCount(),Math.max(1,Number.isInteger(n)?n:1));}
+function paySetCount(n){paySet('payCount',String(Math.max(1,Math.min(PAY_MAX,n))));}
+function paySetPage(n){paySet('payPage',String(Math.max(1,Math.min(payCount(),n))));}
+function payScrollTop(){const h=document.querySelector('.checkout h3')||document.querySelector('.checkout');if(h)requestAnimationFrame(()=>h.scrollIntoView({behavior:'smooth',block:'start'}));}
+function payFocusMessage(){const m=payEl('payMsg');if(m&&typeof scrollFieldIntoViewWithoutFocus==='function')scrollFieldIntoViewWithoutFocus(m);}
+
+// Lê o estado e calcula quanto cabe a cada forma. Com 1 forma, ela paga o total conhecido.
+function payResolve(){
+ const n=payCount();
+ const totals=cartSavingsTotals();
+ const delivery=payEl('delivery')?.value||'Entrega';
+ const charge=getDeliveryChargeState();
+ const feeKnown=delivery!=='Entrega'||charge.mode==='known';
+ const fee=delivery==='Entrega'&&feeKnown?(Number(charge.fee)||0):0;
+ const known=roundMoney(totals.total+fee);
+ const entries=[];let sum=0;
+ for(let i=1;i<=n;i++){
+  const last=i===n;
+  const e={index:i,last,method:payGet(payMethodId(i)),amountText:last?'':payGet(payAmountId(i)),changeText:payGet(payChangeId(i)),amount:NaN};
+  if(!last){const v=e.amountText?parseMoneyInput(e.amountText):NaN;if(Number.isFinite(v)&&v>0){e.amount=v;sum=roundMoney(sum+v);}}
+  entries.push(e);
  }
- const delivery=(document.getElementById('delivery')?.value||'Entrega').trim();
- const chargeState=getDeliveryChargeState();
- const deliveryFeeKnown=delivery!=='Entrega'||chargeState.mode==='known';
- // Com taxa pendente, compara pelo menos o subtotal conhecido dos produtos,
- // sem inventar ou estimar o valor que a pizzaria ainda precisará confirmar.
- const knownSubtotal=roundMoney(cartSavingsTotals().total);
- const deliveryFee=delivery==='Entrega'&&deliveryFeeKnown?Number(chargeState.fee)||0:0;
- const minimumAmount=roundMoney(knownSubtotal+deliveryFee);
- if(received+0.001<minimumAmount){
-  const message=delivery==='Entrega'&&!deliveryFeeKnown
-   ?`⚠️ O valor informado é inferior ao subtotal do pedido sem a taxa de entrega (${money(minimumAmount)}). Informe ${money(minimumAmount)} ou mais. A taxa será confirmada pela pizzaria.`
-   :`⚠️ O valor informado é inferior ao total do pedido (${money(minimumAmount)}). Informe ${money(minimumAmount)} ou mais.`;
-  return {valid:false,reason:'insufficient',received,total:minimumAmount,deliveryFeePending:!deliveryFeeKnown,message};
+ const remainder=roundMoney(known-sum);
+ entries.forEach(e=>{if(e.last)e.amount=n===1?known:remainder;});
+ return {entries,count:n,known,feePending:!feeKnown,sumFixed:sum,remainder};
+}
+function payChangeProblem(r,e){
+ if(!e||e.method!=='Dinheiro'||!e.changeText)return '';
+ const received=parseMoneyInput(e.changeText);
+ if(!Number.isFinite(received)||received<=0)return 'Informe um valor válido para o troco ou deixe o campo vazio se não precisar de troco.';
+ if(!Number.isFinite(e.amount))return '';
+ const minimum=roundMoney(e.amount);
+ if(received+0.001>=minimum)return '';
+ const m=money(minimum);
+ if(r.count===1){
+  return r.feePending
+   ?`⚠️ O valor informado é inferior ao subtotal do pedido sem a taxa de entrega (${m}). Informe ${m} ou mais. A taxa será confirmada pela pizzaria.`
+   :`⚠️ O valor informado é inferior ao total do pedido (${m}). Informe ${m} ou mais.`;
  }
- return {valid:true,received,total:minimumAmount,deliveryFeePending:!deliveryFeeKnown};
+ return e.last&&r.feePending
+  ?`⚠️ O valor informado é inferior ao que você vai pagar em dinheiro, sem a taxa de entrega (${m}). Informe ${m} ou mais. A taxa será confirmada pela pizzaria.`
+  :`⚠️ O valor informado é inferior ao que você vai pagar em dinheiro (${m}). Informe ${m} ou mais.`;
 }
-function updateCashChangeValidation(){
- const field=document.getElementById('changeField');
- const input=document.getElementById('change');
- const message=document.getElementById('changeValidationMessage');
- if(!field||!input||!message)return {valid:true};
- const result=getCashChangeValidation();
- const shouldShow=input.value.trim()!==''&&result.valid===false&&!field.classList.contains('hidden');
- message.textContent=shouldShow?result.message:'';
- // O elemento começa com a classe global .hidden (display:none!important).
- // Remova a classe ao exibir o aviso; ao ocultá-lo, restaure-a.
- message.classList.toggle('hidden',!shouldShow);
- message.hidden=!shouldShow;
- if(shouldShow)input.setAttribute('aria-invalid','true');
- else input.removeAttribute('aria-invalid');
- return result;
+function payEntryProblem(r,e){
+ if(!e.method)return r.count>1?'Escolha a forma de pagamento desta etapa.':'Selecione a forma de pagamento.';
+ if(!e.last&&!Number.isFinite(e.amount))return `Informe quanto vai pagar com ${payShort(e.method)}.`;
+ if(r.count>1&&r.remainder<=0.004){
+  return e.last
+   ?'Não sobrou valor para esta forma. Diminua o valor da forma anterior ou remova esta forma.'
+   :`Os valores informados já cobrem o pedido (${money(r.known)}). Diminua este valor ou remova a última forma.`;
+ }
+ return payChangeProblem(r,e);
 }
-function validateCashChangeBeforeContinue(){
- const result=updateCashChangeValidation();
- if(!result.valid){
-  scrollFieldIntoViewWithoutFocus(document.getElementById('change'));
-  return false;
+function validateAllPayments(show=true){
+ const r=payResolve();
+ for(const e of r.entries){
+  const problem=payEntryProblem(r,e);
+  if(problem){
+   if(show){
+    payError=problem;paySetPage(e.index);
+    if(checkoutWizardCurrentStep!==3)showCheckoutWizardStep(3,false);
+    renderPaymentSteps();payFocusMessage();
+   }
+   return false;
+  }
  }
  return true;
+}
+function payValidateCurrentPage(){
+ const r=payResolve();const e=r.entries[payPage()-1];
+ const problem=e?payEntryProblem(r,e):'';
+ if(problem){payError=problem;renderPaymentSteps();payFocusMessage();return false;}
+ return true;
+}
+// Compatibilidade com o código existente (rascunho, repetir pedido etc.).
+function getCashChangeValidation(){
+ const r=payResolve();const problem=payChangeProblem(r,r.entries[payPage()-1]);
+ return problem?{valid:false,reason:'invalid',message:problem}:{valid:true};
+}
+function updateCashChangeValidation(){renderPaymentSteps();return getCashChangeValidation();}
+function validateCashChangeBeforeContinue(){return validateAllPayments(true);}
+
+function renderPaymentSteps(){
+ const root=payEl('paySteps');if(!root)return;
+ let r;try{r=payResolve();}catch(error){return;}
+ const n=r.count,page=payPage(),e=r.entries[page-1];if(!e)return;
+ // Faixa de formas (aparece só com 2 ou mais)
+ const pager=payEl('payPager');
+ if(pager){
+  pager.classList.toggle('hidden',n<2);
+  if(n>=2){
+   const fixedReady=r.entries.every(x=>x.last||Number.isFinite(x.amount));
+   const html=r.entries.map(x=>{
+    const label=x.method?payShort(x.method):'Escolher';
+    let val='';
+    if(x.last)val=r.feePending?' · resto':(fixedReady&&x.amount>0?' · '+money(x.amount):' · resto');
+    else if(Number.isFinite(x.amount))val=' · '+money(x.amount);
+    const current=x.index===page;
+    return `<button type="button" class="pay-chip${current?' is-current':''}" data-pay-page="${x.index}" aria-current="${current?'step':'false'}"><b>${x.index}</b><span>${label}${val}</span></button>`;
+   }).join('');
+   if(html!==payPagerSignature){pager.innerHTML=html;payPagerSignature=html;}
+  }else payPagerSignature='';
+ }
+ const title=payEl('payCardTitle');if(title)title.textContent=n>1?`Forma ${page} de ${n}`:'Como você vai pagar?';
+ root.querySelectorAll('[data-pay-method]').forEach(btn=>{const on=btn.dataset.payMethod===e.method;btn.classList.toggle('is-selected',on);btn.setAttribute('aria-pressed',on?'true':'false');});
+ // Valor desta forma (só quando há mais de uma e ela não é a última)
+ const amountBox=payEl('payAmountBox'),restBox=payEl('payRestBox'),changeBox=payEl('payChangeBox');
+ const needsAmount=n>1&&!e.last;
+ if(amountBox){
+  amountBox.classList.toggle('hidden',!needsAmount);
+  if(needsAmount){
+   const lbl=payEl('payAmountLabel');if(lbl)lbl.textContent=`Quanto vai pagar${e.method?' com '+payShort(e.method):''}?`;
+   const inp=amountBox.querySelector('input');if(inp&&document.activeElement!==inp)inp.value=e.amountText;
+  }
+ }
+ if(restBox){
+  restBox.classList.toggle('hidden',!(n>1&&e.last));
+  const val=payEl('payRestValue');if(val)val.textContent=e.amount>0?money(e.amount):'—';
+  const note=payEl('payRestNote');if(note)note.classList.toggle('hidden',!r.feePending);
+ }
+ // Troco (só dinheiro)
+ const isCash=e.method==='Dinheiro';
+ if(changeBox){
+  changeBox.classList.toggle('hidden',!isCash);
+  const inp=changeBox.querySelector('input');
+  if(inp&&isCash&&document.activeElement!==inp)inp.value=e.changeText;
+  if(inp){if(payChangeProblem(r,e))inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid');}
+ }
+ const addBtn=payEl('payAdd');
+ if(addBtn){
+  addBtn.classList.toggle('hidden',!(e.last&&e.method&&n<PAY_MAX));
+  addBtn.textContent=n===1?'＋ Pagar com mais de uma forma':'＋ Adicionar outra forma';
+ }
+ const rmBtn=payEl('payRemove');if(rmBtn)rmBtn.classList.toggle('hidden',n<2);
+ const note=payEl('payTotalNote');
+ if(note){note.classList.toggle('hidden',n<2);if(n>=2)note.textContent=`Total do pedido: ${money(r.known)}${r.feePending?' + taxa de entrega a confirmar':''}`;}
+ const msg=payEl('payMsg');
+ if(msg){const text=payError||payChangeProblem(r,e);msg.textContent=text;msg.classList.toggle('hidden',!text);}
+ const nextLabel=payEl('checkoutNextLabel');
+ if(nextLabel)nextLabel.textContent=(checkoutWizardCurrentStep===3&&n>1&&page<n)?'Próxima forma':'Avançar';
+}
+function payPickMethod(method){
+ const page=payPage();
+ paySet(payMethodId(page),method);
+ if(method!=='Dinheiro')paySet(payChangeId(page),'');
+ payError='';renderPaymentSteps();scheduleCartDraftSave();
+}
+function payAddForm(){
+ const n=payCount();
+ const e=payResolve().entries[payPage()-1];
+ if(!e||!e.method){payError='Escolha a forma de pagamento antes de adicionar outra.';renderPaymentSteps();return;}
+ if(n>=PAY_MAX)return;
+ paySetCount(n+1);
+ paySet(payMethodId(n+1),'');paySet(payChangeId(n+1),'');paySet(payAmountId(n+1),'');
+ paySet(payAmountId(n),''); // a forma atual deixa de ser a última e passa a pedir um valor
+ payError='';renderPaymentSteps();scheduleCartDraftSave();
+ const inp=document.querySelector('#payAmountBox input');if(inp)inp.focus();
+}
+function payRemoveForm(){
+ const n=payCount(),page=payPage();if(n<2)return;
+ for(let i=page;i<n;i++){
+  paySet(payMethodId(i),payGet(payMethodId(i+1)));
+  paySet(payChangeId(i),payGet(payChangeId(i+1)));
+  paySet(payAmountId(i),payGet(payAmountId(i+1)));
+ }
+ paySet(payMethodId(n),'');paySet(payChangeId(n),'');paySet(payAmountId(n),'');
+ paySetCount(n-1);
+ paySet(payAmountId(n-1),''); // a nova última forma paga o restante
+ paySetPage(Math.min(page,n-1));
+ payError='';renderPaymentSteps();scheduleCartDraftSave();
+}
+function resetPaymentSteps(){
+ ['payment','change','payMethod2','payMethod3','payMethod4','payChange2','payChange3','payChange4','payAmount1','payAmount2','payAmount3','payAmount4'].forEach(id=>paySet(id,''));
+ paySet('payCount','1');paySet('payPage','1');payError='';
+ renderPaymentSteps();
+}
+function bindPaymentSteps(){
+ const root=payEl('paySteps');if(!root||root.dataset.bound)return;root.dataset.bound='1';
+ root.addEventListener('click',ev=>{
+  const methodBtn=ev.target.closest('[data-pay-method]');
+  if(methodBtn){payPickMethod(methodBtn.dataset.payMethod);return;}
+  const chip=ev.target.closest('[data-pay-page]');
+  if(chip){payError='';paySetPage(Number(chip.dataset.payPage));renderPaymentSteps();scheduleCartDraftSave();return;}
+  if(ev.target.closest('#payAdd')){payAddForm();return;}
+  if(ev.target.closest('#payRemove')){payRemoveForm();return;}
+ });
+ root.addEventListener('input',ev=>{
+  const page=payPage();
+  if(ev.target.closest('[data-pay-amount]'))paySet(payAmountId(page),ev.target.value);
+  else if(ev.target.closest('[data-pay-change]'))paySet(payChangeId(page),ev.target.value);
+  else return;
+  payError='';renderPaymentSteps();scheduleCartDraftSave();
+ });
+}
+bindPaymentSteps();
+{const basePayRenderCart=renderCart;renderCart=function(){const result=basePayRenderCart.apply(this,arguments);try{renderPaymentSteps();}catch(error){}return result;};}
+
+// Pix: o QR Code cobra apenas a parte paga em Pix (ou o total, quando é a única forma).
+function payPixPlan(){
+ const r=payResolve();
+ const pix=r.entries.filter(x=>x.method==='Pix');
+ const pixAmount=roundMoney(pix.reduce((total,x)=>total+(Number.isFinite(x.amount)&&x.amount>0?x.amount:0),0));
+ return {r,hasPix:pix.length>0,split:r.count>1,pixAmount,pixHasRemainder:pix.some(x=>x.last),others:r.entries.filter(x=>x.method!=='Pix')};
+}
+function payUpdatePixModalForSplit(plan){
+ const label=document.querySelector('#pixPaymentModal .pix-payment-value span');
+ if(label)label.textContent=plan.split?'Valor a pagar via Pix':'Valor total do pedido';
+ const note=payEl('pixSplitNote');if(!note)return;
+ if(!plan.split){note.textContent='';note.classList.add('hidden');return;}
+ if(!plan.others.length)note.textContent='Este pedido tem mais de uma parcela em Pix. O QR Code abaixo já soma todas.';
+ else{
+  const rest=plan.others.map(x=>`${payShort(x.method)} ${x.last&&plan.r.feePending?'(restante + taxa a confirmar)':money(x.amount)}`).join(' + ');
+  note.textContent=`Este pedido tem mais de uma forma de pagamento. Pague agora só o valor do Pix. O restante será pago em: ${rest}.`;
+ }
+ note.classList.remove('hidden');
+}
+// Texto do pagamento na mensagem do WhatsApp quando há mais de uma forma.
+function payFormatLines(r){
+ const out=[`Pagamento: dividido em ${r.count} formas`];
+ r.entries.forEach(e=>{
+  let value;
+  if(e.last)value=r.feePending?`restante (${money(e.amount)} + taxa a confirmar)`:`${money(e.amount)} (restante)`;
+  else value=money(e.amount);
+  let line=`  ${e.index}) ${e.method}: ${value}`;
+  if(e.method==='Dinheiro'&&e.changeText){const received=parseMoneyInput(e.changeText);if(Number.isFinite(received)&&received>0)line+=` — troco para ${money(received)}`;}
+  out.push(line);
+ });
+ return out;
 }
 function resetMenuAfterWhatsAppOpen(){
  // Esta função agora é usada somente após uma ação explícita de iniciar novo pedido.
@@ -7143,6 +7446,7 @@ function resetMenuAfterWhatsAppOpen(){
  clearIds.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
  const deliveryEl=document.getElementById('delivery');if(deliveryEl)deliveryEl.value='Entrega';
  const paymentEl=document.getElementById('payment');if(paymentEl)paymentEl.value='';
+ if(typeof resetPaymentSteps==='function')resetPaymentSteps();
  const addressFields=document.getElementById('addressFields');if(addressFields)addressFields.classList.remove('hidden');
  closeDistrictPicker();updateDistrictTrigger();
  const changeField=document.getElementById('changeField');if(changeField)changeField.classList.add('hidden');
@@ -7163,20 +7467,18 @@ function sendOrderToWhatsApp(skipPixStage=false){
  if(orderSubmissionInProgress||Date.now()-lastOrderOpenTimestamp<1200)return;
  if(!validateCheckout())return;
  let pixBypassReason='';
- const selectedPayment=(document.getElementById('payment')?.value||'').trim();
- if(selectedPayment==='Pix'&&!skipPixStage&&!DEV_MODE){
+ let payPlan=payPixPlan();
+ if(payPlan.hasPix&&!skipPixStage&&!DEV_MODE){
   // Recalculate after promo decisions. Pix is requested only when the complete total is known.
   revalidateSaturdayPromotion();revalidateWeekdayGiftPromotion();revalidateSuperSextouPromotion();revalidateSundayPromotion();renderCart();
   if(!validateCartPromotionCompatibility())return;
   const deliveryType=document.getElementById('delivery')?.value||'Entrega';
   const chargeState=getDeliveryChargeState();
-  if(deliveryType==='Entrega'&&chargeState.mode!=='known'){
+  if(deliveryType==='Entrega'&&chargeState.mode!=='known'&&(!payPlan.split||payPlan.pixHasRemainder)){
    // Manual/unregistered district: follow the requested WhatsApp path, without QR or advance payment.
    pixBypassReason='delivery_pending';
   }else{
-   const totalsForPix=cartSavingsTotals();
-   const deliveryFeeForPix=deliveryType==='Entrega'?chargeState.fee:0;
-   const totalForPix=roundMoney(totalsForPix.total+deliveryFeeForPix);
+   const totalForPix=payPlan.pixAmount;
    const config=getPixConfiguration();
    if(!config.ok){
     const proceed=window.confirm('Pagamento Pix temporariamente indisponível. '+config.reason+'\n\nDeseja continuar pelo WhatsApp sem gerar QR Code e combinar o pagamento diretamente com a pizzaria?');
@@ -7186,6 +7488,7 @@ function sendOrderToWhatsApp(skipPixStage=false){
     try{
      const payload=buildPixPayload(config,totalForPix);
      showPixPaymentModal(payload,totalForPix,config);
+     payUpdatePixModalForSplit(payPlan);
      return;
     }catch(error){
      const proceed=window.confirm('Não foi possível gerar os dados Pix: '+(error?.message||'configuração inválida')+'\n\nDeseja continuar pelo WhatsApp sem solicitar pagamento antecipado?');
@@ -7195,17 +7498,18 @@ function sendOrderToWhatsApp(skipPixStage=false){
    }
   }
  }
- if(skipPixStage&&selectedPayment==='Pix'){
+ if(skipPixStage&&payPlan.hasPix){
   // Revalidate promotions once more before comparing the QR amount with the final order.
   revalidateSaturdayPromotion();revalidateWeekdayGiftPromotion();revalidateSuperSextouPromotion();revalidateSundayPromotion();renderCart();
   if(!validateCartPromotionCompatibility())return;
+  payPlan=payPixPlan();
+  if(!validateAllPayments(true)){closePixPaymentModal();return;}
   const deliveryType=document.getElementById('delivery')?.value||'Entrega';
   const chargeState=getDeliveryChargeState();
-  if(deliveryType==='Entrega'&&chargeState.mode!=='known'){
+  if(deliveryType==='Entrega'&&chargeState.mode!=='known'&&(!payPlan.split||payPlan.pixHasRemainder)){
    closePixPaymentModal();alert('A taxa de entrega deixou de estar definida. O QR Code não será utilizado; finalize pelo WhatsApp para confirmar a taxa.');return;
   }
-  const totalsForPix=cartSavingsTotals();
-  const latestTotal=roundMoney(totalsForPix.total+(deliveryType==='Entrega'?chargeState.fee:0));
+  const latestTotal=payPlan.pixAmount;
   if(Math.abs(latestTotal-pixModalAmount)>0.001){
    closePixPaymentModal();alert('O valor do pedido mudou depois da geração do QR Code. Confira o carrinho e finalize novamente para gerar um novo Pix.');return;
   }
@@ -7340,9 +7644,11 @@ function sendOrderToWhatsApp(skipPixStage=false){
   const notes=(document.getElementById('notes')?.value||'').trim();
   if(notes)lines.push('',`*Observações:* ${notes}`);
   lines.push('', '********************************************************************', '', '💰 *FINANCEIRO*');
-  if(payment)lines.push(`Pagamento: ${payment}`);
+  const payMsgPlan=payResolve();
+  if(payMsgPlan.count>1)payFormatLines(payMsgPlan).forEach(line=>lines.push(line));
+  else if(payment)lines.push(`Pagamento: ${payment}`);
   lines.push('Situação do pagamento: Pendente',`Subtotal: ${money(totals.subtotal)}`,`Desconto: ${money(totals.savings)}`,`Taxa de entrega: ${delivery==='Entrega'&&deliveryCharge.mode!=='known'?'A confirmar':money(deliveryFee)}`);
-  if(payment==='Dinheiro'){
+  if(payment==='Dinheiro'&&payMsgPlan.count===1){
    const changeText=(document.getElementById('change')?.value||'').trim();
    if(changeText){
     const received=parseMoneyInput(changeText);

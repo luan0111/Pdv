@@ -3073,6 +3073,58 @@ body .builder-drink-card.no-photo .product-info .price{margin:5px 0 12px}
 .pay-remove{justify-self:center;border:0;background:none;color:#ad4d42;font-size:12px;font-weight:800;padding:8px 6px;text-decoration:underline}
 @media(max-width:380px){.pay-method{font-size:13px;gap:6px}}
 </style>
+<style id="responsive-fixes">
+/* ===== Ajustes de responsividade (todas as telas) ===== */
+img,video,canvas,svg{max-width:100%}
+/* Botão "Voltar" acompanha o topo, sem cobrir o conteúdo ao rolar */
+#pdvScreen #presentationReturn{position:absolute!important}
+/* Avisos sempre acima da barra inferior */
+body .saturday-promo-toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body .schedule-closed-gate .schedule-open-button{min-width:min(220px,100%)}
+/* Computador: galeria alinhada ao restante do conteúdo */
+@media (min-width:761px){
+ body .presentation-gallery-card{width:100%;max-width:100%;margin-left:0;padding:16px;border:1px solid #dce5d9;border-radius:21px}
+ body .presentation-gallery-card .presentation-section-heading{width:100%}
+ body .presentation-gallery-frame{border-radius:14px;max-height:min(70vh,620px)}
+}
+/* Celular: título não fica escondido pelos botões do topo */
+@media (max-width:760px){
+ body .hero{padding-top:calc(58px + env(safe-area-inset-top,0px))}
+ body .hero h1{overflow-wrap:break-word}
+}
+/* Celulares estreitos */
+@media (max-width:360px){
+ body .bottom-nav{gap:5px;padding-left:6px;padding-right:6px}
+ body .bottom-nav button{flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;position:relative}
+ body .bottom-nav .nav-count{position:absolute;top:3px;right:6px;min-width:18px;height:18px;font-size:10px}
+}
+@media (max-width:340px){
+ body .wrap{padding-left:8px;padding-right:8px}
+ body .builder-add-row:not(.is-floating){flex-wrap:wrap}
+ body .builder-add-row:not(.is-floating)>#builder-add{flex:1 1 100%}
+ body .builder-add-row>#builder-add{white-space:normal}
+ body .builder-add-row .builder-quantity-control{margin:0 auto}
+ body[data-page="cart"] .layout>.cart{padding:7px!important}
+ body .cart-heading-row{flex-wrap:wrap}
+ body .promotions-section .promo-card-body{grid-template-columns:minmax(0,1fr)!important}
+ body .promotions-section .promo-card-body>.promo-card-photo:not(.has-promo-art){height:150px!important}
+ body .promotions-section .promo-card-body>.promo-card-photo{margin:4px!important}
+}
+/* Celular deitado (pouca altura) */
+@media (max-height:500px) and (orientation:landscape){
+ body .hero{padding:14px 18px 18px}
+ body .hero .logo{width:90px;height:auto}
+ body .bottom-nav{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+ body .bottom-nav button{min-height:38px;padding-top:6px;padding-bottom:6px}
+ body .saturday-promo-toast{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+ body .presentation-profile{padding-bottom:8px}
+ body .presentation-avatar-wrap{width:56px;height:56px;flex-basis:56px}
+ body .presentation-hero-copy{margin:8px 0;padding:12px 16px}
+ body .presentation-hero-text h2{font-size:26px}
+ body .presentation-hero-stamp{display:none}
+ body .presentation-order-button{min-height:42px;padding:8px 18px}
+}
+</style>
 </head><body data-page="menu" data-presentation-view="landing">
 <section id="presentationPage" class="presentation-page" aria-label="Apresentação da Paulistano Pizzaria">
   <div class="presentation-shell">

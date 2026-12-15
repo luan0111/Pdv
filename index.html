@@ -3124,6 +3124,141 @@ body .schedule-closed-gate .schedule-open-button{min-width:min(220px,100%)}
  body .presentation-hero-stamp{display:none}
  body .presentation-order-button{min-height:42px;padding:8px 18px}
 }
+
+/* ===== Auditoria responsiva complementar — Paulistano Pizzaria ===== */
+/* Mantém a arquitetura atual de telas independentes e impede que filhos flex/grid
+   imponham larguras mínimas maiores que o espaço realmente disponível. */
+#presentationScroll,
+#pdvScroll,
+#presentationScreen,
+#pdvScreen,
+#presentationScreen #presentationPage,
+#pdvScreen .wrap,
+#pdvScreen .layout,
+#pdvScreen .products,
+#pdvScreen .cart,
+#pdvScreen .pizza-builder,
+#pdvScreen .promotions-section,
+#pdvScreen .product-row,
+#pdvScreen .product-info {
+  min-width:0;
+  max-width:100%;
+}
+
+/* Endereços e registros: em telas estreitas, o texto ocupa uma linha completa
+   e os botões ficam abaixo, em duas colunas equilibradas. Isso evita que rua,
+   bairro e referência sejam espremidos entre os botões. */
+@media(max-width:430px){
+  #spAddrList .sp-client-row,
+  #spClientList .sp-client-row{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+    gap:6px;
+    padding:6px;
+  }
+  #spAddrList .sp-client-pick,
+  #spClientList .sp-client-pick{
+    grid-column:1 / -1;
+    display:flex;
+    width:100%;
+    min-width:0;
+    min-height:48px;
+    align-items:center;
+    padding:7px 8px;
+  }
+  #spAddrList .sp-client-text,
+  #spClientList .sp-client-text{
+    min-width:0;
+    flex:1 1 auto;
+  }
+  #spAddrList .sp-client-name,
+  #spClientList .sp-client-name{
+    white-space:normal;
+    overflow:visible;
+    text-overflow:clip;
+    overflow-wrap:anywhere;
+  }
+  #spAddrList .sp-client-phone,
+  #spClientList .sp-client-phone{
+    white-space:normal;
+    overflow-wrap:anywhere;
+    line-height:1.35;
+  }
+  #spAddrList .sp-client-btn,
+  #spClientList .sp-client-btn{
+    display:flex;
+    width:100%;
+    min-width:0;
+    min-height:44px;
+    align-items:center;
+    justify-content:center;
+    padding:8px 6px;
+    white-space:nowrap;
+    text-align:center;
+  }
+
+  /* Na edição de endereço há apenas um botão por registro; ele fica abaixo do texto. */
+  .sp-edit-addr-row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-items:stretch;
+    gap:8px;
+  }
+  .sp-edit-addr-text{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .sp-edit-addr-row button{
+    justify-self:start;
+    max-width:100%;
+    min-height:44px;
+  }
+}
+
+/* Campos com tamanho legível e sem zoom automático do Safari em dispositivos móveis. */
+@media(hover:none) and (pointer:coarse){
+  body .field input,
+  body .field select,
+  body .field textarea,
+  body .district-search-input,
+  body .district-manual-area input,
+  body .promo-form-field input,
+  body .promo-form-field select{
+    font-size:16px;
+  }
+}
+
+/* Modais e folhas inferiores permanecem utilizáveis em paisagem e em telas baixas. */
+@media(max-height:540px) and (orientation:landscape){
+  .district-picker-sheet,
+  .border-picker-backdrop .border-picker-sheet{
+    min-height:0;
+    max-height:90dvh;
+  }
+  .modal-backdrop{
+    align-items:flex-start;
+    overflow-y:auto;
+    padding-top:max(8px,env(safe-area-inset-top,0px));
+    padding-bottom:max(8px,env(safe-area-inset-bottom,0px));
+  }
+  .modal-backdrop>.promo-modal{
+    max-height:calc(100dvh - 16px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .district-picker-backdrop .district-picker-sheet{
+    max-height:90dvh;
+  }
+}
+
+/* Áreas seguras laterais em aparelhos com recortes quando usados na horizontal. */
+@media(max-width:780px) and (orientation:landscape){
+  .bottom-nav{
+    padding-left:max(6px,env(safe-area-inset-left,0px));
+    padding-right:max(6px,env(safe-area-inset-right,0px));
+  }
+}
 </style>
 </head><body data-page="menu" data-presentation-view="landing">
 <section id="presentationPage" class="presentation-page" aria-label="Apresentação da Paulistano Pizzaria">
